@@ -30,6 +30,25 @@ test('adding in a section puts the app there and in All, and is remembered', { t
   await expect(hub.apps.locator('.tile')).toHaveCount(4);
 });
 
+test('every section ends with a dotted square, the size of an app, that adds to it', async ({ hub }) => {
+  await hub.open({ saved: { ...saved, opens: {} } });
+  const last = hub.apps.locator('.tiles > :last-child');
+  await expect(last).toHaveAccessibleName('Add an app');
+  const size = locator => locator.evaluate(node => [node.offsetWidth, node.offsetHeight]);  // the final size, also while it is still growing into place
+  expect(await size(last.locator('span'))).toEqual(await size(hub.tile('Gmail').locator('.app-icon')));
+  for (const name of ['Favorites', 'Travel', '$', 'Social']) {
+    await tab(hub, name).click();
+    await expect(last).toHaveAccessibleName(`Add an app to ${name}`);
+  }
+  await last.click();
+  await expect(hub.add.getByRole('heading', { name: 'Add to Social' })).toBeVisible();
+  await button(hub.add, 'Add Gmail').click();
+  await button(hub.add, 'Done').click();
+  await expect(hub.tile('Gmail')).toBeVisible();
+  await button(hub.page, 'Edit apps').click();  // removing: nothing to add
+  await expect(button(hub.page, 'Add an app to Social')).toHaveCount(0);
+});
+
 test('favorites saved by an older version are in Favorites, with no repeated label', async ({ hub }) => {
   await hub.open({ saved });
   await tab(hub, 'Favorites').click();

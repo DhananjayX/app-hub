@@ -22,12 +22,12 @@ Users can add or remove any entry in All and the other sections. The experimenta
 - Buttons: **Done** and **Skip**.
 
 ### 2. Home
-See the clickable mockup in [design/mockup.html](design/mockup.html). From top to bottom:
+From top to bottom:
 1. **Sky:** shows the time and day. The sun travels from sunrise to sunset (5 am to 8 pm, not the real local times), then the moon in its real shape, and the sky turns dark at night. One small fact is shown at a time, such as the hours left today or the next full moon; a tap shows the next.
 2. **Experimental apps:** the owner's own web apps, on a yellow background. In other sections they look like any other app.
 3. **All apps,** scrollable. The tabs are sections: **All** (default), **Favorites**, **Travel**, **$** and **Social**. Each lists its apps with the most used first. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the sections.
-4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather, and the version number, which goes up with every release.
-5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them, and shows **Edit sections**: rename, remove or add sections, up to 12 besides All. All, Favorites and Travel cannot be changed. The + adds to the section on screen, and always to All too.
+4. **Footer:** a dark band below the first screen, seen only by scrolling down: DhananjayX in its own colors, source code, privacy and terms, GPL-3.0 license, and the version number, which goes up with every release.
+5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them, and shows **Edit sections**: rename, remove or add sections, up to 12 besides All. All, Favorites and Travel cannot be changed. The + adds to the section on screen, and always to All too. A dotted + square after the last app does the same.
 6. **Search** at the bottom, only when the hub has more than 15 apps.
 
 ### 3. Search

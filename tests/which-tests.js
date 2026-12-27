@@ -3,7 +3,7 @@
 const ALL = ['unit', 'opening', 'changing-apps', 'finding-apps', 'time-and-order', 'sections', 'install-and-swipe'];
 
 const RULES = [
-  [/\.md$|^docs\/|^design\/|^LICENSE$|^\.gitignore$|^scripts\/|^\.github\//, []],
+  [/\.md$|^docs\/|^LICENSE$|^\.gitignore$|^scripts\/|^\.github\//, []],
   [/^tests\/unit\//, ['unit']],
   [/^tests\/browser\/([\w-]+)\.test\.js$/, match => [match[1]]],
   [/^src\/assets\/logos\//, ['unit', 'opening']],

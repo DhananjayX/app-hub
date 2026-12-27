@@ -15,7 +15,7 @@ const isCounts = value => Array.isArray(value) && value.length === TIME_BLOCKS.l
   && value.every(count => Number.isSafeInteger(count) && count >= 0);
 
 // Keeps every part that is usable and drops the rest.
-export function repair(data) {
+function repair(data) {
   const apps = idList(data.apps), sections = repairSections(data.sections, idList(data.favorites), idList);
   const links = entriesOf(data.webLinks)
     .filter(([, link]) => typeof link?.name === 'string' && typeof link.url === 'string' && parseWebLink(link.url));

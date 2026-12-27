@@ -10,3 +10,8 @@
 
 .sections-button { margin-top: 6px; }
 .apps { margin-top: 20px; }
+
+/* The last square in every section: the size of an app, with a dotted edge. */
+.add-tile { display: flex; flex-direction: column; align-items: center; align-self: start; gap: 7px; font-size: var(--text-label); line-height: 1.2; color: var(--soft); }
+.add-tile span { display: grid; place-items: center; width: var(--icon); height: var(--icon); border: 2px dashed var(--soft); border-radius: 29%; color: var(--accent); }
+.add-tile svg { width: 24px; height: 24px; }

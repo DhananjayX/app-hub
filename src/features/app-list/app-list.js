@@ -54,6 +54,14 @@ export function createAppList(root, { hrefFor, tileActions, onShowSection, onAdd
     return showHoldTip ? 'Press and hold an app to remove it or make it a favorite.' : '';
   }
 
+  // The dotted square after the last app. It is not an app, so searching and removing leave it out.
+  function addTile({ section }) {
+    return el('button', {
+      type: 'button', class: 'add-tile', 'data-key': 'add tile', onclick: onAdd,
+      'aria-label': section.id === 'all' ? 'Add an app' : `Add an app to ${section.name}`,
+    }, el('span', {}, icon('plus')), 'Add');
+  }
+
   function tileFor(app, { section, query, isFavorite, canRemove, opensOf, mostOpens, optionsKey, editing }) {
     const key = `list ${app.id}`, opens = opensOf(app);
     return appTile({
@@ -71,8 +79,10 @@ export function createAppList(root, { hrefFor, tileActions, onShowSection, onAdd
       drawButtons(view);
       drawTabs(view);
       const hint = hintText(view);
+      const tiles = view.apps.map(app => tileFor(app, view));
+      if (!view.query && !view.editing) tiles.push(addTile(view));
       drawApps(view, [
-        view.apps.length > 0 && el('div', { class: 'tiles' }, ...view.apps.map(app => tileFor(app, view))),
+        tiles.length > 0 && el('div', { class: 'tiles' }, ...tiles),
         hint && el('p', { class: 'hint' }, hint),
       ].filter(Boolean));
     },

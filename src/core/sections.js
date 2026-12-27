@@ -5,7 +5,7 @@ import { ALL, DEFAULT_SECTIONS, MAX_NAME_LENGTH, MAX_SECTIONS } from '../config/
 const DEFAULTS = new Map(DEFAULT_SECTIONS.map(section => [section.id, section]));
 
 export const startingSections = () => DEFAULT_SECTIONS.map(({ id, name }) => ({ id, name, apps: [] }));
-export const isFixed = id => id === ALL.id || Boolean(DEFAULTS.get(id)?.fixed);
+const isFixed = id => id === ALL.id || Boolean(DEFAULTS.get(id)?.fixed);
 
 // A renamed section shows its new name, not the old icon.
 const iconOf = ({ id, name }) => (DEFAULTS.get(id)?.name === name ? DEFAULTS.get(id).icon : undefined);

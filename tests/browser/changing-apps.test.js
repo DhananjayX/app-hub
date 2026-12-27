@@ -184,6 +184,7 @@ test('search appears above 15 apps, forgives a typing mistake and looks only in 
   await expect(search).toBeVisible();
   await search.fill('yuotube');
   await expect(hub.apps.locator('.tile')).toHaveCount(1);
+  await expect(button(hub.page, 'Add an app')).toHaveCount(0);
   await expect(hub.tile('YouTube')).toBeVisible();
   await search.fill('paypal');  // popular, but not in this hub
   await expect(hub.apps).toContainText('No app called “paypal” in your hub.');

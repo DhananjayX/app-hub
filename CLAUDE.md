@@ -9,7 +9,7 @@ Main instructions and notes for this project, for both people and Claude Code. K
 - **Promise:** No ads in the hub or in the owner's apps. Apps that users add are outside our control.
 - **Criticality:** This is a crucial app. Prefer correctness and reliability over speed of delivery.
 - **Scale target:** 100,000 hub users by the end of 2028. Individual apps are not expected to have high usage.
-- **Status:** In development since December 2026. Online, but not ready to share widely. What is built and what is next are in [PLAN.md](PLAN.md) and the clickable mockup in [design/mockup.html](design/mockup.html).
+- **Status:** In development since December 2026. Online, but not ready to share widely. What is built and what is next are in [PLAN.md](PLAN.md).
 
 ## Hub features
 
@@ -126,8 +126,6 @@ If the hub and apps share one web address (such as the same `github.io` domain),
 | Run everything | `npm test` |
 | Only lint, unit or browser tests | `npm run lint`, `npm run test:unit`, `npm run test:browser` |
 
-On the owner's computer Node.js is in `~/.local/node-24/bin`.
-
 ## Testing
 
 - **Base tests:** the 12 most important ones, marked `@base` in `tests/browser/`. They run on every change, and nothing is published unless they pass. Keep it at 12: to add one, take one out.
@@ -147,6 +145,8 @@ Record important choices and the reason, newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-27 | The footer is dark, starts below the first screen and has no contact address. The "no warranty" text is only in Privacy and terms | Owner's choice; it is there for those who look for it |
+| 2026-12-27 | Every section ends with a dotted + square, as well as the + at the top | Owner's choice; adding is right where the apps are |
 | 2026-12-27 | The version at the bottom is GitHub's run number, filled in when publishing (`src/config/version.js`) | It goes up by itself with every release, so nobody can forget it |
 | 2026-12-27 | Search in Add is one list: each app, then its website | Owner's choice; no separate section for links |
 | 2026-12-27 | A new version shows by itself: at once if nothing was touched, otherwise when the hub is out of sight | People kept seeing the old version |
@@ -161,7 +161,7 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | Removing an app inside a section keeps it in All; removing it in All takes it off the hub | Tidying a section should not lose an app |
 | 2026-12-27 | Swipe left or right to change tabs; keep the sky short | Quick with one thumb, and more room for apps |
 | 2026-12-27 | No framework, build step or server | Simple to read and change, and cheap to run for many users |
-| 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
+| 2026-12-27 | Same look as Easy Weather, under GPL-3.0 | One family of apps |
 | 2026-12-27 | Experimental apps come first on a yellow background | The owner's apps should stand out |
 | 2026-12-27 | Apps are rearranged only when the hub is opened again, or after a 30-minute break | Nothing should move while it is being used |
 | 2026-12-27 | Real logos for popular apps, from the CC0 sets gilbarbara/logos and Simple Icons | Familiar icons are found faster. The names and logos remain trademarks; LinkedIn requires written permission and Amazon was not in either set, so both keep drawn icons |

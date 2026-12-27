@@ -24,7 +24,7 @@ function mistyped(text, wanted) {
     [-1, 0, 1].some(extra => almostEqual(word.slice(0, wanted.length + extra), wanted)));
 }
 
-export function closeness(name, query) {
+function closeness(name, query) {
   const wanted = clean(query), text = clean(name);
   if (text === wanted) return EXACT;
   if (text.startsWith(wanted)) return START;
