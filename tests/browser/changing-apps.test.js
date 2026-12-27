@@ -110,12 +110,24 @@ test('the star makes a favorite, and the same way undoes it', { tag: '@base' }, 
   await expect(hub.tile('Gmail')).toHaveAccessibleName('Open Gmail');
 });
 
-test('suggested apps have the same options', async ({ hub }) => {
+test('experimental apps have the same options, and leave both places when removed', async ({ hub }) => {
   await hub.open({ saved });
-  const forNow = hub.page.locator('#for-now');
-  await hub.hold(forNow.getByRole('link', { name: 'Open Gmail' }));
-  await button(forNow, 'Remove Gmail').click();
-  await expect(hub.tile('Gmail')).toHaveCount(0);
+  const first = hub.page.locator('#experimental-apps');
+  await hub.hold(first.getByRole('link', { name: 'Open Easy Weather' }));
+  await button(first, 'Remove Easy Weather').click();
+  await expect(hub.tile('Easy Weather')).toHaveCount(0);
+  await expect(first.locator('.tile')).toHaveCount(0);
+});
+
+test('adding shows progress before it says Added', async ({ hub }) => {
+  await hub.open();
+  await button(hub.page, 'Add apps').click();
+  const add = hub.add.locator('li', { hasText: 'WhatsApp' }).getByRole('button');
+  await add.click();
+  await expect(add).toHaveText('Adding');
+  await expect(add).toBeDisabled();
+  await hub.page.clock.runFor(700);
+  await expect(add).toHaveText('Added');
 });
 
 test('tapping elsewhere or Escape closes the options', async ({ hub }) => {

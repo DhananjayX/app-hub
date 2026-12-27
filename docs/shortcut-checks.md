@@ -6,15 +6,15 @@ For each phone, write **OK**, or what went wrong. Check once with the app instal
 
 | App | Special phone link | Android | iPhone |
 | --- | --- | --- | --- |
-| WhatsApp | Android, iPhone | Not checked | Not checked |
-| Gmail | iPhone | Not checked | Not checked |
+| WhatsApp | Android, iPhone | Did not open on 2026-12-27; link changed, check again | Check again |
+| Gmail | Android, iPhone | Did not open on 2026-12-27; now opens its Play Store page, which has an Open button | Check again |
 | Instagram | None | Not checked | Not checked |
 | Facebook | None | Not checked | Not checked |
 | Telegram | iPhone | Not checked | Not checked |
-| LinkedIn | None | Not checked | Not checked |
+| LinkedIn | None | OK on the owner's phone (type not recorded) | |
 | Zoom | iPhone | Not checked | Not checked |
 | YouTube | None | Not checked | Not checked |
-| Spotify | None | Not checked | Not checked |
+| Spotify | None | OK on the owner's phone (type not recorded) | |
 | Netflix | None | Not checked | Not checked |
 | Google Maps | None | Not checked | Not checked |
 | Uber | None | Not checked | Not checked |

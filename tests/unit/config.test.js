@@ -1,7 +1,7 @@
 // Catches mistakes when apps, categories or colors are added to the settings.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { CATEGORIES } from '../../src/config/categories.js';
 import { OWN_APPS } from '../../src/config/own-apps.js';
 import { POPULAR_APPS } from '../../src/config/popular-apps.js';
@@ -19,7 +19,8 @@ test('every app has a unique id', () => {
 for (const app of apps) test(`${app.name} is complete`, () => {
   assert.ok(app.name.length > 0 && app.name.length <= 24);
   assert.ok(Object.hasOwn(CATEGORIES, app.category), `unknown category ${app.category}`);
-  assert.ok(icons.has(app.icon), `no icon ${app.icon}`);
+  if (app.logo) assert.ok(existsSync(new URL(`../../src/${app.logo}`, import.meta.url)), `no file ${app.logo}`);
+  else assert.ok(icons.has(app.icon), `no icon ${app.icon}`);
   assert.match(app.color, /^#[0-9a-f]{6}$/);
   assert.equal(new URL(app.links.web).protocol, 'https:');
   for (const [device, link] of Object.entries(app.links)) {

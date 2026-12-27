@@ -1,0 +1,6 @@
+.experimental-apps header { display: flex; align-items: center; margin: 12px -6px 8px 0; }
+.experimental-apps h2 { flex: 1; margin: 0; }
+.experimental-apps .tiles { padding: 14px 8px; border-radius: var(--round); background: var(--experimental); }
+.experimental-apps .tile:not(.options, .removable) .app-icon { animation: bob 4s ease-in-out infinite alternate; }
+.experimental-apps .tile:nth-child(even):not(.options, .removable) .app-icon { animation-delay: -2s; }
+@keyframes bob { from { transform: translateY(2px); } to { transform: translateY(-3px); } }

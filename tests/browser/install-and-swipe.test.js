@@ -17,11 +17,11 @@ test('swiping the sky or the apps moves between the tabs and stops at the ends',
   await swipe(hub.page, sky, 90);
   await expect(tab(hub.page, 'Most used')).toHaveAttribute('aria-pressed', 'true');
   await swipe(hub.page, sky, -90);
-  await expect(tab(hub.page, 'Favorites')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(hub.page, 'Theme')).toHaveAttribute('aria-pressed', 'true');
   await swipe(hub.page, hub.apps, -90);
   await expect(tab(hub.page, 'Time')).toHaveAttribute('aria-pressed', 'true');
   await swipe(hub.page, hub.apps, 90);
-  await expect(tab(hub.page, 'Favorites')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(hub.page, 'Theme')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('scrolling, short and slanted movements do not change the tab', async ({ hub }) => {
@@ -33,7 +33,7 @@ test('scrolling, short and slanted movements do not change the tab', async ({ hu
 test('swiping across an app neither opens it nor makes it a favorite', async ({ hub, context }) => {
   await hub.open({ saved });
   await swipe(hub.page, hub.tile('Gmail'), -90);
-  await expect(tab(hub.page, 'Favorites')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(hub.page, 'Theme')).toHaveAttribute('aria-pressed', 'true');
   expect(context.pages()).toHaveLength(1);
   expect((await hub.savedData()).favorites).toEqual([]);
 });

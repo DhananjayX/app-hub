@@ -21,5 +21,13 @@
 .choices { padding: 0 var(--gutter) 32px; }
 .choices ul { padding: 0; list-style: none; }
 .choices li { display: flex; align-items: center; gap: 14px; padding: 8px 0; }
+.choices li.experimental { margin: 0 -8px 10px; padding: 8px; box-shadow: none; }
+.choices .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 76px; }
+.choices .button svg { width: 18px; height: 18px; }
+.choices .button.adding { background: var(--accent); color: var(--on-accent); opacity: .8; }
+.choices .just-added { color: var(--accent); animation: added .45s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes added { from { transform: scale(.6); } }
+.spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
 .choices p { flex: 1; overflow-wrap: anywhere; }
 .choices small { display: block; font-size: var(--text-label); color: var(--soft); }

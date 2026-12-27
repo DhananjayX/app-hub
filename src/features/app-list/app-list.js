@@ -4,7 +4,7 @@ import { animateMoves, prefersStill } from '../../shared/animate-moves.js';
 import { appTile } from '../../shared/app-tile.js';
 import { el, replaceContents } from '../../shared/dom.js';
 
-const TABS = [['used', 'Most used'], ['favorites', 'Favorites'], ['time', 'Time'], ['category', 'Theme']];
+const TABS = [['used', 'Most used'], ['category', 'Theme'], ['time', 'Time'], ['favorites', 'Favorites']];
 const SLIDE = { duration: 260, easing: 'ease-out' }, SLIDE_FROM = 60;
 const SMALLEST = 0.76;  // size of an app that was never opened, next to the most used one
 

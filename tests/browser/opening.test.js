@@ -1,11 +1,12 @@
 import { expect, opensAt, test } from './hub-page.js';
 
-test('a first visit shows the owner’s apps and no suggestions', { tag: '@base' }, async ({ hub }) => {
+test('a first visit shows the experimental apps first', { tag: '@base' }, async ({ hub }) => {
   await hub.open();
   await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Morning');
   await expect(hub.tile('Easy Weather')).toBeVisible();
-  await expect(hub.page.locator('#for-now h2')).toHaveText('My apps');
-  await expect(hub.page.locator('#for-now .tile')).toHaveCount(0);
+  const first = hub.page.locator('#experimental-apps');
+  await expect(first.locator('h2')).toHaveText('Experimental apps');
+  await expect(first.getByRole('link', { name: 'Open Easy Weather' })).toBeVisible();
   await expect(hub.page.getByRole('button', { name: 'Add apps', exact: true })).toBeVisible();
 });
 

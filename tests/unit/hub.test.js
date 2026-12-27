@@ -55,8 +55,8 @@ test('an unknown grouping is ignored', () => {
 });
 
 test('stepping through the groupings stops at both ends', () => {
-  const start = Hub.emptyHub(), end = Hub.setGrouping(start, 'category');
-  assert.equal(Hub.stepGrouping(start, 1).grouping, 'favorites');
+  const start = Hub.emptyHub(), end = Hub.setGrouping(start, 'favorites');
+  assert.equal(Hub.stepGrouping(start, 1).grouping, 'category');
   assert.equal(Hub.stepGrouping(start, -1), start);
   assert.equal(Hub.stepGrouping(end, 1), end);
 });

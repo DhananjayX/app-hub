@@ -2,7 +2,8 @@
 import { OWN_APPS } from '../config/own-apps.js';
 import { POPULAR_APPS } from '../config/popular-apps.js';
 
-const LISTED = new Map([...OWN_APPS, ...POPULAR_APPS].map(app => [app.id, app]));
+export const EXPERIMENTAL_APPS = OWN_APPS.map(app => ({ ...app, experimental: true }));
+const LISTED = new Map([...EXPERIMENTAL_APPS, ...POPULAR_APPS].map(app => [app.id, app]));
 export const WEB_LINK_LOOK = { category: 'links', icon: 'link', color: '#5a4b8c' };
 
 // Returns undefined for an app that is no longer listed.

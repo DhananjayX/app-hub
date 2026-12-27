@@ -12,7 +12,6 @@ test('suggestions follow the time of day, and a dot looks at another time', { ta
   await hub.page.getByRole('button', { name: /^Early night/ }).click();
   await hub.page.clock.runFor(1000);
   await expect(hub.page.locator('.sky-message')).toHaveText('You usually open YouTube at this time.');
-  expect((await names(hub.page.locator('#for-now')))[0]).toBe('YouTube');
   await expect(hub.page.locator('html')).toHaveCSS('color-scheme', 'dark');
 });
 

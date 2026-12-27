@@ -24,10 +24,10 @@ Users can add or remove any entry. Removing one only takes it off the hub; it ne
 ### 2. Home
 See the clickable mockup in [design/mockup.html](design/mockup.html). From top to bottom:
 1. **Sky:** shows the current time block with a moving sun or moon, and turns dark at night.
-2. **For now:** 3 apps suggested for this time of day.
-3. **All apps,** scrollable. The user picks the grouping: **Most used** (default), **Favorites**, **Time** or **Theme** (such as Communication, or Bank and money). More-used apps have bigger icons. Swiping left or right on the sky or the apps moves between the groupings.
+2. **Experimental apps:** the owner's own web apps, on a yellow background here and wherever else they are listed.
+3. **All apps,** scrollable. The user picks the grouping: **Most used** (default), **Theme** (such as Communication, or Bank and money), **Time** or **Favorites**. More-used apps have bigger icons. Swiping left or right on the sky or the apps moves between the groupings.
 4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
-5. **Pencil and + buttons** at the top right, beside the "For now" title. The pencil lets the user tap several apps to remove them.
+5. **Pencil and + buttons** at the top right, beside the title. The pencil lets the user tap several apps to remove them.
 6. **Search** at the bottom, only when the hub has more than 15 apps.
 
 ### 3. Search
@@ -75,7 +75,7 @@ Each time an app is opened from the hub, the hub adds one to that app's count fo
 | Noon | 11 am to 1 pm | Early night | 8 to 11 pm |
 | Early afternoon | 1 to 4 pm | Night | 11 pm to 5 am |
 
-"For now" ranks apps by opens in the current block first, then the blocks just before and after, then overall use. With little history it falls back to the most used apps. This is simple counting, not a chatbot-style AI: free to run, works offline and sends nothing out.
+The message in the sky names the app the user most likely wants. It ranks apps by opens in the current block first, then the blocks just before and after, then overall use. With little history it falls back to the most used apps. This is simple counting, not a chatbot-style AI: free to run, works offline and sends nothing out.
 
 ## What is stored
 

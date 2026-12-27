@@ -4,13 +4,23 @@ import { WEB_LINK_LOOK } from '../../core/catalog.js';
 import { looksLikeLink, parseWebLink } from '../../core/links.js';
 import { matches } from '../../core/search.js';
 import { appIcon } from '../../shared/app-tile.js';
-import { el, replaceContents } from '../../shared/dom.js';
+import { el, icon, replaceContents } from '../../shared/dom.js';
 
 const SEARCH_HINT = 'Search, or paste a web link', LINK_HINT = 'Example: bbc.com';
 
-function row({ app, name = app.name, note, label = 'Add', added = false, onclick }) {
-  const button = el('button', { type: 'button', class: 'button', disabled: added, 'data-key': `add ${name}`, 'aria-label': `${added ? 'Added' : label} ${name}`, onclick }, added ? 'Added' : label);
-  return el('li', {}, appIcon(app), el('p', {}, name, el('small', {}, note)), button);
+const ADDING_MS = 600;  // long enough to see that something is happening
+
+// Shows a spinner for a moment before the app is really added.
+function addAfterPause(button, add) {
+  button.disabled = true;
+  button.classList.add('adding');
+  button.replaceChildren(el('span', { class: 'spinner' }), 'Adding');
+  setTimeout(add, ADDING_MS);
+}
+
+function row({ app, name = app.name, note, label = 'Add', added = false, justAdded = false, onclick }) {
+  const button = el('button', { type: 'button', class: `button ${justAdded ? 'just-added' : ''}`, disabled: added, 'data-key': `add ${name}`, 'aria-label': `${added ? 'Added' : label} ${name}`, onclick }, ...(added ? [icon('check'), 'Added'] : [label]));
+  return el('li', { class: app.experimental && 'experimental' }, appIcon(app), el('p', {}, name, el('small', {}, note)), button);
 }
 
 const section = (title, rows) => rows.length > 0 && el('section', {}, title && el('h2', {}, title), el('ul', {}, ...rows));
@@ -18,11 +28,14 @@ const section = (title, rows) => rows.length > 0 && el('section', {}, title && e
 // `getChoices` returns { before, own, popular }: lists of { app, note }.
 export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd, onAddLink }) {
   const input = dialog.querySelector('input'), list = dialog.querySelector('.choices');
+  let justAdded = null;
   let choices;  // fixed while the screen is open, so rows do not jump when something is added
+
+  const addWith = (key, add) => event => addAfterPause(event.currentTarget, () => { justAdded = key; add(); render(); justAdded = null; });
 
   const appRows = items => items
     .filter(({ app }) => matches(app.name, input.value))
-    .map(({ app, note }) => row({ app, note, added: isInHub(app), onclick() { onAdd(app); render(); } }));
+    .map(({ app, note }) => row({ app, note, added: isInHub(app), justAdded: justAdded === app.id, onclick: addWith(app.id, () => onAdd(app)) }));
 
   function askForLink() { input.placeholder = LINK_HINT; input.focus(); }
 
@@ -32,14 +45,14 @@ export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd,
     const link = parseWebLink(text);
     if (!link) return el('p', { class: 'hint' }, 'That link can’t be added. Use a web address that starts with https.');
     const added = isLinkInHub(link);
-    return section('Web link', [row({ app: WEB_LINK_LOOK, name: link.name, note: added ? 'Already in your hub' : 'Opens this website', added, onclick() { onAddLink(link); render(); } })]);
+    return section('Web link', [row({ app: WEB_LINK_LOOK, name: link.name, note: added ? 'Already in your hub' : 'Opens this website', added, justAdded: justAdded === link.url, onclick: addWith(link.url, () => onAddLink(link)) })]);
   }
 
   function render() {
     const sections = [
       linkSection(input.value.trim()),
       section('You had these before', appRows(choices.before)),
-      section(`Made by ${SITE.maker}`, appRows(choices.own)),
+      section(SITE.experimentalTitle, appRows(choices.own)),
       section('Popular apps', appRows(choices.popular)),
     ].filter(Boolean);
     replaceContents(list, ...(sections.length ? sections : [el('p', { class: 'hint' }, 'Nothing found. Paste its web link above to add it.')]));

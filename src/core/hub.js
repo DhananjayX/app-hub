@@ -3,7 +3,7 @@
 import { TIME_BLOCKS } from '../config/time-blocks.js';
 
 // In the order of the tabs on screen.
-export const GROUPINGS = ['used', 'favorites', 'time', 'category'];
+export const GROUPINGS = ['used', 'category', 'time', 'favorites'];
 
 export const emptyHub = () => ({
   apps: [],              // ids of apps in the hub
