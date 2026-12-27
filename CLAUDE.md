@@ -9,7 +9,7 @@ Main instructions and notes for this project, for both people and Claude Code. K
 - **Promise:** No ads in the hub or in the owner's apps. Apps that users add are outside our control.
 - **Criticality:** This is a crucial app. Prefer correctness and reliability over speed of delivery.
 - **Scale target:** 100,000 hub users by the end of 2028. Individual apps are not expected to have high usage.
-- **Status:** In development since December 2026; not published yet. What is built and what is next are in [PLAN.md](PLAN.md) and the clickable mockup in [design/mockup.html](design/mockup.html).
+- **Status:** In development since December 2026. Online, but not ready to share widely. What is built and what is next are in [PLAN.md](PLAN.md) and the clickable mockup in [design/mockup.html](design/mockup.html).
 
 ## Hub features
 
@@ -104,7 +104,7 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 
 ## Tech stack
 
-Plain HTML, CSS and JavaScript modules, with no framework, build step or server, like Easy Weather. Data is saved in the browser. Node.js is needed only for the tests (`node:test`, Playwright, ESLint). Hosting is not decided; GitHub Pages is the likely start.
+Plain HTML, CSS and JavaScript modules, with no framework, build step or server, like Easy Weather. Data is saved in the browser. Node.js is needed only for the tests (`node:test`, Playwright, ESLint). Hosted on GitHub Pages at https://dhananjayx.github.io/app-hub/. Every change to `main` is published automatically, but only if all tests pass.
 
 If the hub and apps share one web address (such as the same `github.io` domain), they also share browser storage and caches. Each app must then use its own key and cache prefix (the hub uses `hub.`, Easy Weather uses `ew.` and `easy-weather-`) and delete only its own data.
 

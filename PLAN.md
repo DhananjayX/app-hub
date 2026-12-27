@@ -111,6 +111,7 @@ Tests run automatically on every change, and a failing test blocks publishing. O
 - Home, opening the real Easy Weather
 - Add, Edit, favorites, search and grouping
 - Counts, top used and suggestions
+- Published at https://dhananjayx.github.io/app-hub/, only when all tests pass
 - Ready-made list (17 apps), not yet checked on real phones
 
 **Next**
@@ -118,7 +119,6 @@ Tests run automatically on every change, and a failing test blocks publishing. O
 2. Offline use and "Add to home screen"
 3. Save the app list to a file and load it back
 4. Welcome screen, and a "New" mark on newly released default apps
-5. Publish
 
 Not in version 1: accounts, syncing between phones, Calculator.
 

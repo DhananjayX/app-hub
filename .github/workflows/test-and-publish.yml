@@ -1,0 +1,55 @@
+# Runs every check on each change. A change to main is published to GitHub Pages only if they all pass.
+name: Test and publish
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1  # the tests use the Chrome that is already there
+jobs:
+  test:
+    name: Test (${{ matrix.check }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: code and logic
+            command: npm run lint && npm run test:unit
+          - check: android
+            command: npm run test:browser -- --project=android
+          - check: iphone
+            command: npm run test:browser -- --project=iphone
+          - check: computer
+            command: npm run test:browser -- --project=computer
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: ${{ matrix.command }}
+
+  publish:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    concurrency: pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: src
+      - id: deploy
+        uses: actions/deploy-pages@v5
