@@ -3,6 +3,15 @@
 const HOLD_MS = 1500;
 const MOVE_LIMIT = 12;  // a finger is never perfectly still; more than this is a scroll or swipe
 
+// Lifting the finger can count as a tap on whatever the hold has just put under it. This ignores that one tap.
+function ignoreTapOnRelease() {
+  const events = new AbortController(), options = { capture: true, signal: events.signal };
+  const finish = () => events.abort();
+  addEventListener('click', event => { event.preventDefault(); event.stopImmediatePropagation(); }, options);
+  for (const name of ['pointerup', 'pointercancel']) addEventListener(name, () => setTimeout(finish, 50), options);
+  addEventListener('pointerdown', finish, options);  // a new touch is always meant
+}
+
 export function onPressAndHold(element, action) {
   let timer, pressing = false, startX = 0, startY = 0;
   function stop() {
@@ -17,7 +26,7 @@ export function onPressAndHold(element, action) {
     pressing = true;
     [startX, startY] = [event.clientX, event.clientY];
     element.classList.add('holding');
-    timer = setTimeout(() => { stop(); action(); }, HOLD_MS);
+    timer = setTimeout(() => { stop(); ignoreTapOnRelease(); action(); }, HOLD_MS);
   });
   element.addEventListener('pointermove', event => {
     if (pressing && Math.hypot(event.clientX - startX, event.clientY - startY) > MOVE_LIMIT) stop();

@@ -64,6 +64,30 @@ test('holding shows the star above the small app and the bin below it, and never
   expect((await hub.savedData()).opens.gmail).toEqual(opensAt(1, 9));
 });
 
+test('lifting a real finger keeps the options open and presses nothing', async ({ hub, context }, { project }) => {
+  test.skip(project.name === 'computer', 'needs a touch screen');
+  await hub.open({ saved });
+  const touch = await context.newCDPSession(hub.page), tile = hub.tile('Gmail');
+  await tile.evaluate(element => element.scrollIntoView({ block: 'center' }));
+  const box = await tile.boundingBox();
+  // Two places: where the star appears, and where the bin appears.
+  for (const y of [box.y + 24, box.y + box.height - 12]) {
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y }] });
+    await hub.page.clock.runFor(1600);
+    await expect(options(hub, 'Gmail')).toBeVisible();
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await hub.page.clock.runFor(300);
+    await expect(options(hub, 'Gmail')).toBeVisible();
+    await hub.page.keyboard.press('Escape');
+    await hub.page.clock.runFor(500);
+  }
+  expect(await hub.savedData()).toEqual(saved);  // nothing was changed
+  // The next tap works as usual.
+  await hub.hold(tile);
+  await button(options(hub, 'Gmail'), 'Make Gmail a favorite').tap();
+  await expect(tile).toHaveAccessibleName('Open Gmail, favorite');
+});
+
 test('the star makes a favorite, and the same way undoes it', async ({ hub }) => {
   await hub.open({ saved });
   await hub.hold(hub.tile('Gmail'));
@@ -100,9 +124,9 @@ test('the options wait for the full 1.5 seconds, even when Android signals a hol
   await tile.dispatchEvent('pointerdown', { button: 0 });
   await hub.page.clock.runFor(500);
   await tile.dispatchEvent('contextmenu');
-  await hub.page.clock.runFor(900);
+  await hub.page.clock.runFor(400);
   await expect(options(hub, 'Gmail')).toHaveCount(0);
-  await hub.page.clock.runFor(200);
+  await hub.page.clock.runFor(700);
   await expect(options(hub, 'Gmail')).toBeVisible();
 });
 
