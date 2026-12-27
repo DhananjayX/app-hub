@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-time="morning">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<title>App Hub</title>
+<meta name="description" content="Start all your apps from one place. No ads.">
+<link rel="icon" href="assets/hub-icon.svg">
+
+<!-- Shared look -->
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/sky-colors.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<!-- One file for each feature -->
+<link rel="stylesheet" href="features/sky/sky.css">
+<link rel="stylesheet" href="features/for-now/for-now.css">
+<link rel="stylesheet" href="features/app-list/app-list.css">
+<link rel="stylesheet" href="features/search-bar/search-bar.css">
+<link rel="stylesheet" href="features/add-apps/add-apps.css">
+<link rel="stylesheet" href="features/footer/footer.css">
+
+<script type="module" src="main.js"></script>
+</head>
+<body>
+
+<header id="sky" class="sky">
+  <div class="stars"></div>
+  <div class="orb"></div>
+  <svg class="cloud" viewBox="0 0 120 44" aria-hidden="true"><path d="M22 44a16 16 0 0 1 0-32 26 26 0 0 1 48-3 19 19 0 0 1 28 11 12 12 0 0 1 2 24z"/></svg>
+  <svg class="cloud far" viewBox="0 0 120 44" aria-hidden="true"><path d="M22 44a16 16 0 0 1 0-32 26 26 0 0 1 48-3 19 19 0 0 1 28 11 12 12 0 0 1 2 24z"/></svg>
+  <svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 62C60 20 120 18 190 52S330 74 400 26V120H0z"/>
+    <path class="near" d="M0 84C70 100 130 52 220 66S340 100 400 72V120H0z"/>
+  </svg>
+  <div class="column"><h1>App Hub</h1><p class="sky-message"></p></div>
+  <div class="day" role="group" aria-label="Time of day"></div>
+</header>
+
+<main class="column">
+  <section id="for-now" class="for-now" hidden>
+    <h2>For now</h2>
+    <div class="tiles"></div>
+  </section>
+
+  <section id="app-list" aria-label="My apps">
+    <div class="toolbar">
+      <div class="tabs" role="group" aria-label="Group apps by"></div>
+      <button type="button" class="edit text-button">Edit</button>
+    </div>
+    <div class="groups"></div>
+  </section>
+
+  <footer id="footer" class="site-footer">
+    <a class="dx" href="https://github.com/DhananjayX/app-hub">
+      <span class="dx-name"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="currentColor" d="M8 6h42a44 44 0 0 1 0 88H8z"/><path class="dx-cut" stroke-width="13" d="M26 28L68 72M68 28L26 72"/></svg>DhananjayX</span><span class="dx-free">Free &amp; open source</span>
+    </a>
+    <p class="legal"></p>
+    <details>
+      <summary>Privacy and terms</summary>
+      <p>Your apps, favorites and how often you open them at each time of day are kept only in this browser. The hub has no accounts, ads or tracking. Clearing your browser data also clears your hub.</p>
+      <p>Shortcuts open apps and websites made by others. Their own terms and privacy policies apply. The hub is not connected with them, and their names belong to their owners.</p>
+    </details>
+  </footer>
+</main>
+
+<div id="search-bar" class="search-bar">
+  <div class="column">
+    <input type="search" placeholder="Search my apps" aria-label="Search my apps" autocomplete="off">
+    <button type="button" class="button">Add</button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<dialog id="add-apps" class="add-apps" aria-labelledby="add-title">
+  <header>
+    <div><h2 id="add-title">Add apps</h2><button type="button" class="button done">Done</button></div>
+    <input type="search" aria-label="Search apps or paste a web link" autocomplete="off">
+  </header>
+  <div class="choices"></div>
+</dialog>
+
+</body>
+</html>

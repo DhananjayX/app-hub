@@ -1,0 +1,5 @@
+.for-now .tiles { --columns: 3; --icon-size: var(--icon-large); }
+.for-now .app-icon { animation: bob 4s ease-in-out infinite alternate; }
+.for-now .tile:nth-child(2) .app-icon { animation-delay: -1.4s; }
+.for-now .tile:nth-child(3) .app-icon { animation-delay: -2.7s; }
+@keyframes bob { to { transform: translateY(-5px); } }

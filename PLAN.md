@@ -1,0 +1,130 @@
+# Hub plan, version 1
+
+Status: approved; in development. Project rules are in [CLAUDE.md](CLAUDE.md).
+
+## What it is
+
+A web app that is a hub of apps. It holds three kinds of entry, and tapping any of them opens it. All are counted, grouped and suggested in the same way:
+
+| Kind | Examples | Who provides it |
+| --- | --- | --- |
+| Our apps | Easy Weather, Calculator (later). These are web apps, so nothing is installed on the phone | The owner; shown to everyone at first |
+| Phone app shortcuts | WhatsApp, YouTube | The user adds them from a ready-made list |
+| Web links | Any website or web app | The user pastes the link |
+
+Users can add or remove any entry. Removing one only takes it off the hub; it never uninstalls anything.
+
+## Screens
+
+### 1. Welcome (first visit only)
+- Shows our apps, already included.
+- "Pick the apps you use": tick popular apps such as WhatsApp.
+- Buttons: **Done** and **Skip**.
+
+### 2. Home
+See the clickable mockup in [design/mockup.html](design/mockup.html). From top to bottom:
+1. **Sky:** shows the current time block with a moving sun or moon, and turns dark at night.
+2. **For now:** 3 apps suggested for this time of day.
+3. **All apps,** scrollable. The user picks the grouping: **Most used** (default), **Favorites**, **Time** or **Theme** (such as Communication, or Bank and money). More-used apps have bigger icons.
+4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
+5. **Search and Add,** always visible at the bottom.
+
+### 3. Search
+- Filters as the user types and forgives small typing mistakes.
+- Shows the user's apps first, then ready-made apps they could add.
+- No match: offers **Add a web link**.
+
+### 4. Add
+- **You had these before:** removed apps come first, latest on top. Adding one back restores its open counts.
+- **Made by DhananjayX:** the owner's web apps.
+- **Popular apps:** ready-made list with search; tap to add.
+- **Add link,** always at the top: paste an address, check the name, save. Only `https` links are accepted.
+- An app already in the hub shows as "Added" and is not added twice.
+
+### 5. Edit
+- Tap **Edit**, then tap any app to remove it. **Undo** appears after removing.
+- Press and hold an app (right-click on a computer) to make it a favorite, and again to undo that. Favorites show a star. An app that is removed and added back is still a favorite.
+- Possible later additions: reorder and rename.
+
+### 6. Settings
+- Save the app list to a file, and load it on a new phone.
+- Turn suggestions off, or clear usage history.
+- Privacy page and "Add to home screen" help.
+
+## What a tap does
+
+One tap opens the app itself, with no screen in between that the user must dismiss. The hub picks the right way for each kind:
+
+| Kind | What opens |
+| --- | --- |
+| Our web apps and web links | The web app or website |
+| Phone app shortcuts, on Android or iPhone | The installed app, through the link it supports. If it is not installed, usually its website |
+| Phone app shortcuts, on a computer | The app's website, where there is one |
+
+Where Android and iPhone need different links for the same app, the ready-made list holds both and the hub uses the one for that phone. The open is counted before leaving the hub, so the count is never lost.
+
+## How suggestions work
+
+Each time an app is opened from the hub, the hub adds one to that app's count for the current time block:
+
+| Block | Hours | Block | Hours |
+| --- | --- | --- | --- |
+| Early morning | 5 to 8 am | Early evening | 4 to 6 pm |
+| Morning | 8 to 11 am | Evening | 6 to 8 pm |
+| Noon | 11 am to 1 pm | Early night | 8 to 11 pm |
+| Early afternoon | 1 to 4 pm | Night | 11 pm to 5 am |
+
+"For now" ranks apps by opens in the current block first, then the blocks just before and after, then overall use. With little history it falls back to the most used apps. This is simple counting, not a chatbot-style AI: free to run, works offline and sends nothing out.
+
+## What is stored
+
+- **On the phone:** the app list, removed apps, favorites, open counts per time block and settings. No login or server.
+- **Risk:** clearing browser data deletes the list, and iPhones may clear it after a period without use if the hub was not added to the home screen. Saving to a file is the safeguard.
+- **Default and ready-made lists:** files published with the hub. New default apps appear marked "New"; removed ones stay removed.
+
+## First ready-made list (proposed)
+
+WhatsApp, YouTube, Google Maps, Gmail, Instagram, Spotify, Facebook, Messenger, Telegram, X, LinkedIn, TikTok, Netflix, Amazon, Uber, Google Photos, Google Drive, Google Calendar, Zoom, Reddit.
+
+Each must pass a test on a real Android phone and iPhone. Any that does not open reliably is left out.
+
+## Tests
+
+| Area | What must be proven |
+| --- | --- |
+| Adding | Valid links are saved; unsafe, broken and duplicate links are refused |
+| Removing and order | Changes survive closing and reopening; Undo works; removed defaults stay removed |
+| Opening | Every entry uses the right link for Android, iPhone and computer; the open is counted; one bad entry does not break the hub |
+| Favorites | Holding adds or removes a favorite and never opens the app; scrolling never does either; favorites survive closing and reopening |
+| Search | Exact, partial and mistyped names; no match |
+| Top used and suggestions | Correct ranking for known histories; hidden when there is too little data |
+| Saved data | Damaged or older data does not crash the hub or lose the list without warning |
+| Offline | The hub opens and shows the list with no connection |
+| Accessibility | Usable by keyboard and screen reader |
+
+Tests run automatically on every change, and a failing test blocks publishing. Opening phone apps also needs a manual check on real phones, because automated tests cannot confirm it.
+
+## Progress
+
+**Built and tested**
+- Automated checks
+- Home, opening the real Easy Weather
+- Add, Edit, favorites, search and grouping
+- Counts, top used and suggestions
+- Ready-made list (17 apps), not yet checked on real phones
+
+**Next**
+1. Check the shortcuts on real phones: [docs/shortcut-checks.md](docs/shortcut-checks.md)
+2. Offline use and "Add to home screen"
+3. Save the app list to a file and load it back
+4. Welcome screen, and a "New" mark on newly released default apps
+5. Publish
+
+Not in version 1: accounts, syncing between phones, Calculator.
+
+## For the owner to decide
+
+1. **Name** of the hub as users will see it.
+2. **Technology:** suggested plain HTML, CSS and JavaScript, like Easy Weather, with no server.
+3. **Hosting:** GitHub Pages is suitable to start. Check its limits, and consider our own web address, before growing.
+4. **Counting users:** without any tracking we cannot tell when we reach 100K. Suggested: anonymous visit counts only, or none.

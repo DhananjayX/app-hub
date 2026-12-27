@@ -1,0 +1,155 @@
+# base-all-apps
+
+Main instructions and notes for this project, for both people and Claude Code. Keep it short and current.
+
+## About
+
+- **Purpose:** A central hub for starting apps. It comes with the owner's default apps, and users add their own: web apps, or shortcuts that open phone apps such as WhatsApp.
+- **Aim:** The quickest way to find and start the right app. The owner's own apps are basic everyday tools, each with a unique idea that sets it apart from the usual versions.
+- **Promise:** No ads in the hub or in the owner's apps. Apps that users add are outside our control.
+- **Criticality:** This is a crucial app. Prefer correctness and reliability over speed of delivery.
+- **Scale target:** 100,000 hub users by the end of 2028. Individual apps are not expected to have high usage.
+- **Status:** In development since December 2026; not published yet. What is built and what is next are in [PLAN.md](PLAN.md) and the clickable mockup in [design/mockup.html](design/mockup.html).
+
+## Hub features
+
+1. **Default apps:** a list chosen by the owner, shown to every user at first. Users can remove them and add them back.
+2. **Add button:** users pick a popular app from a ready-made list, or paste a web link. Each entry is a shortcut; the hub does not install or contain the app.
+3. **Search:** find any app in the hub quickly.
+4. **Top used:** the user's most-started apps.
+5. **Suggested now:** the app the user probably wants at this moment, based on open counts for the time of day.
+
+### Shortcuts to phone apps
+
+The hub is a web app, so it opens phone apps through links that those apps support.
+
+- **Works for:** apps that offer a link, such as WhatsApp, YouTube, Google Maps and Spotify.
+- **Does not work for:** apps with no link. This is common for built-in tools such as a phone's own calculator.
+- **Prefer the app's normal `https` link.** It opens the app if installed and otherwise usually opens its website. App-only links (such as `whatsapp://`) may do nothing if the app is missing.
+- **Ready-made list:** we keep the links so users never have to find them. Test each on a real Android phone and iPhone before listing it.
+- The hub cannot see which apps are installed, so it must not claim that one is.
+
+- Top used counts starts made from the hub, not starts made elsewhere on the phone.
+- Links that users add are untrusted input: accept only safe link types and never run them as code.
+
+## Default apps
+
+| App | Status | What makes it different |
+| --- | --- | --- |
+| Easy Weather (`../easy-weather`) | Built | Ad-free; hour by hour for 16 days, then daily estimates up to 30 days |
+| Calculator | Idea | TBD: needs its unique idea before building |
+
+### What every default app must have
+
+These apply to the owner's apps, not to apps users add.
+
+- A clear purpose and a unique idea, written in the table above before work starts. A plain copy of an existing app does not qualify.
+- No ads.
+- Its own tests, plus a hub test that it is listed and launches.
+
+For every app, including ones users add: a broken or missing app must not stop the hub or other apps from working.
+
+## Development rules
+
+Very important. `tests/unit/structure.test.js` enforces the starred ones.
+
+1. **Modular code.*** Each file has one job. Features never use each other; `main.js` connects them.
+2. **Readable code.** Clear names, short functions, and comments that explain why. No framework or build step: what we write is what runs.
+3. **Good folder structure.*** Put code in the folder that matches its job, below.
+4. **Common things stay global.*** Colors, sizes and fonts live in `styles/`, never in a feature. Anything used twice moves to `shared/` or `core/`.
+
+### Folders
+
+| Folder | What goes there | May use |
+| --- | --- | --- |
+| `src/config/` | Settings the owner edits: apps, categories, time blocks, names | Nothing |
+| `src/core/` | Logic and saved data. Never touches the page | `config` |
+| `src/shared/` | Screen pieces used by several features | `core`, `config` |
+| `src/features/` | One folder per part of the screen, with its own `.js` and `.css` | `shared`, `core`, `config` |
+| `src/styles/` | The global theme and common styles | |
+| `src/assets/` | Icons | |
+| `tests/unit/`, `tests/browser/` | Tests of the logic, and of the hub in a real browser | |
+
+### Common changes
+
+| To | Edit |
+| --- | --- |
+| Add one of the owner's apps | `src/config/own-apps.js` |
+| Add a popular app | `src/config/popular-apps.js`, then `docs/shortcut-checks.md` |
+| Change colors, sizes or fonts | `src/styles/theme.css` |
+| Change the sky colors | `src/styles/sky-colors.css` |
+| Add an icon | `src/assets/icons.svg` |
+| Add a feature | A new folder in `src/features/`, linked in `index.html` and connected in `main.js` |
+
+## Rules
+
+1. **All tests must pass.** Work is not done while any test fails.
+2. **Every new feature needs tests** in the same change, covering normal use, edge cases and failures.
+3. **Every bug fix needs a test** that fails without the fix.
+4. **Never get to green by weakening tests.** Do not skip, delete or loosen a test to make it pass. If a test is wrong, fix it and explain why.
+5. **Report results honestly.** If tests fail or were not run, say so.
+6. **No ads, ever.** This includes ad SDKs and sponsored placements.
+
+## Building for 100K users
+
+- Do not load unbounded data: paginate lists and index the columns that queries filter or sort on.
+- Keep app servers stateless so more can be added. Store shared state in a database or cache.
+- Set timeouts on all network calls. Retry only operations that are safe to repeat.
+- Make database migrations backward compatible and test them before release.
+- Validate all external input, and check permissions on the server.
+- Never commit secrets or write them, or personal data, to logs.
+- Log errors with enough context to diagnose them.
+- Load test critical paths before major launches.
+- Do not add complex infrastructure before measurements show it is needed.
+
+## Tech stack
+
+Plain HTML, CSS and JavaScript modules, with no framework, build step or server, like Easy Weather. Data is saved in the browser. Node.js is needed only for the tests (`node:test`, Playwright, ESLint). Hosting is not decided; GitHub Pages is the likely start.
+
+If the hub and apps share one web address (such as the same `github.io` domain), they also share browser storage and caches. Each app must then use its own key and cache prefix (the hub uses `hub.`, Easy Weather uses `ew.` and `easy-weather-`) and delete only its own data.
+
+## Commands
+
+| Task | Command |
+| --- | --- |
+| Install the test tools | `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci` (needs Node.js 22 or later, and Chrome) |
+| Run locally | `scripts/dev.sh`, then open http://localhost:8090 |
+| Run all checks | `npm test` |
+| Only lint, unit or browser tests | `npm run lint`, `npm run test:unit`, `npm run test:browser` |
+
+On the owner's computer Node.js is in `~/.local/node-24/bin`.
+
+## Before calling a change done
+
+- [ ] Tests added or updated for the change
+- [ ] Full test suite passes
+- [ ] Lint and type checks pass
+- [ ] This file updated if commands, structure or decisions changed
+
+## Decisions
+
+Record important choices and the reason, newest first.
+
+| Date | Decision | Why |
+| --- | --- | --- |
+| 2026-12-27 | No framework, build step or server | Simple to read and change, and cheap to run for many users |
+| 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
+| 2026-12-27 | Suggest apps from open counts in 8 time blocks, kept on the phone | Simple, private and works offline |
+| 2026-12-27 | Press and hold marks a favorite; Favorites is one of the groupings | Quick to do, with no extra buttons |
+| 2026-12-27 | Removed apps keep their history and appear first in Add | Easy to change your mind |
+| 2026-12-27 | Users can add or remove any app in their hub, including defaults | Each user controls their own hub |
+| 2026-12-27 | The hub is a web app only, not an Android or iPhone app | Owner's choice; listing installed apps is not needed |
+| 2026-12-27 | Users can add web apps and shortcuts to phone apps | The hub is a shortcut to all their apps, not only ours |
+| 2026-12-27 | Scale work goes into the hub, not each app | Only the hub is expected to reach 100K users |
+| 2026-12-27 | No ads in the hub or the owner's apps | Core promise to users |
+| 2026-12-27 | Every app the owner builds needs a unique idea | The hub should not be a set of ordinary clones |
+| 2026-12-27 | Tests required for every feature; all must pass | Crucial app, planned for 100K users |
+
+## Notes and open questions
+
+- Which popular apps go in the first ready-made list?
+- Should a user's list follow them to a new phone? That needs backup or accounts.
+- Do the owner's apps live in their own repos, with the hub linking to them? Suggested: yes, as Easy Weather does.
+- What is the unique idea for the calculator, and which apps come next?
+- Easy Weather has no automated tests yet. It needs them to meet the rules here.
+- Easy Weather uses Open-Meteo's free, non-commercial service. Check its usage limits, and GitHub Pages' limits, well before 100K users.

@@ -1,0 +1,28 @@
+/* The sky for each part of the day. The names match the ids in config/time-blocks.js. */
+@property --sky-top { syntax: '<color>'; inherits: true; initial-value: #6cc3f2; }
+@property --sky-low { syntax: '<color>'; inherits: true; initial-value: #dff3fb; }
+
+:root {
+  --sky-ink: #15232f;
+  --sky-dot: #fff;
+  --cloud: #fff;
+  --orb: #ffd23f;
+  --orb-shade: transparent;
+  --orb-glow: rgb(255 210 63 / .25);
+  transition: --sky-top var(--slow), --sky-low var(--slow);
+}
+:root:is([data-time=early-night], [data-time=night]) {
+  --sky-ink: #fff;
+  --orb: #f4f1de;
+  --orb-shade: #d3cfb8;
+  --orb-glow: rgb(244 241 222 / .11);
+}
+
+[data-time=early-morning]   { --sky-top: #f7a58b; --sky-low: #fde3b0; --hill-far: #c98f86; --hill-near: #7d5a73; --orb-x: 12%; --orb-y: 66%; }
+[data-time=morning]         { --sky-top: #6cc3f2; --sky-low: #dff3fb; --hill-far: #86bf83; --hill-near: #3f855c; --orb-x: 30%; --orb-y: 56%; }
+[data-time=noon]            { --sky-top: #3fa9ee; --sky-low: #c5e9fb; --hill-far: #7cc06f; --hill-near: #33824f; --orb-x: 50%; --orb-y: 51%; }
+[data-time=early-afternoon] { --sky-top: #58b0e6; --sky-low: #e3f0e4; --hill-far: #96bd66; --hill-near: #4d8445; --orb-x: 66%; --orb-y: 54%; }
+[data-time=early-evening]   { --sky-top: #8fb9dc; --sky-low: #fbdca2; --hill-far: #c6a35c; --hill-near: #7d7440; --orb-x: 80%; --orb-y: 60%; }
+[data-time=evening]         { --sky-top: #f08a6c; --sky-low: #fccb87; --hill-far: #a3566b; --hill-near: #5d3558; --orb-x: 89%; --orb-y: 68%; }
+[data-time=early-night]     { --sky-top: #1c2350; --sky-low: #4b4a86; --hill-far: #2f3568; --hill-near: #1c2246; --orb-x: 72%; --orb-y: 56%; }
+[data-time=night]           { --sky-top: #0a0f26; --sky-low: #232c5c; --hill-far: #1c2550; --hill-near: #10162f; --orb-x: 84%; --orb-y: 52%; }

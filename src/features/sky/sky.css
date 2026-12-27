@@ -1,0 +1,45 @@
+.sky {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top), var(--sky-low) 85%);
+  color: var(--sky-ink);
+}
+.sky .column { position: relative; z-index: 3; padding-top: 20px; }
+.sky h1 { font-size: var(--text-hero); font-weight: 600; line-height: 1.05; }
+.sky-message { max-width: 34ch; margin-top: 6px; font-size: 17px; }
+
+.orb {
+  position: absolute;
+  left: var(--orb-x);
+  top: var(--orb-y);
+  width: 58px;
+  height: 58px;
+  margin: -29px;
+  border-radius: 50%;
+  background: var(--orb);
+  box-shadow: inset -12px -6px 0 var(--orb-shade), 0 0 0 12px var(--orb-glow), 0 0 0 28px var(--orb-glow);
+  transition: left var(--slow), top var(--slow), background-color var(--slow);
+}
+
+.cloud { position: absolute; top: 128px; left: 0; width: 120px; fill: var(--cloud); opacity: .75; animation: drift 60s linear infinite; }
+.cloud.far { top: 164px; width: 78px; opacity: .55; animation-duration: 85s; animation-delay: -40s; }
+@keyframes drift { from { transform: translateX(-130px); } to { transform: translateX(100vw); } }
+
+.stars { position: absolute; inset: 0; opacity: 0; transition: opacity var(--slow); }
+.stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--sky-dot); animation: twinkle 3s infinite alternate; }
+@keyframes twinkle { to { opacity: .25; } }
+
+:is([data-time=early-night], [data-time=night]) .stars { opacity: 1; }
+:is([data-time=early-night], [data-time=night]) .cloud { opacity: .12; }
+
+.hills { position: absolute; z-index: 1; inset: auto 0 0; width: 100%; height: 120px; }
+.hills path { transition: fill var(--slow); }
+.hills .far { fill: var(--hill-far); }
+.hills .near { fill: var(--hill-near); }
+
+.day { position: absolute; z-index: 3; inset: auto 0 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.day button { display: grid; place-items: center; }
+.day button:focus-visible { outline: 2px solid var(--sky-dot); outline-offset: -5px; border-radius: 12px; }
+.day i { width: 10px; height: 10px; border-radius: 9px; background: var(--sky-dot); opacity: .65; transition: .3s; }
+.day [aria-pressed=true] i { width: 30px; opacity: 1; }

@@ -1,0 +1,54 @@
+/* The look of the whole hub. Change colors, sizes and fonts here, not in the feature files. */
+:root {
+  color-scheme: light;
+
+  /* Colors, shared with Easy Weather */
+  --bg: #eef3f7;
+  --card: #fff;
+  --ink: #15232f;
+  --soft: #536575;
+  --accent: #1665a8;
+  --on-accent: #fff;
+  --danger: #d92d3a;
+  --on-danger: #fff;
+  --star: #ffd23f;
+  --on-star: #15232f;
+  --on-app: #fff;
+  --backdrop: rgb(0 0 0 / .5);
+  --brand: #24323e;
+  --on-brand: #fff;
+
+  /* Type */
+  --font: system-ui, Roboto, sans-serif;
+  --text-small: 13px;
+  --text-label: 14px;
+  --text: 16px;
+  --text-title: 18px;
+  --text-large: 24px;
+  --text-hero: clamp(34px, 10.5vw, 42px);
+
+  /* Sizes */
+  --page: 720px;
+  --gutter: 16px;
+  --tap: 44px;
+  --icon: 62px;
+  --icon-large: 80px;
+  --round: 16px;
+  --round-small: 11px;
+
+  /* Movement */
+  --slow: .9s;
+}
+
+/* After dark the hub turns dark too. */
+:root:is([data-time=early-night], [data-time=night]) {
+  color-scheme: dark;
+  --bg: #0f1820;
+  --card: #192530;
+  --ink: #edf3f7;
+  --soft: #a3b4c2;
+  --accent: #7cbcf2;
+  --on-accent: #0f1820;
+  --brand: #c3d0da;
+  --on-brand: #15202a;
+}

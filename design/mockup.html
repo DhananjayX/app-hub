@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>App hub mockup</title>
+<meta name="claude:search" content="Clickable mockup of a phone app hub, or launcher. A sky with a moving sun or moon shows the time of day and the hub suggests apps usually opened then. Tap apps to count opens, mark favorites, group them by use, time or theme, search, remove them and add them back. Uses sample data.">
+<style>
+@property --s1{syntax:'<color>';inherits:true;initial-value:#59b4ee}
+@property --s2{syntax:'<color>';inherits:true;initial-value:#cdeafa}
+:root{color-scheme:light;--bg:#eef3f7;--ink:#15232f;--soft:#536575;--fill:#fff;--act:#1665a8;--onact:#fff;--dx:#24323e;--dx-on:#fff;--sky:#15232f;--h1:#7fb77e;--h2:#3f7d5a;transition:--s1 .9s,--s2 .9s}
+:root.night{color-scheme:dark;--bg:#0f1820;--ink:#edf3f7;--soft:#a3b4c2;--fill:#192530;--act:#7cbcf2;--onact:#0f1820;--dx:#c3d0da;--dx-on:#15202a;--sky:#fff}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,Roboto,sans-serif;overflow-x:clip;transition:background-color .9s,color .4s;padding-bottom:110px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.col{max-width:720px;margin:auto;padding-inline:16px}
+main{overflow-x:clip}
+
+#sky{position:relative;height:310px;overflow:hidden;color:var(--sky);background:linear-gradient(var(--s1),var(--s2) 85%)}
+#sky .col{position:relative;z-index:3;padding-top:20px}
+h1{font-size:42px;font-weight:600;line-height:1.05}
+#why{font-size:17px;margin-top:6px;max-width:32ch}
+#orb{position:absolute;width:58px;height:58px;margin:-29px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 12px #ffd23f40,0 0 0 28px #ffd23f22;transition:left .9s,top .9s,background-color .9s}
+.night #orb{background:#f4f1de;box-shadow:inset -12px -6px 0 #d3cfb8,0 0 0 12px #f4f1de1c}
+.cloud{position:absolute;top:128px;left:0;width:120px;fill:#fff;opacity:.75;animation:drift 60s linear infinite}
+.cloud.b{top:164px;width:78px;opacity:.55;animation-duration:85s;animation-delay:-40s}
+.night .cloud{opacity:.12}
+@keyframes drift{from{transform:translateX(-130px)}to{transform:translateX(100vw)}}
+#stars{position:absolute;inset:0;opacity:0;transition:opacity .9s}.night #stars{opacity:1}
+#stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.25}}
+#hills{position:absolute;inset:auto 0 0;width:100%;height:120px;z-index:1}
+#hills path{transition:fill .9s}
+#day{position:absolute;z-index:3;inset:auto 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+#day button:focus-visible{outline:2px solid #fff;outline-offset:-5px;border-radius:12px}
+#day button{display:grid;place-items:center;padding:0}
+#day i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.65;transition:.3s}
+#day [aria-pressed=true] i{width:30px;opacity:1;border-radius:9px}
+
+h2{font-size:18px;font-weight:600;margin:24px 0 12px}
+h2 small{font-size:14px;font-weight:400;color:var(--soft);margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px}
+#now{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;position:relative;font-size:14px;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.box{height:62px;display:grid;place-items:center}
+.ic{display:grid;place-items:center;width:calc(62px*var(--z,1));aspect-ratio:1;border-radius:29%;background:var(--c);transition:transform .18s}
+.ic svg{width:56%;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.app small{font-size:13px;color:var(--soft)}
+#now .box{height:84px}#now .ic{width:80px;animation:bob 4s ease-in-out infinite alternate}
+#now .app:nth-child(2) .ic{animation-delay:-1.4s}#now .app:nth-child(3) .ic{animation-delay:-2.7s}
+@keyframes bob{to{transform:translateY(-5px)}}
+.app:active .ic{transform:scale(.88)}
+.edit .app .ic{animation:jig .28s infinite alternate}
+.edit .app:nth-child(even) .ic{animation-delay:-.14s}
+@keyframes jig{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.x{position:absolute;top:-6px;left:50%;margin-left:16px;width:26px;height:26px;border-radius:50%;background:#d92d3a;border:2px solid var(--bg);display:grid;place-items:center}
+.x::after{content:'';width:10px;height:2.5px;border-radius:2px;background:#fff}
+.star{position:absolute;top:-5px;left:50%;margin-left:15px;width:24px;height:24px;border-radius:50%;background:#ffd23f;border:2px solid var(--bg);display:grid;place-items:center}
+.star svg{width:13px;fill:#15232f}
+#now .star{margin-left:26px;top:-3px}
+.tools{display:flex;gap:8px;margin-top:30px;align-items:center}
+.seg{flex:1;display:flex;background:var(--fill);border-radius:14px;padding:3px}
+.seg button{flex:1 1 auto;white-space:nowrap;border-radius:11px;font-size:14px;padding:0 4px;color:var(--soft)}
+.seg [aria-pressed=true]{background:var(--act);color:var(--onact);font-weight:600}
+#edit{color:var(--act);font-weight:600;padding:0 8px}
+.empty{color:var(--soft);padding:24px 0}
+.pill{background:var(--act);color:var(--onact);border-radius:14px;padding:0 16px;font-weight:600}
+.note{font-size:14px;color:var(--soft);margin-top:36px}
+.note button{text-decoration:underline;padding:0}
+
+footer{color:var(--soft);font-size:13px;margin-top:20px}
+footer a,summary{color:var(--act)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
+details p{margin-bottom:10px}
+.dx{display:inline-flex;align-items:center;min-height:44px;font-size:13px;line-height:28px;text-decoration:none;white-space:nowrap}
+footer .dx{color:inherit}
+.dx span{height:30px;padding:0 10px;border:1px solid var(--dx)}
+.dx .dx-name{display:inline-flex;align-items:center;gap:6px;border-radius:7px 0 0 7px;background:var(--dx);color:var(--dx-on);font-weight:600}
+.dx-name svg{width:16px}.dx-cut{stroke:var(--dx)}.dx .dx-free{border-radius:0 7px 7px 0}
+
+#bar{position:fixed;z-index:4;inset:auto 0 0;background:var(--bg);padding-block:10px 14px;transition:background-color .9s}
+#bar .col{display:flex;gap:10px}
+input{width:100%;height:52px;border:0;border-radius:17px;background:var(--fill);padding:0 18px;font-size:16px}
+input::placeholder{color:var(--soft);opacity:1}
+#add{flex:none;height:52px;border-radius:17px;padding:0 20px}
+#toast{position:fixed;z-index:5;left:16px;right:16px;bottom:88px;max-width:420px;margin:auto;background:var(--act);color:var(--onact);border-radius:16px;padding:4px 8px 4px 18px;display:flex;align-items:center;min-height:52px}
+#toast span{flex:1}#toast button{font-weight:600;text-decoration:underline;padding:0 12px}
+
+#open{position:fixed;z-index:9;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:#fff;font-size:22px;font-weight:500}
+#open .ic{width:104px;background:#ffffff2e}
+
+dialog{border:0;padding:0;width:100%;max-width:720px;height:88%;max-height:none;margin:auto auto 0;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0}
+dialog[open]{animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+dialog::backdrop{background:#0008}
+.head{position:sticky;top:0;z-index:1;background:var(--bg);padding:14px 16px 10px}
+.head div{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.head h2{margin:0;font-size:24px}
+#list{padding:0 16px 32px}
+.row{display:flex;align-items:center;gap:14px;padding:8px 0}
+.row .ic{--z:.74;flex:none}
+.row p{flex:1;overflow-wrap:anywhere}.row small{display:block;color:var(--soft);font-size:14px}
+.row .pill:disabled{background:none;color:var(--soft);cursor:default}
+@media(min-width:640px){.grid:not(#now){grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="sky">
+  <div id="stars"></div>
+  <div id="orb"></div>
+  <svg class="cloud" viewBox="0 0 120 44"><path d="M22 44a16 16 0 0 1 0-32 26 26 0 0 1 48-3 19 19 0 0 1 28 11 12 12 0 0 1 2 24z"/></svg>
+  <svg class="cloud b" viewBox="0 0 120 44"><path d="M22 44a16 16 0 0 1 0-32 26 26 0 0 1 48-3 19 19 0 0 1 28 11 12 12 0 0 1 2 24z"/></svg>
+  <svg id="hills" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="var(--h1)" d="M0 62C60 20 120 18 190 52S330 74 400 26V120H0z"/><path fill="var(--h2)" d="M0 84C70 100 130 52 220 66S340 100 400 72V120H0z"/></svg>
+  <div class="col"><h1 id="block"></h1><p id="why"></p></div>
+  <div id="day" role="group" aria-label="Time of day"></div>
+</header>
+<main class="col">
+  <section id="nowbox"><h2>For now</h2><div class="grid" id="now"></div></section>
+  <div class="tools">
+    <div class="seg" id="seg" role="group" aria-label="Group apps by"></div>
+    <button id="edit" aria-pressed="false">Edit</button>
+  </div>
+  <div id="apps"></div>
+  <p class="note">Mockup with sample data and stand-in icons. Tap a dot on the hills to try another time of day. Press and hold an app to make it a favorite. <button id="reset">Start over</button></p>
+  <footer>
+    <a class="dx" href="https://github.com/DhananjayX"><span class="dx-name"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="currentColor" d="M8 6h42a44 44 0 0 1 0 88H8z"/><path class="dx-cut" stroke-width="13" d="M26 28L68 72M68 28L26 72"/></svg>DhananjayX</span><span class="dx-free">Free &amp; open source</span></a>
+    <p>© 2026 DhananjayX. No ads. Use, share and change it under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a>. No warranty.</p>
+    <details><summary>Privacy and terms</summary><p>Your apps, how often you open them and the time of day are kept only in this browser. The hub has no accounts, ads or tracking.</p><p>Shortcuts open apps and websites made by others. Their own terms and privacy policies apply.</p></details>
+  </footer>
+</main>
+<div id="bar"><div class="col"><input id="q" type="search" placeholder="Search my apps" aria-label="Search my apps"><button id="add" class="pill">Add</button></div></div>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<div id="open" hidden></div>
+<dialog id="sheet" aria-labelledby="st"><div class="head"><div><h2 id="st">Add apps</h2><button id="done" class="pill">Done</button></div><input id="aq" type="search" placeholder="Search, or paste a web link" aria-label="Search apps or paste a web link"></div><div id="list"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// name, hours, first hour, sky top, sky bottom, far hill, near hill, night?, orb x%, orb y%
+const B=[
+['Early morning','5 to 8 am',5,'#f7a58b','#fde3b0','#c98f86','#7d5a73',0,12,66],
+['Morning','8 to 11 am',8,'#6cc3f2','#dff3fb','#86bf83','#3f855c',0,30,56],
+['Noon','11 am to 1 pm',11,'#3fa9ee','#c5e9fb','#7cc06f','#33824f',0,50,51],
+['Early afternoon','1 to 4 pm',13,'#58b0e6','#e3f0e4','#96bd66','#4d8445',0,66,54],
+['Early evening','4 to 6 pm',16,'#8fb9dc','#fbdca2','#c6a35c','#7d7440',0,80,60],
+['Evening','6 to 8 pm',18,'#f08a6c','#fccb87','#a3566b','#5d3558',0,89,68],
+['Early night','8 to 11 pm',20,'#1c2350','#4b4a86','#2f3568','#1c2246',1,72,56],
+['Night','11 pm to 5 am',23,'#0a0f26','#232c5c','#1c2550','#10162f',1,84,52]];
+const G={
+chat:'<path d="M21 12a8.5 8.5 0 0 1-12.300 7.500L4 20.500l1.300-4.500A8.500 8.500 0 1 1 21 12z"/>',
+sun:'<circle cx="9" cy="8.500" r="3"/><path d="M9 2.500v1M3 8.500h1M4.800 4.300l.7.700M13.200 4.300l-.7.700M9 20h8.500a3.500 3.500 0 0 0 .3-7 5 5 0 0 0-9.300 1.200A3 3 0 0 0 9 20z"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/>',
+play:'<rect x="2.500" y="5" width="19" height="14" rx="4"/><path fill="#fff" d="M10 9l5 3-5 3z"/>',
+pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+mail:'<rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="M3.500 7l8.500 6.500L20.500 7"/>',
+cam:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01"/>',
+note:'<path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>',
+bank:'<path d="M3 9.500L12 4l9 5.500zM5.500 10v7M10 10v7M14 10v7M18.500 10v7M3 20h18"/>',
+send:'<path d="M21 4L3 11l6 2.500L12 20zM21 4L9 13.500"/>',
+film:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 12h16"/>',
+bag:'<path d="M5.500 8h13l1 12.500h-15zM9 10.500V6.500a3 3 0 0 1 6 0v4"/>',
+car:'<path d="M4 17v-5l2-5.500h12l2 5.500v5zM4 12h16M7 17v2M17 17v2"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+pic:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.500"/><path d="M4 17l5-5 4 4 2.500-2.500L20 17"/>',
+vid:'<rect x="3" y="7" width="12" height="10" rx="2.500"/><path d="M15 11l6-3v8l-6-3"/>',
+link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>'};
+// id: name, theme, icon, colour, opens in each of the 8 time blocks (null = never added)
+const C={
+weather:['Easy Weather','Everyday','sun','#2583c9',[19,8,1,1,2,3,2,0]],
+calc:['Calculator','Everyday','calc','#5b6472',[0,3,6,5,2,1,0,0]],
+whatsapp:['WhatsApp','Communication','chat','#1b9e4b',[9,14,11,8,10,13,12,4]],
+gmail:['Gmail','Communication','mail','#d0453a',[5,16,6,7,3,1,1,0]],
+bank:['My bank','Bank and money','bank','#174a7c',[0,7,9,2,1,0,0,0]],
+maps:['Google Maps','Travel','pin','#1a8a72',[2,9,2,1,12,5,1,0]],
+youtube:['YouTube','Watch and listen','play','#dc2626',[0,0,4,2,3,9,17,8]],
+spotify:['Spotify','Watch and listen','note','#137a3e',[6,8,0,3,9,4,2,1]],
+instagram:['Instagram','Communication','cam','#c23a83',[1,1,5,3,2,6,9,6]],
+calendar:['Google Calendar','Everyday','cal','#3a6fd8',[4,6,1,2,0,0,1,0]],
+netflix:['Netflix','Watch and listen','film','#a3141c',[0,0,0,0,0,3,11,9]],
+amazon:['Amazon','Shopping','bag','#b8620b',[0,1,3,2,0,2,4,1]],
+telegram:['Telegram','Communication','send','#2387b8',null],
+uber:['Uber','Travel','car','#33373d',null],
+photos:['Google Photos','Everyday','pic','#8a5a12',null],
+zoom:['Zoom','Communication','vid','#2d6be0',null],
+paypal:['PayPal','Bank and money','bank','#1f3f8f',null]};
+const OURS=['weather','calc'];
+const fresh=()=>({mine:Object.keys(C).filter(k=>C[k][4]&&k!='amazon'&&k!='netflix'),gone:['netflix','amazon'],fav:['whatsapp','weather'],own:{},view:'use',
+  use:Object.fromEntries(Object.keys(C).map(k=>[k,[...(C[k][4]||Array(8).fill(0))]]))});
+const KEY='hub-mockup-1';
+let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const app=k=>C[k]||S.own[k], uses=k=>S.use[k]||(S.use[k]=Array(8).fill(0)), total=k=>uses(k).reduce((a,b)=>a+b,0);
+const clock=()=>{const h=new Date().getHours();let n=7;B.forEach((b,i)=>{if(h>=b[2])n=i});return n};
+let t=clock(),picked=false,edit=false,timer,busy=false;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Opens in this time block matter most, then the blocks either side, then overall use.
+const score=k=>{const u=uses(k);return u[t]*3+u[(t+1)%8]+u[(t+7)%8]+total(k)*.1};
+const times=n=>n==1?'once':n+' times';
+const icon=(k,z=1)=>`<span class="ic" style="--c:${app(k)[3]};--z:${z}"><svg viewBox="0 0 24 24" aria-hidden="true">${G[app(k)[2]]}</svg></span>`;
+const tile=(k,n,sec,z)=>`<button class="app" data-k="${esc(k)}" data-f="${sec}|${esc(k)}" aria-label="${edit?'Remove':'Open'} ${esc(app(k)[0])}${S.fav.includes(k)?', favorite':''}"><span class="box">${icon(k,z)}</span>${edit?'<span class="x"></span>':S.fav.includes(k)?'<span class="star"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.700 7.200.800-5.400 4.900 1.500 7.200L12 18l-6.300 3.600 1.500-7.200L1.800 9.500 9 8.700z"/></svg></span>':''}<span>${esc(app(k)[0])}</span><small>${n}</small></button>`;
+const by=f=>(a,b)=>f(b)-f(a);
+
+function draw(){
+  const old={};document.querySelectorAll('[data-f]').forEach(e=>old[e.dataset.f]=e.getBoundingClientRect());
+  const b=B[t],r=document.documentElement,q=$('q').value.trim().toLowerCase();
+  r.classList.toggle('night',!!b[7]);
+  ['--s1','--s2','--h1','--h2'].forEach((v,i)=>r.style.setProperty(v,b[3+i]));
+  $('orb').style.left=b[8]+'%';$('orb').style.top=b[9]+'%';
+  $('block').textContent=b[0];
+  $('day').innerHTML=B.map((x,i)=>`<button data-t="${i}" aria-pressed="${i==t}" aria-label="${x[0]}, ${x[1]}"><i></i></button>`).join('');
+  const best=[...S.mine].sort(by(score)).slice(0,3);
+  $('why').textContent=best[0]&&uses(best[0])[t]?`You usually open ${app(best[0])[0]} around now.`:'Open a few apps and I will learn what you use now.';
+  document.body.classList.toggle('edit',edit);
+  $('nowbox').hidden=edit||!!q||!best.length;
+  $('now').innerHTML=edit?'':best.map(k=>tile(k,'',  'now',1)).join('');
+  $('seg').innerHTML=[['use','Most used'],['fav','Favorites'],['time','Time'],['theme','Theme']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${S.view==v}">${n}</button>`).join('');
+  $('edit').textContent=edit?'Done':'Edit';$('edit').setAttribute('aria-pressed',edit);
+  const all=S.mine.filter(k=>app(k)[0].toLowerCase().includes(q)).sort(by(total)), max=Math.max(1,...all.map(total));
+  const size=k=>.76+.24*total(k)/max, sect=(h,s,ks,n,id)=>ks.length?`<h2>${h}${s?`<small>${s}</small>`:''}</h2><div class="grid">${ks.map(k=>tile(k,n(k),id,size(k))).join('')}</div>`:'';
+  let out='';
+  if(!all.length) out=q?`<p class="empty">No app called “${esc($('q').value.trim())}” in your hub.</p><button class="pill" data-find>Look for it in Add</button>`:'<p class="empty">Your hub is empty. Tap Add to choose some apps.</p>';
+  else if(q||S.view=='use') out=sect(q?'Found':'Most used','',all,k=>times(total(k)),'use');
+  else if(S.view=='fav'){const f=all.filter(k=>S.fav.includes(k));out=sect('Favorites','',f,k=>times(total(k)),'fav')+`<p class="empty">Press and hold any app to ${f.length?'add or remove a favorite':'make it a favorite'}.</p>`}
+  else if(S.view=='theme') out=[...new Set(all.map(k=>app(k)[1]))].map(g=>sect(esc(g),'',all.filter(k=>app(k)[1]==g),k=>times(total(k)),'th')).join('');
+  else{
+    out=B.map((_,i)=>(t+i)%8).map(i=>sect(B[i][0],i==t?'now':B[i][1],all.filter(k=>uses(k)[i]).sort(by(k=>uses(k)[i])).slice(0,4),k=>times(uses(k)[i]),'t'+i)).join('');
+    const un=all.filter(k=>!total(k));out+=sect('Not opened yet','',un,()=>'','un');
+  }
+  $('apps').innerHTML=out;
+  if(!calm)document.querySelectorAll('[data-f]').forEach(e=>{
+    const o=old[e.dataset.f],n=e.getBoundingClientRect();
+    if(!o)e.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
+    else if(o.left!=n.left||o.top!=n.top)e.animate([{transform:`translate(${o.left-n.left}px,${o.top-n.top}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1.150)'});
+  });
+}
+function toast(msg,undo){
+  clearTimeout(timer);const el=$('toast');el.hidden=false;el.firstElementChild.textContent=msg;
+  el.lastElementChild.hidden=!undo;el.lastElementChild.onclick=()=>{undo();el.hidden=true;save();draw()};
+  timer=setTimeout(()=>el.hidden=true,undo?6000:2600);
+}
+function launch(k,from){
+  if(busy)return;busy=true;
+  const o=$('open'),r=from.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  o.style.background=app(k)[3];o.innerHTML=icon(k)+`<span>Opening ${esc(app(k)[0])}</span>`;o.hidden=false;
+  if(!calm)o.animate([{clipPath:`circle(0 at ${x}px ${y}px)`},{clipPath:`circle(150% at ${x}px ${y}px)`}],{duration:380,easing:'ease-in'});
+  setTimeout(()=>{o.hidden=true;busy=false;uses(k)[t]++;save();draw();toast(`${app(k)[0]}: opened ${times(total(k))}`)},1000);
+}
+function remove(k){
+  const at=S.mine.indexOf(k);S.mine.splice(at,1);S.gone=[k,...S.gone.filter(g=>g!=k)];save();draw();
+  toast(`${app(k)[0]} removed`,()=>{S.gone=S.gone.filter(g=>g!=k);if(!S.mine.includes(k))S.mine.splice(at,0,k)});
+}
+function favorite(k){
+  const flip=()=>{S.fav=S.fav.includes(k)?S.fav.filter(f=>f!=k):[...S.fav,k]};flip();save();draw();
+  toast(app(k)[0]+(S.fav.includes(k)?' is now a favorite':' is no longer a favorite'),flip);
+}
+function addApp(k){if(!S.mine.includes(k))S.mine.push(k);S.gone=S.gone.filter(g=>g!=k);$('toast').hidden=true;save();draw()}
+// Only https links are accepted.
+function asLink(s){
+  if(/\s/.test(s)||!/[.:]/.test(s))return null;
+  try{const u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(s)?s:'https://'+s);return u.protocol=='https:'&&/\.[a-z]{2,}$/i.test(u.hostname)?u:{bad:true}}catch{return{bad:true}}
+}
+let shown=[];
+function drawList(){
+  const raw=$('aq').value.trim(),q=raw.toLowerCase(),hit=k=>app(k)[0].toLowerCase().includes(q),u=raw&&asLink(raw);
+  const row=(k,s)=>{const on=S.mine.includes(k);return `<div class="row">${icon(k)}<p>${esc(app(k)[0])}<small>${s}</small></p><button class="pill" data-a="${esc(k)}" ${on?'disabled':''} aria-label="${on?'Added':'Add'} ${esc(app(k)[0])}">${on?'Added':'Add'}</button></div>`};
+  const back=shown.filter(hit),ours=OURS.filter(k=>hit(k)&&!shown.includes(k)),rest=Object.keys(C).filter(k=>hit(k)&&!OURS.includes(k)&&!shown.includes(k)&&(q||!S.mine.includes(k)||added.has(k)));
+  let h='';
+  if(u&&u.bad)h+='<p class="empty">That link can’t be added. Use a web address that starts with https.</p>';
+  else if(u){const k='own:'+u.href,on=S.mine.includes(k);h+=`<h2>Web link</h2><div class="row"><span class="ic" style="--c:#5a4b8c;--z:1"><svg viewBox="0 0 24 24">${G.link}</svg></span><p>${esc(u.hostname.replace(/^www\./,''))}<small>${on?'Already in your hub':'Opens this website'}</small></p><button class="pill" data-link ${on?'disabled':''}>${on?'Added':'Add'}</button></div>`}
+  if(!raw)h+=`<div class="row"><span class="ic" style="--c:#5a4b8c;--z:1"><svg viewBox="0 0 24 24" aria-hidden="true">${G.link}</svg></span><p>Any website or web app<small>Paste or type its link</small></p><button class="pill" data-type>Add link</button></div>`;
+  if(back.length)h+='<h2>You had these before</h2>'+back.map(k=>row(k,total(k)?`Opened ${times(total(k))}. Your history comes back too.`:'Never opened')).join('');
+  if(ours.length)h+='<h2>Made by DhananjayX</h2>'+ours.map(k=>row(k,'Web app, nothing to install')).join('');
+  if(rest.length)h+='<h2>Popular apps</h2>'+rest.map(k=>row(k,esc(app(k)[1]))).join('');
+  $('list').innerHTML=h||'<p class="empty">Nothing found. Paste its web link above to add it.</p>';
+}
+let added=new Set();
+function openSheet(q=''){edit=false;draw();$('aq').placeholder='Search, or paste a web link';shown=[...S.gone];added=new Set();$('aq').value=q;drawList();$('sheet').showModal();$('sheet').scrollTop=0}
+
+// Press and hold (or right-click) marks a favorite. The tap that ends a hold must not open the app.
+let hold,held=false,down=false;
+document.querySelector('main').addEventListener('pointerdown',e=>{held=false;down=true;clearTimeout(hold);const a=e.target.closest('.app');if(a&&!edit&&e.button==0)hold=setTimeout(()=>{held=true;favorite(a.dataset.k)},500)});
+for(const x of['pointerup','pointercancel','scroll'])addEventListener(x,()=>{clearTimeout(hold);if(x!='scroll'){down=false;setTimeout(()=>held=false,80)}},{passive:true});
+document.querySelector('main').addEventListener('contextmenu',e=>{const a=e.target.closest('.app');if(!a)return;e.preventDefault();clearTimeout(hold);if(held||edit)return;held=down&&e.button!=2;favorite(a.dataset.k)});
+document.querySelector('main').addEventListener('click',e=>{
+  if(held){held=false;return}
+  const a=e.target.closest('.app');if(a)return edit?remove(a.dataset.k):launch(a.dataset.k,a);
+  const v=e.target.closest('[data-v]');if(v){S.view=v.dataset.v;save();draw();$('seg').querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+  if(e.target.closest('[data-find]'))openSheet($('q').value.trim());
+});
+$('day').addEventListener('click',e=>{const d=e.target.closest('[data-t]');if(d){t=+d.dataset.t;picked=true;draw();$('day').children[t].focus({preventScroll:true})}});
+$('edit').onclick=()=>{edit=!edit;draw()};
+$('q').oninput=draw;
+$('add').onclick=()=>openSheet();
+$('done').onclick=()=>$('sheet').close();
+$('sheet').onclick=e=>{if(e.target==$('sheet'))$('sheet').close()};
+$('sheet').onclose=()=>{$('q').value='';draw()};
+$('aq').oninput=drawList;
+$('list').onclick=e=>{
+  if(e.target.closest('[data-type]')){$('aq').placeholder='Example: bbc.com';$('aq').focus();return}
+  const a=e.target.closest('[data-a]');if(a){added.add(a.dataset.a);addApp(a.dataset.a);drawList()}
+  if(e.target.closest('[data-link]')){const u=asLink($('aq').value.trim()),k='own:'+u.href;S.own[k]=[u.hostname.replace(/^www\./,''),'Web links','link','#5a4b8c'];addApp(k);drawList()}
+};
+$('reset').onclick=()=>{S=fresh();edit=false;picked=false;t=clock();$('q').value='';save();draw();toast('Sample data restored')};
+$('stars').innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${(i*61.8+7)%100}%;top:${(i*i*7.3+i*13+4)%62}%;animation-delay:-${i%7*.6}s"></i>`).join('');
+setInterval(()=>{const n=clock();if(!picked&&n!=t&&!edit){t=n;draw()}},60000);
+draw();
+}
+</script>
+</body>
+</html>

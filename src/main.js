@@ -1,0 +1,142 @@
+// Starts the hub: connects the saved data and the core logic to the features on the page.
+// Features never talk to each other. They call the actions below, and everything is redrawn from the result.
+import { OWN_APPS } from './config/own-apps.js';
+import { POPULAR_APPS } from './config/popular-apps.js';
+import { CATEGORIES } from './config/categories.js';
+import { findApp, findApps } from './core/catalog.js';
+import { groupApps } from './core/groups.js';
+import * as Hub from './core/hub.js';
+import { detectPlatform, linkFor } from './core/platform.js';
+import { matches } from './core/search.js';
+import { KEY, load, save } from './core/storage.js';
+import { createStore } from './core/store.js';
+import { isHabit, suggest } from './core/suggestions.js';
+import { blockAt } from './core/time.js';
+import { times } from './core/wording.js';
+import { createAddApps } from './features/add-apps/add-apps.js';
+import { createAppList } from './features/app-list/app-list.js';
+import { fillFooter } from './features/footer/footer.js';
+import { createForNow } from './features/for-now/for-now.js';
+import { createSearchBar } from './features/search-bar/search-bar.js';
+import { createSky } from './features/sky/sky.js';
+import { createToast } from './shared/toast.js';
+
+const byId = id => document.getElementById(id);
+const currentBlock = () => blockAt(new Date());
+
+// ---- Data ----
+// Some browsers throw as soon as storage is mentioned; the hub then works without saving.
+const storage = (() => { try { return localStorage; } catch { return null; } })();
+const saved = load(storage);
+const hub = createStore(Hub.withOwnApps(saved.hub, OWN_APPS));             // kept between visits
+const view = createStore({ block: currentBlock(), query: '', editing: false });  // forgotten on leaving
+const setView = change => view.update(current => ({ ...current, ...change }));
+
+const toast = createToast(byId('toast'));
+let warnedAboutSaving = false;
+hub.subscribe(value => {
+  if (save(storage, value) || warnedAboutSaving) return;
+  warnedAboutSaving = true;
+  toast.show('This browser isn’t saving your changes');
+});
+
+// ---- Actions ----
+const platform = detectPlatform(navigator);
+const hrefFor = app => linkFor(app, platform);
+
+const changeHub = (change, ...details) => hub.update(current => change(current, ...details));
+
+const onOpen = app => changeHub(Hub.recordOpen, app.id, currentBlock());
+
+function onHold(app) {
+  changeHub(Hub.toggleFavorite, app.id);
+  toast.show(`${app.name} is ${Hub.isFavorite(hub.get(), app.id) ? 'now' : 'no longer'} a favorite`, () => changeHub(Hub.toggleFavorite, app.id));
+}
+
+function onRemove(app) {
+  changeHub(Hub.removeApp, app.id);
+  toast.show(`${app.name} removed`, () => changeHub(Hub.addApp, app.id));
+}
+
+function addChoices() {
+  const current = hub.get(), before = findApps(current, current.removed), wasRemoved = app => current.removed.includes(app.id);
+  const opens = app => Hub.totalOpens(current, app.id);
+  return {
+    before: before.map(app => ({ app, note: opens(app) ? `Opened ${times(opens(app))}. Your history comes back too.` : 'Never opened' })),
+    own: OWN_APPS.filter(app => !wasRemoved(app)).map(app => ({ app, note: 'Web app, nothing to install' })),
+    popular: POPULAR_APPS.filter(app => !wasRemoved(app)).map(app => ({ app, note: CATEGORIES[app.category] })),
+  };
+}
+
+// ---- Features ----
+const sky = createSky(byId('sky'), { onPickTime: block => setView({ block }) });
+const forNow = createForNow(byId('for-now'), { hrefFor, onOpen, onHold });
+const addApps = createAddApps(byId('add-apps'), {
+  getChoices: addChoices,
+  isInHub: app => hub.get().apps.includes(app.id),
+  isLinkInHub: link => hub.get().apps.includes(Hub.webLinkId(link.url)),
+  onAdd: app => changeHub(Hub.addApp, app.id),
+  onAddLink: link => changeHub(Hub.addWebLink, link),
+});
+const searchBar = createSearchBar(byId('search-bar'), { onSearch: query => setView({ query }), onAdd: () => openAdd() });
+const appList = createAppList(byId('app-list'), {
+  hrefFor, onOpen, onHold, onRemove,
+  onPickGrouping: grouping => changeHub(Hub.setGrouping, grouping),
+  onToggleEdit: () => setView({ editing: !view.get().editing }),
+  onFindInAdd: query => openAdd(query),
+});
+fillFooter(byId('footer'));
+
+function openAdd(query) {
+  toast.hide();
+  setView({ editing: false });
+  searchBar.clear();
+  addApps.open(query);
+}
+
+// ---- Drawing ----
+function skyText(best, block) {
+  if (best && isHabit(hub.get(), best, block)) return `You usually open ${best.name} at this time.`;
+  return 'Open your apps from here and I’ll learn what you use when.';
+}
+
+function render() {
+  const current = hub.get(), { block, query, editing } = view.get();
+  const apps = current.apps.map(id => findApp(current, id)).filter(Boolean);
+  const found = apps.filter(app => matches(app.name, query));
+  const suggested = suggest(current, apps, block);
+  const isFavorite = app => Hub.isFavorite(current, app.id), totalOf = app => Hub.totalOpens(current, app.id);
+
+  sky.render({ block, text: skyText(suggested[0], block) });
+  forNow.render({ apps: editing || query ? [] : suggested, isFavorite });
+  appList.render({
+    groups: groupApps(current, found, block, query ? 'used' : current.grouping),
+    grouping: current.grouping, query, editing, isEmpty: apps.length === 0,
+    isFavorite, totalOf, mostOpens: Math.max(0, ...apps.map(totalOf)),
+  });
+}
+
+// Drawing waits a moment so that a tapped link is still on the page while the browser follows it.
+let drawing;
+function renderSoon() { clearTimeout(drawing); drawing = setTimeout(render); }
+hub.subscribe(renderSoon);
+view.subscribe(renderSoon);
+
+// Go back to the real time of day when the user returns, and when a new part of the day starts.
+let lastBlock = currentBlock();
+function followClock() {
+  if (currentBlock() === lastBlock) return;
+  lastBlock = currentBlock();
+  setView({ block: lastBlock });
+}
+setInterval(followClock, 60_000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setView({ block: lastBlock = currentBlock() }); });
+
+// Another tab changed the hub: use its version so that neither overwrites the other.
+// Other apps on the same web address also save data, so look only at the hub's own.
+addEventListener('storage', event => {
+  if (event.key === KEY || event.key === null) hub.update(() => Hub.withOwnApps(load(storage).hub, OWN_APPS));
+});
+
+render();
+if (saved.damaged) toast.show('Your saved hub couldn’t be read, so it was reset');

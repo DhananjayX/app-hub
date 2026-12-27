@@ -1,0 +1,46 @@
+// Well-known apps that people can add with one tap.
+// `web` is required: phones usually open the installed app from it, and computers open the website.
+// `android` and `iphone` are only for apps whose web link does not open the installed app.
+// Check every entry on real phones and record it in docs/shortcut-checks.md.
+export const POPULAR_APPS = [
+  {
+    id: 'whatsapp', name: 'WhatsApp', category: 'communication', icon: 'chat', color: '#1b9e4b',
+    links: {
+      web: 'https://web.whatsapp.com/',
+      android: 'intent://send/#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=https%3A%2F%2Fwww.whatsapp.com%2F;end',
+      iphone: 'whatsapp://',
+    },
+  },
+  { id: 'gmail', name: 'Gmail', category: 'communication', icon: 'mail', color: '#d0453a',
+    links: { web: 'https://mail.google.com/', iphone: 'googlegmail://' } },
+  { id: 'instagram', name: 'Instagram', category: 'communication', icon: 'camera', color: '#c23a83',
+    links: { web: 'https://www.instagram.com/' } },
+  { id: 'facebook', name: 'Facebook', category: 'communication', icon: 'people', color: '#2a62c4',
+    links: { web: 'https://www.facebook.com/' } },
+  { id: 'telegram', name: 'Telegram', category: 'communication', icon: 'send', color: '#2387b8',
+    links: { web: 'https://web.telegram.org/', iphone: 'tg://' } },
+  { id: 'linkedin', name: 'LinkedIn', category: 'communication', icon: 'people', color: '#17629c',
+    links: { web: 'https://www.linkedin.com/' } },
+  { id: 'zoom', name: 'Zoom', category: 'communication', icon: 'video', color: '#2d6be0',
+    links: { web: 'https://app.zoom.us/wc/home', iphone: 'zoomus://' } },
+  { id: 'youtube', name: 'YouTube', category: 'media', icon: 'play', color: '#dc2626',
+    links: { web: 'https://www.youtube.com/' } },
+  { id: 'spotify', name: 'Spotify', category: 'media', icon: 'music', color: '#137a3e',
+    links: { web: 'https://open.spotify.com/' } },
+  { id: 'netflix', name: 'Netflix', category: 'media', icon: 'film', color: '#a3141c',
+    links: { web: 'https://www.netflix.com/' } },
+  { id: 'google-maps', name: 'Google Maps', category: 'travel', icon: 'pin', color: '#1a8a72',
+    links: { web: 'https://www.google.com/maps' } },
+  { id: 'uber', name: 'Uber', category: 'travel', icon: 'car', color: '#33373d',
+    links: { web: 'https://m.uber.com/ul/' } },
+  { id: 'google-calendar', name: 'Google Calendar', category: 'everyday', icon: 'calendar', color: '#3a6fd8',
+    links: { web: 'https://calendar.google.com/' } },
+  { id: 'google-photos', name: 'Google Photos', category: 'everyday', icon: 'picture', color: '#8a5a12',
+    links: { web: 'https://photos.google.com/' } },
+  { id: 'google-drive', name: 'Google Drive', category: 'everyday', icon: 'folder', color: '#2e7d57',
+    links: { web: 'https://drive.google.com/' } },
+  { id: 'paypal', name: 'PayPal', category: 'money', icon: 'bank', color: '#1f3f8f',
+    links: { web: 'https://www.paypal.com/' } },
+  { id: 'amazon', name: 'Amazon', category: 'shopping', icon: 'bag', color: '#b8620b',
+    links: { web: 'https://www.amazon.com/' } },
+];

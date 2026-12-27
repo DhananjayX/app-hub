@@ -1,0 +1,59 @@
+import { expect, opensAt, test } from './hub-page.js';
+
+test('a first visit shows the owner’s apps and no suggestions', async ({ hub }) => {
+  await hub.open();
+  await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Morning');
+  await expect(hub.tile('Easy Weather')).toBeVisible();
+  await expect(hub.page.locator('#for-now')).toBeHidden();
+});
+
+test('tapping Easy Weather opens it and counts it, even after a reload', async ({ hub, context }) => {
+  await hub.open();
+  const opened = context.waitForEvent('page');
+  await hub.tile('Easy Weather').click();
+  expect((await opened).url()).toBe('https://dhananjayx.github.io/easy-weather/');
+  expect((await hub.savedData()).opens['easy-weather']).toEqual(opensAt(1, 1));
+  await hub.page.reload();
+  await expect(hub.tile('Easy Weather')).toContainText('once');
+});
+
+test('phone apps use the link for the device', async ({ hub }, { project }) => {
+  await hub.open({ saved: { apps: ['whatsapp'] } });
+  const expected = { android: /^intent:.*package=com\.whatsapp/, iphone: /^whatsapp:/, computer: /^https:\/\/web\.whatsapp\.com/ };
+  await expect(hub.tile('WhatsApp')).toHaveAttribute('href', expected[project.name]);
+});
+
+test('the footer links to the source code and license', async ({ hub }) => {
+  await hub.open();
+  const footer = hub.page.locator('#footer');
+  await expect(footer.getByRole('link', { name: /DhananjayX/ })).toHaveAttribute('href', 'https://github.com/DhananjayX/app-hub');
+  await expect(footer.getByRole('link', { name: 'GPL-3.0 license' })).toHaveAttribute('href', /app-hub\/blob\/main\/LICENSE$/);
+});
+
+test('an app that is no longer listed does not break the hub', async ({ hub }) => {
+  await hub.open({ saved: { apps: ['gone-forever', 'gmail'] } });
+  await expect(hub.tile('Gmail')).toBeVisible();
+});
+
+test('damaged data does not break the hub, and the user is told', async ({ hub }) => {
+  await hub.open({ saved: '{broken' });
+  await expect(hub.tile('Easy Weather')).toBeVisible();
+  await expect(hub.toast).toContainText('couldn’t be read');
+});
+
+test('works when the browser blocks saving', async ({ hub }) => {
+  await hub.page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+  await hub.open();
+  await hub.page.getByRole('button', { name: 'Favorites' }).click();
+  await hub.page.clock.runFor(100);
+  await expect(hub.toast).toContainText('isn’t saving');
+  await expect(hub.page.getByRole('button', { name: 'Favorites' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the page never scrolls sideways', async ({ hub }) => {
+  await hub.open({ saved: { apps: ['whatsapp', 'gmail', 'google-calendar', 'google-maps', 'youtube'] } });
+  await hub.page.setViewportSize({ width: 340, height: 700 });
+  expect(await hub.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // Every tab must stay readable inside the bar.
+  expect(await hub.page.locator('.tabs').evaluate(tabs => tabs.scrollWidth <= tabs.clientWidth)).toBe(true);
+});
