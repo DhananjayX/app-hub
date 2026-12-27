@@ -104,12 +104,11 @@
   max-width: 420px;
   min-height: 52px;
   margin: auto;
-  padding: 4px 8px 4px 18px;
+  padding: 8px 18px;
+  overflow-wrap: anywhere;
   border-radius: var(--round);
   background: var(--accent);
   color: var(--on-accent);
 }
-.toast span { flex: 1; overflow-wrap: anywhere; }
-.toast button { padding: 0 12px; font-weight: 600; text-decoration: underline; }
 
 @media (min-width: 640px) { .tiles { --columns: 6; } }

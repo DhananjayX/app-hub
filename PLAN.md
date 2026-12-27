@@ -42,7 +42,7 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 - An app already in the hub shows as "Added" and is not added twice.
 
 ### 5. Hold an app
-- Holding an app for 1 second (or right-clicking it on a computer) makes it small, with a **star above** to make it a favorite and a **bin below** to remove it. **Undo** appears after either.
+- Holding an app for 1 second (or right-clicking it on a computer) makes it small, with a **star above** to make it a favorite and a **bin below** to remove it. There is no Undo: a removed app is at the top of the Add screen.
 - Tapping anywhere else closes the options.
 - An app that is removed and added back is still a favorite.
 - Possible later additions: reorder and rename.

@@ -152,6 +152,7 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | 12 base tests always run; the rest depend on the change | Fast publishing, with the most important things always checked |
 | 2026-12-27 | Hold an app for 1 second to remove it or make it a favorite; the pencil removes several | Quick for one, quick for many |
 | 2026-12-27 | Favorites have no star on the icon | Cleaner; the Favorites tab shows them |
+| 2026-12-27 | No Undo | Owner's choice; removed apps can be added back from the Add screen |
 | 2026-12-27 | Search appears only above 15 apps | Keeps the screen simple until it is needed |
 | 2026-12-27 | Favorites is one of the groupings | Quick to reach |
 | 2026-12-27 | Removed apps keep their history and appear first in Add | Easy to change your mind |

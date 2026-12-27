@@ -56,13 +56,13 @@ const changeHub = (change, ...details) => hub.update(current => change(current, 
 function toggleFavorite(app) {
   closeOptions();
   changeHub(Hub.toggleFavorite, app.id);
-  toast.show(`${app.name} is ${Hub.isFavorite(hub.get(), app.id) ? 'now' : 'no longer'} a favorite`, () => changeHub(Hub.toggleFavorite, app.id));
+  toast.show(`${app.name} is ${Hub.isFavorite(hub.get(), app.id) ? 'now' : 'no longer'} a favorite`);
 }
 
 function removeApp(app) {
   closeOptions();
   changeHub(Hub.removeApp, app.id);
-  toast.show(`${app.name} removed`, () => changeHub(Hub.addApp, app.id));
+  toast.show(`${app.name} removed`);
 }
 
 // What can be done with an app's tile, wherever it is shown. A tile's key says which one is being held.

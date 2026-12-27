@@ -6,14 +6,12 @@ const button = (scope, name) => scope.getByRole('button', { name, exact: true })
 const POPULAR = ['whatsapp', 'gmail', 'instagram', 'facebook', 'telegram', 'linkedin', 'zoom', 'youtube', 'spotify', 'netflix', 'google-maps', 'uber', 'google-calendar', 'google-photos', 'google-drive', 'paypal'];
 const options = (hub, name) => hub.apps.getByRole('group', { name: `Options for ${name}` });
 
-test('hold and remove, undo, remove again, then add back from the top with its history', { tag: '@base' }, async ({ hub }) => {
+test('hold and remove, then add back from the top with its history', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
-  const remove = async () => { await hub.hold(hub.tile('Gmail')); await button(options(hub, 'Gmail'), 'Remove Gmail').click(); };
-  await remove();
+  await hub.hold(hub.tile('Gmail'));
+  await button(options(hub, 'Gmail'), 'Remove Gmail').click();
   await expect(hub.tile('Gmail')).toHaveCount(0);
-  await button(hub.toast, 'Undo').click();
-  await expect(hub.tile('Gmail')).toBeVisible();
-  await remove();
+  await expect(hub.toast).toHaveText('Gmail removed');  // a message only, with no Undo
   await button(hub.page, 'Add apps').click();
   await expect(hub.add.locator('section').nth(1)).toContainText('You had these before');
   await expect(hub.add.locator('section').nth(1).locator('li').first()).toContainText('Opened 9 times');
