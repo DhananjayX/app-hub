@@ -94,7 +94,7 @@ Each must pass a test on a real Android phone and iPhone. Any that does not open
 | Area | What must be proven |
 | --- | --- |
 | Adding | Valid links are saved; unsafe, broken and duplicate links are refused |
-| Removing and order | Changes survive closing and reopening; Undo works; removed defaults stay removed |
+| Removing and order | Changes survive closing and reopening; removed apps stay removed; experimental apps cannot be removed |
 | Opening | Every entry uses the right link for Android, iPhone and computer; the open is counted; one bad entry does not break the hub |
 | Holding | Shows the options after 1 second and never opens the app; scrolling cancels it; favorites survive closing and reopening |
 | Search | Exact, partial and mistyped names; no match |
