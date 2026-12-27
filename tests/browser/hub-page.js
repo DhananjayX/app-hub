@@ -33,14 +33,14 @@ export const test = base.extend({
         await page.clock.runFor(1000);
       },
       savedData: () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY),
-      async hold(locator) {
+      async hold(locator, ms = 1600) {
         await locator.evaluate(tile => tile.scrollIntoView({ block: 'center' }));  // clear of the search bar
         const box = await locator.boundingBox();
         await page.mouse.move(box.x + box.width / 2, box.y + 30);
         await page.mouse.down();
-        await page.clock.runFor(600);
+        await page.clock.runFor(ms);
         await page.mouse.up();
-        await page.clock.runFor(600);
+        await page.clock.runFor(300);
       },
     });
     expect(errors).toEqual([]);

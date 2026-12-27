@@ -15,7 +15,9 @@
   --on-star: #15232f;
   --on-app: #fff;
   --backdrop: rgb(0 0 0 / .5);
-  --notice: #ffe9a6;       /* the install card, the same day and night */
+  --shadow: rgb(0 0 0 / .28);
+  --notice: rgb(255 233 166 / .92);  /* the install card, the same day and night */
+  --notice-edge: #e3bf5c;
   --on-notice: #15232f;
   --notice-accent: #0f5590;
   --on-notice-accent: #fff;
@@ -39,6 +41,8 @@
   --icon-large: 80px;
   --round: 16px;
   --round-small: 11px;
+
+  --bottom-used: 0px;      /* height of a bar fixed to the bottom, when there is one */
 
   /* Movement */
   --slow: .9s;

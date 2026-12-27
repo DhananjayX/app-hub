@@ -7,4 +7,5 @@ export const SITE = {
   licenseName: 'GPL-3.0 license',
   licenseUrl: 'https://github.com/DhananjayX/app-hub/blob/main/LICENSE',
   year: 2026,
+  searchAppearsAbove: 15,  // apps in the hub
 };

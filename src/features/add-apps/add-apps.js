@@ -50,9 +50,9 @@ export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd,
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 
   return {
-    open(query = '') {
+    open() {
       choices = getChoices();
-      input.value = query;
+      input.value = '';
       input.placeholder = SEARCH_HINT;
       render();
       dialog.showModal();

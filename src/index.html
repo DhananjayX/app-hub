@@ -44,22 +44,13 @@
 </header>
 
 <main id="main" class="column">
-  <section id="install" class="install" aria-label="Install App Hub" hidden>
-    <p><b>Install App Hub?</b> It opens from its own icon and works offline.</p>
-    <p class="install-steps" hidden></p>
-    <div><button type="button" class="button">Install</button><button type="button" class="text-button">Not now</button></div>
-  </section>
-
-  <section id="for-now" class="for-now" hidden>
-    <h2>For now</h2>
+  <section id="for-now" class="for-now">
+    <header><h2>For now</h2><button type="button" class="button">Add</button></header>
     <div class="tiles"></div>
   </section>
 
   <section id="app-list" aria-label="My apps">
-    <div class="toolbar">
-      <div class="tabs" role="group" aria-label="Group apps by"></div>
-      <button type="button" class="edit text-button">Edit</button>
-    </div>
+    <div class="tabs" role="group" aria-label="Group apps by"></div>
     <div class="groups"></div>
   </section>
 
@@ -77,12 +68,17 @@
   </footer>
 </main>
 
-<div id="search-bar" class="search-bar">
+<div id="search-bar" class="search-bar" hidden>
   <div class="column">
     <input type="search" placeholder="Search my apps" aria-label="Search my apps" autocomplete="off">
-    <button type="button" class="button">Add</button>
   </div>
 </div>
+
+<section id="install" class="install" aria-label="Add to home screen" hidden>
+  <p><b>Add to home screen?</b></p>
+  <p class="install-steps" hidden></p>
+  <div><button type="button">Install</button><button type="button">Not now</button></div>
+</section>
 
 <div id="toast" role="status"></div>
 

@@ -1,6 +1,21 @@
-.install { margin-top: 16px; padding: 14px 16px 8px; border-radius: var(--round); background: var(--notice); color: var(--on-notice); }
-.install div { display: flex; gap: 8px; margin-top: 8px; }
-.install .button { background: var(--notice-accent); color: var(--on-notice-accent); }
-.install .text-button { color: var(--notice-accent); }
-.install-steps { margin-top: 8px; }
+/* Floats over the bottom edge. It never dims or blocks the page. */
+.install {
+  position: fixed;
+  z-index: 4;
+  inset: auto 12px calc(var(--bottom-used) + 12px);
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  border: 1px solid var(--notice-edge);
+  border-radius: var(--round);
+  background: var(--notice);
+  color: var(--on-notice);
+  box-shadow: 0 6px 24px var(--shadow);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.install div { display: flex; gap: 10px; margin-top: 10px; }
+.install button { flex: 1; border: 1px solid var(--notice-accent); border-radius: 12px; font-weight: 600; color: var(--notice-accent); }
+.install button:first-child { background: var(--notice-accent); color: var(--on-notice-accent); }
+.install-steps { margin-top: 6px; font-size: 15px; }
 .site-footer #install-again { padding: 0; }

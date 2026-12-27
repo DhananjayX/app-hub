@@ -48,7 +48,9 @@
 }
 .tile-frame { position: relative; display: grid; place-items: center; height: var(--icon-size, var(--icon)); }
 .tile small { font-size: var(--text-small); color: var(--soft); }
-.tile:active .app-icon { transform: scale(.88); }
+.tile { -webkit-user-drag: none; }
+.tile:active .app-icon { transform: scale(.92); }
+.tile.holding .app-icon { transform: scale(.55); transition: transform 1.5s ease-in; }  /* as long as the hold takes */
 
 .badge {
   position: absolute;
@@ -60,16 +62,27 @@
   height: 24px;
   border: 2px solid var(--bg);
   border-radius: 50%;
+  background: var(--star);
+  color: var(--on-star);
 }
 .badge svg { width: 13px; height: 13px; }
-.badge.favorite { background: var(--star); color: var(--on-star); }
-.badge.remove { background: var(--danger); color: var(--on-danger); }
 
-/* Short message above the search bar. */
+/* What holding an app shows: favorite above the small icon, remove below it. */
+.options { --icon-size: 34px; gap: 0; }
+.options .app-icon { animation: none; }
+.option { display: grid; place-items: center; width: 100%; min-height: 48px; }
+.option span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; animation: pop .2s ease-out; }
+.option svg { width: 22px; height: 22px; }
+.option.favorite span { background: var(--card); color: var(--soft); }
+.option.favorite.on span { background: var(--star); color: var(--on-star); }
+.option.remove span { background: var(--danger); color: var(--on-danger); }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+
+/* Short message at the bottom. */
 .toast {
   position: fixed;
   z-index: 5;
-  inset: auto 16px 88px;
+  inset: auto 16px calc(var(--bottom-used) + 12px);
   display: flex;
   align-items: center;
   max-width: 420px;

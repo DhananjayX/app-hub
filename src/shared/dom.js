@@ -24,7 +24,8 @@ export function icon(name) {
 
 // Swaps the contents but leaves keyboard focus on the matching new element (same data-key).
 export function replaceContents(container, ...children) {
-  const key = container.contains(document.activeElement) ? document.activeElement.dataset.key : undefined;
+  const key = container.contains(document.activeElement) ? document.activeElement.closest('[data-key]')?.dataset.key : undefined;
   container.replaceChildren(...children);
-  if (key) [...container.querySelectorAll('[data-key]')].find(node => node.dataset.key === key)?.focus({ preventScroll: true });
+  const match = key && [...container.querySelectorAll('[data-key]')].find(node => node.dataset.key === key);
+  if (match) (match.matches('a, button') ? match : match.querySelector('a, button'))?.focus({ preventScroll: true });
 }

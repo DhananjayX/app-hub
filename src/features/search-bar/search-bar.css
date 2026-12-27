@@ -1,3 +1,4 @@
-.search-bar { position: fixed; z-index: 4; inset: auto 0 0; padding-block: 10px 14px; background: var(--bg); transition: background-color var(--slow); }
-.search-bar .column { display: flex; gap: 10px; }
-.search-bar .button { flex: none; height: 52px; padding: 0 20px; }
+.search-bar { position: fixed; z-index: 3; inset: auto 0 0; padding-block: 10px 14px; background: var(--bg); transition: background-color var(--slow); }
+
+/* Lifts whatever else floats at the bottom clear of the bar. */
+:root:has(.search-bar:not([hidden])) { --bottom-used: 76px; }

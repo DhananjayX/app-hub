@@ -137,7 +137,9 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | No framework, build step or server | Simple to read and change, and cheap to run for many users |
 | 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
 | 2026-12-27 | Suggest apps from open counts in 8 time blocks, kept on the phone | Simple, private and works offline |
-| 2026-12-27 | Press and hold marks a favorite; Favorites is one of the groupings | Quick to do, with no extra buttons |
+| 2026-12-27 | Hold an app for 1.5 seconds to remove it or make it a favorite; no Edit mode | One easy way to do both |
+| 2026-12-27 | Search appears only above 15 apps | Keeps the screen simple until it is needed |
+| 2026-12-27 | Favorites is one of the groupings | Quick to reach |
 | 2026-12-27 | Removed apps keep their history and appear first in Add | Easy to change your mind |
 | 2026-12-27 | Users can add or remove any app in their hub, including defaults | Each user controls their own hub |
 | 2026-12-27 | The hub is a web app only, not an Android or iPhone app | Owner's choice; listing installed apps is not needed |

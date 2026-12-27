@@ -2,8 +2,9 @@
 // Features never talk to each other. They call the actions below, and everything is redrawn from the result.
 import { OWN_APPS } from './config/own-apps.js';
 import { POPULAR_APPS } from './config/popular-apps.js';
+import { SITE } from './config/site.js';
 import { CATEGORIES } from './config/categories.js';
-import { findApp, findApps } from './core/catalog.js';
+import { findApps } from './core/catalog.js';
 import { groupApps } from './core/groups.js';
 import * as Hub from './core/hub.js';
 import { detectPlatform, linkFor } from './core/platform.js';
@@ -31,7 +32,7 @@ const currentBlock = () => blockAt(new Date());
 const storage = (() => { try { return localStorage; } catch { return null; } })();
 const saved = load(storage);
 const hub = createStore(Hub.withOwnApps(saved.hub, OWN_APPS));             // kept between visits
-const view = createStore({ block: currentBlock(), query: '', editing: false });  // forgotten on leaving
+const view = createStore({ block: currentBlock(), query: '', optionsKey: null });  // forgotten on leaving
 const setView = change => view.update(current => ({ ...current, ...change }));
 
 const toast = createToast(byId('toast'));
@@ -48,17 +49,28 @@ const hrefFor = app => linkFor(app, platform);
 
 const changeHub = (change, ...details) => hub.update(current => change(current, ...details));
 
-const onOpen = app => changeHub(Hub.recordOpen, app.id, currentBlock());
-
-function onHold(app) {
+function toggleFavorite(app) {
+  closeOptions();
   changeHub(Hub.toggleFavorite, app.id);
   toast.show(`${app.name} is ${Hub.isFavorite(hub.get(), app.id) ? 'now' : 'no longer'} a favorite`, () => changeHub(Hub.toggleFavorite, app.id));
 }
 
-function onRemove(app) {
+function removeApp(app) {
+  closeOptions();
   changeHub(Hub.removeApp, app.id);
   toast.show(`${app.name} removed`, () => changeHub(Hub.addApp, app.id));
 }
+
+// What can be done with an app's tile, wherever it is shown. A tile's key says which one is being held.
+const tileActions = {
+  onOpen: app => changeHub(Hub.recordOpen, app.id, currentBlock()),
+  onHold: key => setView({ optionsKey: key }),
+  onFavorite: toggleFavorite,
+  onRemove: removeApp,
+};
+function closeOptions() { if (view.get().optionsKey) setView({ optionsKey: null }); }
+document.addEventListener('pointerdown', event => { if (!event.target.closest('.options')) closeOptions(); });
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeOptions(); });
 
 function addChoices() {
   const current = hub.get(), before = findApps(current, current.removed), wasRemoved = app => current.removed.includes(app.id);
@@ -72,7 +84,7 @@ function addChoices() {
 
 // ---- Features ----
 const sky = createSky(byId('sky'), { onPickTime: block => setView({ block }) });
-const forNow = createForNow(byId('for-now'), { hrefFor, onOpen, onHold });
+const forNow = createForNow(byId('for-now'), { hrefFor, tileActions, onAdd: openAdd });
 const addApps = createAddApps(byId('add-apps'), {
   getChoices: addChoices,
   isInHub: app => hub.get().apps.includes(app.id),
@@ -80,12 +92,10 @@ const addApps = createAddApps(byId('add-apps'), {
   onAdd: app => changeHub(Hub.addApp, app.id),
   onAddLink: link => changeHub(Hub.addWebLink, link),
 });
-const searchBar = createSearchBar(byId('search-bar'), { onSearch: query => setView({ query }), onAdd: () => openAdd() });
+const searchBar = createSearchBar(byId('search-bar'), { onSearch: query => setView({ query }) });
 const appList = createAppList(byId('app-list'), {
-  hrefFor, onOpen, onHold, onRemove,
+  hrefFor, tileActions,
   onPickGrouping: grouping => changeHub(Hub.setGrouping, grouping),
-  onToggleEdit: () => setView({ editing: !view.get().editing }),
-  onFindInAdd: query => openAdd(query),
 });
 fillFooter(byId('footer'));
 createInstall({ card: byId('install'), againButton: byId('install-again'), storage });
@@ -95,11 +105,10 @@ for (const area of [byId('sky'), byId('main')]) {
   onSwipe(area, step => { if (!view.get().query) changeHub(Hub.stepGrouping, step); });
 }
 
-function openAdd(query) {
+function openAdd() {
   toast.hide();
-  setView({ editing: false });
   searchBar.clear();
-  addApps.open(query);
+  addApps.open();
 }
 
 // ---- Drawing ----
@@ -109,17 +118,20 @@ function skyText(best, block) {
 }
 
 function render() {
-  const current = hub.get(), { block, query, editing } = view.get();
-  const apps = current.apps.map(id => findApp(current, id)).filter(Boolean);
+  const current = hub.get(), { block, optionsKey } = view.get();
+  const apps = findApps(current, current.apps);
+  const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
   const found = apps.filter(app => matches(app.name, query));
   const suggested = suggest(current, apps, block);
   const isFavorite = app => Hub.isFavorite(current, app.id), totalOf = app => Hub.totalOpens(current, app.id);
 
   sky.render({ block, text: skyText(suggested[0], block) });
-  forNow.render({ apps: editing || query ? [] : suggested, isFavorite });
+  forNow.render({ apps: query ? [] : suggested, isFavorite, optionsKey });
+  searchBar.render({ visible: canSearch });
   appList.render({
     groups: groupApps(current, found, block, query ? 'used' : current.grouping),
-    grouping: current.grouping, query, editing, isEmpty: apps.length === 0,
+    grouping: current.grouping, query, optionsKey, isEmpty: apps.length === 0,
+    showHoldTip: !current.favorites.length && !current.removed.length,  // until they have used it once
     isFavorite, totalOf, mostOpens: Math.max(0, ...apps.map(totalOf)),
   });
 }

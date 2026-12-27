@@ -1,5 +1,8 @@
-.for-now .tiles { --columns: 3; --icon-size: var(--icon-large); }
-.for-now .app-icon { animation: bob 4s ease-in-out infinite alternate; }
-.for-now .tile:nth-child(2) .app-icon { animation-delay: -1.4s; }
-.for-now .tile:nth-child(3) .app-icon { animation-delay: -2.7s; }
+.for-now header { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 12px; }
+.for-now h2 { margin: 0; }
+.for-now .tiles { --columns: 3; }
+.for-now .tile:not(.options) { --icon-size: var(--icon-large); }
+.for-now .tile:not(.options, .holding) .app-icon { animation: bob 4s ease-in-out infinite alternate; }
+.for-now .tile:nth-child(2):not(.options, .holding) .app-icon { animation-delay: -1.4s; }
+.for-now .tile:nth-child(3):not(.options, .holding) .app-icon { animation-delay: -2.7s; }
 @keyframes bob { to { transform: translateY(-5px); } }

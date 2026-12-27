@@ -27,12 +27,12 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 2. **For now:** 3 apps suggested for this time of day.
 3. **All apps,** scrollable. The user picks the grouping: **Most used** (default), **Favorites**, **Time** or **Theme** (such as Communication, or Bank and money). More-used apps have bigger icons. Swiping left or right on the sky or the apps moves between the groupings.
 4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
-5. **Search and Add,** always visible at the bottom.
+5. **Add button** at the top right, beside the "For now" title.
+6. **Search** at the bottom, only when the hub has more than 15 apps.
 
 ### 3. Search
+- Looks only at apps already in the hub.
 - Filters as the user types and forgives small typing mistakes.
-- Shows the user's apps first, then ready-made apps they could add.
-- No match: offers **Add a web link**.
 
 ### 4. Add
 - **You had these before:** removed apps come first, latest on top. Adding one back restores its open counts.
@@ -41,9 +41,10 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 - **Add link,** always at the top: paste an address, check the name, save. Only `https` links are accepted.
 - An app already in the hub shows as "Added" and is not added twice.
 
-### 5. Edit
-- Tap **Edit**, then tap any app to remove it. **Undo** appears after removing.
-- Press and hold an app (right-click on a computer) to make it a favorite, and again to undo that. Favorites show a star. An app that is removed and added back is still a favorite.
+### 5. Hold an app
+- Holding an app for 1.5 seconds (or right-clicking it on a computer) makes it small, with a **star above** to make it a favorite and a **bin below** to remove it. **Undo** appears after either.
+- Tapping anywhere else closes the options.
+- Favorites show a star. An app that is removed and added back is still a favorite.
 - Possible later additions: reorder and rename.
 
 ### 6. Settings
@@ -95,7 +96,7 @@ Each must pass a test on a real Android phone and iPhone. Any that does not open
 | Adding | Valid links are saved; unsafe, broken and duplicate links are refused |
 | Removing and order | Changes survive closing and reopening; Undo works; removed defaults stay removed |
 | Opening | Every entry uses the right link for Android, iPhone and computer; the open is counted; one bad entry does not break the hub |
-| Favorites | Holding adds or removes a favorite and never opens the app; scrolling never does either; favorites survive closing and reopening |
+| Holding | Shows the options after 1.5 seconds and never opens the app; scrolling cancels it; favorites survive closing and reopening |
 | Search | Exact, partial and mistyped names; no match |
 | Top used and suggestions | Correct ranking for known histories; hidden when there is too little data |
 | Saved data | Damaged or older data does not crash the hub or lose the list without warning |
@@ -109,7 +110,7 @@ Tests run automatically on every change, and a failing test blocks publishing. O
 **Built and tested**
 - Automated checks
 - Home, opening the real Easy Weather
-- Add, Edit, favorites, search and grouping
+- Add, hold to remove or favorite, search and grouping
 - Counts, top used and suggestions
 - Installing to the home screen, and offline use
 - Swiping left or right to change tabs

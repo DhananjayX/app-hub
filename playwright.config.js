@@ -8,10 +8,11 @@ export default defineConfig({
   testDir: 'tests/browser',
   fullyParallel: true,
   forbidOnly: true,
+  workers: 3,
   timeout: 15_000,
   reporter: 'list',
   use: { baseURL: `http://127.0.0.1:${PORT}`, timezoneId: 'America/New_York' },
-  webServer: { command: `scripts/dev.sh ${PORT}`, url: `http://127.0.0.1:${PORT}`, stderr: 'ignore' },
+  webServer: { command: `node tests/browser/server.js ${PORT}`, url: `http://127.0.0.1:${PORT}`, stderr: 'ignore' },
   projects: [
     { name: 'android', use: inChrome('Pixel 7') },
     { name: 'iphone', use: inChrome('iPhone 15') },

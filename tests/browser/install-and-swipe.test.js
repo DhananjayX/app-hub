@@ -38,16 +38,21 @@ test('swiping across an app neither opens it nor makes it a favorite', async ({ 
   expect((await hub.savedData()).favorites).toEqual([]);
 });
 
-test('Install uses the browser’s prompt when there is one', async ({ hub }) => {
+test('the install card waits 5 seconds, then uses the browser’s prompt', async ({ hub }) => {
   await hub.open();
   await hub.page.evaluate(() => {
     const offer = new Event('beforeinstallprompt', { cancelable: true });
     offer.prompt = () => { window.prompted = true; };
     dispatchEvent(offer);
   });
+  await expect(hub.page.locator('#install')).toBeHidden();
+  await hub.page.clock.runFor(5000);
   await hub.page.locator('#install').getByRole('button', { name: 'Install' }).click();
   expect(await hub.page.evaluate(() => window.prompted)).toBe(true);
   await hub.page.evaluate(() => dispatchEvent(new Event('appinstalled')));
+  await hub.page.reload();
+  await hub.page.clock.runFor(6000);
+  await expect(hub.tile('Easy Weather')).toBeVisible();
   await expect(hub.page.locator('#install')).toBeHidden();
 });
 
@@ -55,11 +60,12 @@ test('phones without a prompt get steps, and Not now is remembered', async ({ hu
   test.skip(project.name === 'computer', 'computers only install through the browser’s prompt');
   await hub.open();
   const card = hub.page.locator('#install');
+  await hub.page.clock.runFor(5000);
   await card.getByRole('button', { name: 'Install' }).click();
   await expect(card).toContainText(project.name === 'iphone' ? 'Share button' : 'browser’s menu');
   await card.getByRole('button', { name: 'Not now' }).click();
   await hub.page.reload();
-  await expect(hub.tile('Easy Weather')).toBeVisible();
+  await hub.page.clock.runFor(6000);
   await expect(card).toBeHidden();
   await hub.page.getByRole('button', { name: 'Install app' }).click();
   await expect(card).toBeVisible();

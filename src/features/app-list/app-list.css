@@ -1,8 +1,3 @@
-.toolbar { display: flex; align-items: center; gap: 8px; margin-top: 30px; }
-.tabs { flex: 1; display: flex; padding: 3px; border-radius: 14px; background: var(--card); }
+.tabs { display: flex; margin-top: 24px; padding: 3px; border-radius: 14px; background: var(--card); }
 .tabs button { flex: 1 1 auto; padding: 0 4px; border-radius: var(--round-small); font-size: var(--text-label); white-space: nowrap; color: var(--soft); }
 .tabs [aria-pressed=true] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
-
-.editing .app-icon { animation: jiggle .28s infinite alternate; }
-.editing .tile:nth-child(even) .app-icon { animation-delay: -.14s; }
-@keyframes jiggle { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }

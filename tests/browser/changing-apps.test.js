@@ -3,13 +3,17 @@ import { expect, opensAt, test } from './hub-page.js';
 const saved = { apps: ['gmail', 'youtube'], opens: { gmail: opensAt(1, 9) } };
 const button = (scope, name) => scope.getByRole('button', { name, exact: true });
 
-test('remove, undo, remove again, then add back from the top with its history', async ({ hub }) => {
+const POPULAR = ['whatsapp', 'gmail', 'instagram', 'facebook', 'telegram', 'linkedin', 'zoom', 'youtube', 'spotify', 'netflix', 'google-maps', 'uber', 'google-calendar', 'google-photos', 'google-drive', 'paypal'];
+const options = (hub, name) => hub.apps.getByRole('group', { name: `Options for ${name}` });
+
+test('hold and remove, undo, remove again, then add back from the top with its history', async ({ hub }) => {
   await hub.open({ saved });
-  await button(hub.page, 'Edit').click();
-  await button(hub.page, 'Remove Gmail').click();
-  await expect(button(hub.page, 'Remove Gmail')).toHaveCount(0);
+  const remove = async () => { await hub.hold(hub.tile('Gmail')); await button(options(hub, 'Gmail'), 'Remove Gmail').click(); };
+  await remove();
+  await expect(hub.tile('Gmail')).toHaveCount(0);
   await button(hub.toast, 'Undo').click();
-  await button(hub.page, 'Remove Gmail').click();
+  await expect(hub.tile('Gmail')).toBeVisible();
+  await remove();
   await button(hub.page, 'Add').click();
   await expect(hub.add.locator('section').nth(1)).toContainText('You had these before');
   await expect(hub.add.locator('section').nth(1).locator('li').first()).toContainText('Opened 9 times');
@@ -21,9 +25,9 @@ test('remove, undo, remove again, then add back from the top with its history', 
 
 test('a removed owner app stays removed after a reload', async ({ hub }) => {
   await hub.open({ saved });
-  await button(hub.page, 'Edit').click();
-  await button(hub.page, 'Remove Easy Weather').click();
-  await expect(button(hub.page, 'Remove Easy Weather')).toHaveCount(0);
+  await hub.hold(hub.tile('Easy Weather'));
+  await button(options(hub, 'Easy Weather'), 'Remove Easy Weather').click();
+  await expect(hub.tile('Easy Weather')).toHaveCount(0);
   await hub.page.reload();
   await expect(hub.tile('Gmail')).toBeVisible();
   await expect(hub.tile('Easy Weather')).toHaveCount(0);
@@ -46,61 +50,112 @@ test('add a web link once, and refuse unsafe ones', async ({ hub }) => {
   await expect(hub.tile('bbc.com')).toHaveAttribute('href', 'https://bbc.com/news');
 });
 
-test('holding marks a favorite without opening the app, and holding again undoes it', async ({ hub, context }) => {
+test('holding shows the star above the small app and the bin below it, and never opens the app', async ({ hub, context }) => {
   await hub.open({ saved });
   await hub.hold(hub.tile('Gmail'));
-  await expect(hub.toast).toContainText('Gmail is now a favorite');
-  await expect(hub.tile('Gmail')).toHaveAccessibleName('Open Gmail, favorite');
-  await hub.hold(hub.tile('Gmail'));
-  await expect(hub.tile('Gmail')).toHaveAccessibleName('Open Gmail');
+  const box = async locator => (await locator.boundingBox());
+  const star = await box(button(options(hub, 'Gmail'), 'Make Gmail a favorite')), bin = await box(button(options(hub, 'Gmail'), 'Remove Gmail'));
+  const app = await box(options(hub, 'Gmail').locator('.app-icon'));
+  expect(star.y).toBeLessThan(app.y);
+  expect(bin.y).toBeGreaterThan(app.y);
+  expect(app.width).toBeLessThan(45);
+  for (const target of [star, bin]) expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
   expect(context.pages()).toHaveLength(1);
   expect((await hub.savedData()).opens.gmail).toEqual(opensAt(1, 9));
 });
 
-test('Android’s own hold signal marks a favorite once', async ({ hub }) => {
+test('the star makes a favorite, and the same way undoes it', async ({ hub }) => {
   await hub.open({ saved });
-  await hub.tile('Gmail').dispatchEvent('pointerdown', { button: 0 });
-  await hub.page.clock.runFor(450);
-  await hub.tile('Gmail').dispatchEvent('contextmenu');
-  await hub.page.clock.runFor(500);
-  expect((await hub.savedData()).favorites).toEqual(['gmail']);
+  await hub.hold(hub.tile('Gmail'));
+  await button(options(hub, 'Gmail'), 'Make Gmail a favorite').click();
+  await expect(hub.toast).toContainText('Gmail is now a favorite');
+  await expect(hub.tile('Gmail')).toHaveAccessibleName('Open Gmail, favorite');
+  await hub.hold(hub.tile('Gmail'));
+  await button(options(hub, 'Gmail'), 'Remove Gmail from favorites').click();
+  await expect(hub.tile('Gmail')).toHaveAccessibleName('Open Gmail');
 });
 
-test('moving a finger to scroll does not mark a favorite', async ({ hub }) => {
+test('suggested apps have the same options', async ({ hub }) => {
+  await hub.open({ saved });
+  const forNow = hub.page.locator('#for-now');
+  await hub.hold(forNow.getByRole('link', { name: 'Open Gmail' }));
+  await button(forNow, 'Remove Gmail').click();
+  await expect(hub.tile('Gmail')).toHaveCount(0);
+});
+
+test('tapping elsewhere or Escape closes the options', async ({ hub }) => {
+  await hub.open({ saved });
+  await hub.hold(hub.tile('Gmail'));
+  await hub.page.locator('#sky h1').click();
+  await expect(options(hub, 'Gmail')).toHaveCount(0);
+  await hub.hold(hub.tile('Gmail'));
+  await hub.page.keyboard.press('Escape');
+  await expect(options(hub, 'Gmail')).toHaveCount(0);
+  await expect(hub.tile('Gmail')).toBeVisible();
+});
+
+test('the options wait for the full 1.5 seconds, even when Android signals a hold earlier', async ({ hub }) => {
+  await hub.open({ saved });
+  const tile = hub.tile('Gmail');
+  await tile.dispatchEvent('pointerdown', { button: 0 });
+  await hub.page.clock.runFor(500);
+  await tile.dispatchEvent('contextmenu');
+  await hub.page.clock.runFor(900);
+  await expect(options(hub, 'Gmail')).toHaveCount(0);
+  await hub.page.clock.runFor(200);
+  await expect(options(hub, 'Gmail')).toBeVisible();
+});
+
+test('moving a finger to scroll cancels the hold', async ({ hub }) => {
   await hub.open({ saved });
   const tile = hub.tile('Gmail');
   await tile.dispatchEvent('pointerdown', { button: 0, clientX: 50, clientY: 500 });
   await tile.dispatchEvent('pointermove', { clientX: 50, clientY: 470 });
-  await hub.page.clock.runFor(1000);
-  await expect(tile).toHaveAccessibleName('Open Gmail');
+  await hub.page.clock.runFor(2000);
+  await expect(tile).toBeVisible();
+  await expect(options(hub, 'Gmail')).toHaveCount(0);
 });
 
-test('search forgives a typing mistake and offers Add when nothing is found', async ({ hub }) => {
-  await hub.open({ saved });
+test('search appears above 15 apps, forgives a typing mistake and looks only in the hub', async ({ hub }) => {
+  await hub.open({ saved: { apps: POPULAR.slice(0, 14) } });  // Easy Weather makes 15
   const search = hub.page.getByRole('searchbox', { name: 'Search my apps' });
+  await expect(search).toBeHidden();
+  await button(hub.page, 'Add').click();
+  await button(hub.add, 'Add Google Drive').click();
+  await button(hub.add, 'Done').click();
+  await expect(search).toBeVisible();
   await search.fill('yuotube');
   await expect(hub.apps.locator('.tile')).toHaveCount(1);
   await expect(hub.tile('YouTube')).toBeVisible();
-  await search.fill('spotify');
-  await button(hub.page, 'Look for it in Add').click();
-  await expect(button(hub.add, 'Add Spotify')).toBeVisible();
+  await search.fill('paypal');  // popular, but not in this hub
+  await expect(hub.apps).toContainText('No app called “paypal” in your hub.');
+});
+
+test('removing down to 15 apps while searching brings all apps back', async ({ hub }) => {
+  await hub.open({ saved: { apps: POPULAR.slice(0, 15) } });
+  await hub.page.getByRole('searchbox', { name: 'Search my apps' }).fill('zoom');
+  await expect(hub.apps.locator('.tile')).toHaveCount(1);
+  await hub.hold(hub.tile('Zoom'));
+  await button(options(hub, 'Zoom'), 'Remove Zoom').click();
+  await expect(hub.apps.locator('.tile')).toHaveCount(15);
 });
 
 test('two tabs stay in step', async ({ hub, context }) => {
   await hub.open({ saved });
   const other = await context.newPage();
   await other.goto('/');
-  await other.getByRole('button', { name: 'Edit' }).click();
-  await other.getByRole('button', { name: 'Remove Gmail' }).click();
+  await other.locator('#app-list').getByRole('link', { name: 'Open Gmail' }).click({ button: 'right' });
+  await other.locator('#app-list').getByRole('button', { name: 'Remove Gmail' }).click();
   await expect.poll(async () => { await hub.page.clock.runFor(50); return hub.tile('Gmail').count(); }).toBe(0);
 });
 
 test('everything can be done with the keyboard', async ({ hub, context }) => {
   await hub.open({ saved });
-  await button(hub.page, 'Edit').focus();
-  await hub.page.keyboard.press('Enter');
-  await expect(button(hub.page, 'Done')).toBeFocused();
-  await hub.page.keyboard.press('Enter');
+  await hub.tile('Gmail').focus();
+  await hub.tile('Gmail').dispatchEvent('contextmenu');  // what the keyboard's menu key sends
+  await expect(button(options(hub, 'Gmail'), 'Make Gmail a favorite')).toBeFocused();
+  await hub.page.keyboard.press('Escape');
+  await expect(hub.tile('Gmail')).toBeFocused();
   const opened = context.waitForEvent('page');
   await hub.tile('YouTube').focus();  // a web link on every device
   await hub.page.keyboard.press('Enter');
