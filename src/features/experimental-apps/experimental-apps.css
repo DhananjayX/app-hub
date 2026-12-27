@@ -1,6 +1,14 @@
-.experimental-apps header { display: flex; align-items: center; margin: 12px -6px 8px 0; }
-.experimental-apps h2 { flex: 1; margin: 0; }
-.experimental-apps .tiles { padding: 14px 8px; border-radius: var(--round); background: var(--experimental); }
-.experimental-apps .tile:not(.options, .removable) .app-icon { animation: bob 4s ease-in-out infinite alternate; }
-.experimental-apps .tile:nth-child(even):not(.options, .removable) .app-icon { animation-delay: -2s; }
+.experimental-apps h2 { margin: 18px 0 10px; }
+.experimental-apps .tiles { position: relative; isolation: isolate; overflow: hidden; padding: 16px 8px; border-radius: 20px; background: var(--experimental); }
+.experimental-apps .tile::before { content: none; }  /* the panel is the background here */
+
+/* Soft bubbles that drift behind the apps. */
+.experimental-apps .tiles::before,
+.experimental-apps .tiles::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; background: var(--experimental-glow); animation: float 9s ease-in-out infinite alternate; }
+.experimental-apps .tiles::before { width: 150px; height: 150px; top: -60px; right: 14%; }
+.experimental-apps .tiles::after { width: 90px; height: 90px; right: -14px; bottom: -34px; animation-duration: 7s; animation-delay: -3s; }
+@keyframes float { to { transform: translate(-26px, 16px) scale(1.12); } }
+
+.experimental-apps .tile:not(.options) .app-icon { animation: bob 4s ease-in-out infinite alternate; }
+.experimental-apps .tile:nth-child(even):not(.options) .app-icon { animation-delay: -2s; }
 @keyframes bob { from { transform: translateY(2px); } to { transform: translateY(-3px); } }

@@ -1,5 +1,5 @@
 // Splits the user's apps into the titled groups shown on screen.
-// Each group is { id, title, note, apps, count }, where count(app) is the number shown under it.
+// Each group is { id, title, note, apps, count }. The title is empty when the tab already says it all, and count(app) is the number shown under it.
 import { CATEGORIES } from '../config/categories.js';
 import { TIME_BLOCKS } from '../config/time-blocks.js';
 import { isFavorite, opensOf, totalOpens } from './hub.js';
@@ -8,7 +8,7 @@ const MAX_PER_BLOCK = 4;
 const mostFirst = count => (a, b) => count(b) - count(a);
 
 const GROUPERS = {
-  used: (hub, apps, block, count) => [{ id: 'used', title: 'All', apps, count }],
+  used: (hub, apps, block, count) => [{ id: 'used', title: '', apps, count }],
 
   favorites: (hub, apps, block, count) =>
     [{ id: 'favorites', title: 'Favorites', apps: apps.filter(app => isFavorite(hub, app.id)), count }],

@@ -32,7 +32,7 @@ test('the sky moves on when a new part of the day starts', async ({ hub }) => {
 
 test('each tab groups the apps, and the choice is remembered', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
-  const titles = hub.apps.locator('h2'), tab = name => hub.page.getByRole('button', { name, exact: true }).click();
+  const titles = hub.apps.locator('.groups h2'), tab = name => hub.page.getByRole('button', { name, exact: true }).click();
   expect((await names(hub.apps)).slice(0, 2)).toEqual(['Gmail', 'YouTube']);
   await tab('Theme');
   await expect(titles).toHaveText(['Everyday', 'Communication', 'Bank and money', 'Watch and listen']);

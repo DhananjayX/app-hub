@@ -87,10 +87,7 @@ function addChoices() {
 
 // ---- Features ----
 const sky = createSky(byId('sky'), { onPickTime: block => setView({ block }) });
-const experimentalApps = createExperimentalApps(byId('experimental-apps'), {
-  hrefFor, tileActions, onAdd: openAdd,
-  onToggleEdit: () => setView({ editing: !view.get().editing }),
-});
+const experimentalApps = createExperimentalApps(byId('experimental-apps'), { hrefFor, tileActions });
 const addApps = createAddApps(byId('add-apps'), {
   getChoices: addChoices,
   isInHub: app => hub.get().apps.includes(app.id),
@@ -100,7 +97,8 @@ const addApps = createAddApps(byId('add-apps'), {
 });
 const searchBar = createSearchBar(byId('search-bar'), { onSearch: query => setView({ query }) });
 const appList = createAppList(byId('app-list'), {
-  hrefFor, tileActions,
+  hrefFor, tileActions, onAdd: openAdd,
+  onToggleEdit: () => setView({ editing: !view.get().editing }),
   onPickGrouping: grouping => changeHub(Hub.setGrouping, grouping),
 });
 createFooter(byId('footer'), { privacyDialog: byId('privacy') });
@@ -138,12 +136,12 @@ function render() {
   sky.render({ block, text: skyText(best, block) });
   experimentalApps.render({
     apps: query ? [] : apps.filter(app => app.experimental),
-    isFavorite, optionsKey, editing, canEdit,
+    isFavorite, optionsKey,
   });
   searchBar.render({ visible: canSearch });
   appList.render({
     groups: groupApps(arranged, found, block, query ? 'used' : current.grouping),
-    grouping: current.grouping, query, optionsKey, editing, isEmpty: !hasOwnChoices,
+    grouping: current.grouping, query, optionsKey, editing, canEdit, isEmpty: !hasOwnChoices,
     showHoldTip: !current.favorites.length && !current.removed.length,  // until they have used it once
     isFavorite, totalOf, mostOpens: Math.max(0, ...apps.map(totalOf)),
   });

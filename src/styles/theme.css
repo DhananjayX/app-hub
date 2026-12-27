@@ -14,7 +14,8 @@
   --star: #ffd23f;
   --on-star: #15232f;
   --on-app: #fff;
-  --experimental: #ffdf9e;
+  --experimental: linear-gradient(120deg, #ffe066, #ffb84d 55%, #ff9a76);
+  --experimental-glow: rgb(255 255 255 / .28);
   --backdrop: rgb(0 0 0 / .5);
   --shadow: rgb(0 0 0 / .28);
   --notice: rgb(255 233 166 / .92);  /* the install card, the same day and night */
@@ -59,7 +60,8 @@
   --soft: #a3b4c2;
   --accent: #7cbcf2;
   --on-accent: #0f1820;
-  --experimental: #5a4214;
+  --experimental: linear-gradient(120deg, #7d5410, #8c4118 55%, #7c2d3c);
+  --experimental-glow: rgb(255 255 255 / .09);
   --brand: #c3d0da;
   --on-brand: #15202a;
 }

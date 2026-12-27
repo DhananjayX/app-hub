@@ -27,7 +27,7 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 2. **Experimental apps:** the owner's own web apps, on a yellow background here and wherever else they are listed.
 3. **All apps,** scrollable. The user picks the grouping: **All** (default, most used first), **Theme** (such as Communication, or Bank and money), **Time** or **Favorites**. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the groupings.
 4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
-5. **Pencil and + buttons** at the top right, beside the title. The pencil lets the user tap several apps to remove them.
+5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them.
 6. **Search** at the bottom, only when the hub has more than 15 apps.
 
 ### 3. Search

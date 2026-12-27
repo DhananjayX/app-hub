@@ -12,7 +12,9 @@
 }
 .button:disabled { background: none; color: var(--soft); cursor: default; }
 /* The owner's experimental apps, wherever they are listed. */
-.experimental { border-radius: 10px; background: var(--experimental); box-shadow: 0 0 0 5px var(--experimental); }
+.experimental { isolation: isolate; }
+.experimental::before { content: ''; position: absolute; z-index: -1; inset: -6px -3px; border-radius: 14px; background: var(--experimental); }
+.tile.experimental small { color: inherit; }
 
 /* Small round button with only an icon. */
 .icon-button { display: grid; place-items: center; width: var(--tap); }
