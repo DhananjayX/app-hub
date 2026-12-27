@@ -2,6 +2,7 @@
 import { APP_DIRECTORY } from '../config/app-directory.js';
 import { OWN_APPS } from '../config/own-apps.js';
 import { POPULAR_APPS } from '../config/popular-apps.js';
+import { SITE_COLORS, SITE_DIRECTORY } from '../config/site-directory.js';
 
 export const EXPERIMENTAL_APPS = OWN_APPS.map(app => ({ ...app, experimental: true }));
 const fromDirectory = ({ site, ...app }) => ({ ...app, links: { web: `https://${site}` } });
@@ -10,9 +11,12 @@ const BY_ID = new Map(LISTED_APPS.map(app => [app.id, app]));
 
 // ---- Websites ----
 export const hostOf = url => new URL(url).hostname.replace(/^www\./, '');
-// Apps whose link is a whole website, not one page of it.
-export const LISTED_SITES = LISTED_APPS.filter(app => new URL(app.links.web).pathname === '/');
-const BY_HOST = new Map(LISTED_SITES.map(app => [hostOf(app.links.web), app]));
+const colorFor = name => SITE_COLORS[[...name].reduce((sum, letter) => sum + letter.codePointAt(0), 0) % SITE_COLORS.length];
+// Websites without an app of their own. They have no id: once added, they are saved like any other web link.
+export const LISTED_SITES = SITE_DIRECTORY.map(site => ({ ...fromDirectory(site), color: colorFor(site.name) }));
+// Is the link a whole website, not one page of it?
+export const isWholeSite = app => new URL(app.links.web).pathname === '/';
+const BY_HOST = new Map([...LISTED_SITES, ...LISTED_APPS].filter(isWholeSite).map(app => [hostOf(app.links.web), app]));
 
 const PLAIN_LINK = { icon: 'link', color: '#5a4b8c' };
 // A website looks like its app when we know it.

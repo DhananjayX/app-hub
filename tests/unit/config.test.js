@@ -7,6 +7,7 @@ import { CATEGORIES } from '../../src/config/categories.js';
 import { OWN_APPS } from '../../src/config/own-apps.js';
 import { POPULAR_APPS } from '../../src/config/popular-apps.js';
 import { DEFAULT_SECTIONS, STARTERS } from '../../src/config/sections.js';
+import { SITE_COLORS, SITE_DIRECTORY } from '../../src/config/site-directory.js';
 import { TIME_BLOCKS } from '../../src/config/time-blocks.js';
 
 const read = path => readFileSync(new URL(`../../src/${path}`, import.meta.url), 'utf8');
@@ -31,6 +32,17 @@ test('the directory has 300 or more complete apps', () => {
     if (app.androidPackage) assert.match(app.androidPackage, /^[a-z]\w*(\.\w+)+$/i, app.name);
     if (app.mark) assert.ok(marks.has(app.mark), `${app.name}: no logo ${app.mark}`);
   }
+});
+
+test('every listed website is complete and listed once', () => {
+  const sites = [...SITE_DIRECTORY, ...APP_DIRECTORY].map(item => item.site);
+  for (const { site } of SITE_DIRECTORY) assert.equal(sites.filter(other => other === site).length, 1, site);
+  for (const { name, site, category } of SITE_DIRECTORY) {
+    assert.ok(name.length > 0 && name.length <= 24, name);
+    assert.ok(Object.hasOwn(CATEGORIES, category), `${name}: ${category}`);
+    assert.match(site, /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[\w/-]+)?$/, name);
+  }
+  for (const color of SITE_COLORS) assert.match(color, /^#[0-9a-f]{6}$/);
 });
 
 test('every suggested app exists', () => {

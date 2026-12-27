@@ -38,6 +38,20 @@ test('the footer has the source code, license, contact and privacy', async ({ hu
   await expect(hub.page.locator('#privacy')).toBeHidden();
 });
 
+test('the version is at the bottom, and an update is announced once', async ({ hub, context }) => {
+  let number = '7';
+  await context.route('**/config/version.js', route => route.fulfill({ contentType: 'text/javascript', body: `export const VERSION = '${number}';` }));
+  await hub.open();
+  await expect(hub.page.locator('#footer .version')).toHaveText('Version 7');
+  await expect(hub.toast).not.toContainText('Updated');
+  number = '8';
+  await hub.page.reload();
+  await expect(hub.toast).toHaveText('Updated to version 8');
+  await hub.page.reload();
+  await expect(hub.page.locator('#footer .version')).toHaveText('Version 8');
+  await expect(hub.toast).not.toContainText('Updated');
+});
+
 test('an app that is no longer listed does not break the hub', async ({ hub }) => {
   await hub.open({ saved: { apps: ['gone-forever', 'gmail'] } });
   await expect(hub.tile('Gmail')).toBeVisible();

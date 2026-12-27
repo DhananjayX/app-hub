@@ -1,5 +1,7 @@
 // The band at the bottom of the page: the DhananjayX badge, grouped links, and the copyright line.
 import { SITE } from '../../config/site.js';
+import { VERSION } from '../../config/version.js';
+import { versionText } from '../../core/version.js';
 import { el } from '../../shared/dom.js';
 
 export function createFooter(root, { privacyDialog }) {
@@ -12,6 +14,7 @@ export function createFooter(root, { privacyDialog }) {
   );
   root.querySelector('.contact-links').append(link(SITE.email, `mailto:${SITE.email}`));
   root.querySelector('.copyright').textContent = `© ${SITE.year} ${SITE.maker}. No ads. No warranty.`;
+  root.querySelector('.version').textContent = versionText(VERSION);
   privacyDialog.querySelector('.button').addEventListener('click', () => privacyDialog.close());
   privacyDialog.addEventListener('click', event => { if (event.target === privacyDialog) privacyDialog.close(); });
 }

@@ -24,6 +24,19 @@ test('typing shows apps and websites at once, and both can be added', { tag: '@b
   await expect(hub.tile('roblox.com')).toHaveAttribute('href', 'https://www.roblox.com/');
 });
 
+test('target gives the app, then target.com, in one list without headings', async ({ hub }) => {
+  const input = await openAdd(hub);
+  await input.fill('target');
+  await expect(hub.add.locator('li').nth(0)).toContainText('Target');
+  await expect(hub.add.locator('li').nth(1)).toContainText('target.com');
+  await expect(hub.add.locator('.choices h2')).toHaveCount(0);
+  await input.fill('target.com');
+  await expect(button(hub.add, 'Add target.com')).toHaveCount(1);
+  await input.fill('hobby');
+  await button(hub.add, 'Add hobbylobby.com').click();
+  await expect(button(hub.add, 'Added hobbylobby.com')).toBeDisabled();
+});
+
 test('suggestions suit the section, and a kind shows more of the same', async ({ hub }) => {
   await openAdd(hub, 'Travel');
   await expect(button(hub.add, 'Add Waze')).toBeVisible();

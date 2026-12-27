@@ -68,7 +68,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Stamp this version so phones fetch it
-        run: sed -i "s/__VERSION__/$GITHUB_SHA/" src/sw.js
+        run: |
+          sed -i "s/__VERSION__/$GITHUB_SHA/" src/sw.js
+          sed -i "s/__NUMBER__/$GITHUB_RUN_NUMBER/" src/config/version.js
+          grep -q "'$GITHUB_RUN_NUMBER'" src/config/version.js  # stop if the number is missing
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

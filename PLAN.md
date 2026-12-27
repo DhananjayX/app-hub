@@ -26,7 +26,7 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 1. **Sky:** shows the time and day. The sun travels from sunrise to sunset (5 am to 8 pm, not the real local times), then the moon in its real shape, and the sky turns dark at night. One small fact is shown at a time, such as the hours left today or the next full moon; a tap shows the next.
 2. **Experimental apps:** the owner's own web apps, on a yellow background. In other sections they look like any other app.
 3. **All apps,** scrollable. The tabs are sections: **All** (default), **Favorites**, **Travel**, **$** and **Social**. Each lists its apps with the most used first. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the sections.
-4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
+4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather, and the version number, which goes up with every release.
 5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them, and shows **Edit sections**: rename, remove or add sections, up to 12 besides All. All, Favorites and Travel cannot be changed. The + adds to the section on screen, and always to All too.
 6. **Search** at the bottom, only when the hub has more than 15 apps.
 
@@ -38,7 +38,7 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 - **In your hub:** when adding to a section, the apps in All that are not in it yet.
 - **You had these before:** removed apps come first, latest on top. Adding one back restores its open counts.
 - **Suggested:** a few apps that suit the section, such as maps and music for Travel. Buttons above show all apps of one kind.
-- **Search:** finds apps and their websites while typing, from a directory of 380+ kept on the device. It understands old names (Twitter), kinds (bank) and small mistakes.
+- **Search:** finds apps and websites while typing, in one list with each app followed by its website, from a directory of 380+ apps and 440+ more websites kept on the device. It understands old names (Twitter), kinds (bank) and small mistakes.
 - **Find online:** for anything else. Only when tapped, the word is sent to Wikidata, which gives official websites.
 - **Web link:** paste an address in the search box. Only `https` links are accepted.
 - An app already in the hub shows as "Added" and is not added twice.

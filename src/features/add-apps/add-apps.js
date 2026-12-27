@@ -7,8 +7,8 @@ const ADDING_MS = 600;  // long enough to see that something is happening
 const SHORT_LIST = 4;   // rows shown before "Show all"
 const MIN_LOOK_UP = 2;  // letters
 
-// getChoices() returns { title, inHub, before, suggested }, ofKind(kind) a list, and search(text) { apps, sites }.
-// Apps are { app, note } and sites are { link, look }. lookUp(text) asks the internet for more sites.
+// getChoices() returns { title, inHub, before, suggested }, ofKind(kind) and search(text) a list.
+// Apps are { app, note } and websites are { link, look, note }. lookUp(text) asks the internet for more sites.
 // isAdded and isLinkAdded say whether something is already in the section being added to.
 export function createAddApps(dialog, { kinds, getChoices, ofKind, search, lookUp, lookOfSite, isAdded, isLinkAdded, onAdd, onAddLink }) {
   const input = dialog.querySelector('input'), list = dialog.querySelector('.choices'), kindBar = dialog.querySelector('.kinds');
@@ -46,10 +46,12 @@ export function createAddApps(dialog, { kinds, getChoices, ofKind, search, lookU
     : [shortSection('In your hub', choices.inHub), shortSection('You had these before', choices.before), section('Suggested', choices.suggested.map(appRow))]);
 
   // ---- Search ----
-  function typedLink(text, sites) {
+  // Gives the row for a pasted address, unless it is one of the websites already found.
+  function typedLink(text) {
     const link = parseWebLink(text);
     if (!link) return el('p', { class: 'hint' }, 'That link can’t be added. Use a web address that starts with https.');
-    return !sites.some(site => site.link.name === link.name && new URL(link.url).pathname === '/') && section('Web link', [siteRow({ link })]);
+    const isFound = found.some(item => item.link?.name === link.name) && new URL(link.url).pathname === '/';
+    return !isFound && section('', [siteRow({ link })]);
   }
 
   // Asks only when tapped, and ignores an answer that arrives after the text has changed.
@@ -71,11 +73,11 @@ export function createAddApps(dialog, { kinds, getChoices, ofKind, search, lookU
   }
 
   function searchSections(text) {
-    const { apps, sites } = found ??= search(text), isLink = looksLikeLink(text);
+    found ??= search(text);
+    const isLink = looksLikeLink(text);
     return [
-      isLink && typedLink(text, sites),
-      section('Apps', apps.map(appRow)),
-      section('Websites', sites.map(siteRow)),
+      isLink && typedLink(text),
+      section('', found.map(item => (item.app ? appRow(item) : siteRow(item)))),
       !isLink && text.length >= MIN_LOOK_UP && onlineSection(text),
     ];
   }

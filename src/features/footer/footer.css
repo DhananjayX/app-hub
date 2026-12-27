@@ -9,6 +9,7 @@ main { flex: 1; width: 100%; }
 .footer-groups :is(a, button) { display: flex; align-items: center; min-height: 40px; color: var(--accent); text-align: left; text-decoration: none; overflow-wrap: anywhere; }
 .footer-groups section:last-child { grid-column: 1 / -1; }
 .copyright { padding-top: 14px; border-top: 1px solid var(--bg); font-size: var(--text-small); }
+.version { margin-top: 4px; font-size: var(--text-small); font-weight: 600; }
 @media (min-width: 640px) {
   .footer-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-groups section:last-child { grid-column: auto; }

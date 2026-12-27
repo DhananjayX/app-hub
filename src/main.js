@@ -3,6 +3,7 @@
 import { OWN_APPS } from './config/own-apps.js';
 import { ALL } from './config/sections.js';
 import { SITE } from './config/site.js';
+import { VERSION } from './config/version.js';
 import { CATEGORIES } from './config/categories.js';
 import { appsOfKind, choicesFor, searchToAdd } from './core/add-choices.js';
 import { EXPERIMENTAL_APPS, findApps, lookOfSite } from './core/catalog.js';
@@ -14,6 +15,7 @@ import { lookUpSites } from './core/site-lookup.js';
 import * as Sections from './core/sections.js';
 import { createStore } from './core/store.js';
 import { blockAt } from './core/time.js';
+import { isJustUpdated } from './core/version.js';
 import { createAddApps } from './features/add-apps/add-apps.js';
 import { createAppList } from './features/app-list/app-list.js';
 import { createFooter } from './features/footer/footer.js';
@@ -22,6 +24,7 @@ import { createExperimentalApps } from './features/experimental-apps/experimenta
 import { createInstall } from './features/install/install.js';
 import { createSearchBar } from './features/search-bar/search-bar.js';
 import { createSky } from './features/sky/sky.js';
+import { autoUpdate } from './shared/auto-update.js';
 import { onSwipe } from './shared/swipe.js';
 import { createToast } from './shared/toast.js';
 
@@ -184,5 +187,10 @@ addEventListener('storage', event => {
 render();
 followClock();
 // Keeps a copy of the hub on the device, for opening offline. Off on localhost, where it would hide your latest edits.
-if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+  autoUpdate({ worker: navigator.serviceWorker, page: document, isBusy: () => Boolean(document.querySelector('dialog[open]')), reload: () => location.reload() });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+const updated = isJustUpdated(storage, VERSION);
 if (saved.damaged) toast.show('Your saved hub couldn’t be read, so it was reset');
+else if (updated) toast.show(`Updated to version ${VERSION}`);
