@@ -105,7 +105,7 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 
 ## Tech stack
 
-Plain HTML, CSS and JavaScript modules, with no framework, build step or server, like Easy Weather. Data is saved in the browser. Node.js is needed only for the tests (`node:test`, Playwright, ESLint). Hosted on GitHub Pages at https://dhananjayx.github.io/app-hub/. Every change to `main` is published automatically, but only if all tests pass.
+Plain HTML, CSS and JavaScript modules, with no framework, build step or server, like Easy Weather. Data is saved in the browser. Node.js is needed only for the tests (`node:test`, Playwright, ESLint). Hosted on GitHub Pages at https://dhananjayx.github.io/app-hub/. Every change to `main` is published automatically. For now, publishing does not wait for the tests (owner's choice, 2026-12-27, for speed). Run `npm test` before sharing the hub widely, then make publishing wait for the tests again, as explained in `.github/workflows/test-and-publish.yml`.
 
 If the hub and apps share one web address (such as the same `github.io` domain), they also share browser storage and caches. Each app must then use its own key and cache prefix (the hub uses `hub.`, Easy Weather uses `ew.` and `easy-weather-`) and delete only its own data.
 
@@ -137,7 +137,8 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | No framework, build step or server | Simple to read and change, and cheap to run for many users |
 | 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
 | 2026-12-27 | Suggest apps from open counts in 8 time blocks, kept on the phone | Simple, private and works offline |
-| 2026-12-27 | Hold an app for 1.5 seconds to remove it or make it a favorite; no Edit mode | One easy way to do both |
+| 2026-12-27 | Hold an app for 1 second to remove it or make it a favorite; the pencil removes several | Quick for one, quick for many |
+| 2026-12-27 | Favorites have no star on the icon | Cleaner; the Favorites tab shows them |
 | 2026-12-27 | Search appears only above 15 apps | Keeps the screen simple until it is needed |
 | 2026-12-27 | Favorites is one of the groupings | Quick to reach |
 | 2026-12-27 | Removed apps keep their history and appear first in Add | Easy to change your mind |

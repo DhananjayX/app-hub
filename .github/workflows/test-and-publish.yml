@@ -1,9 +1,13 @@
-# Runs every check on each change. A change to main is published to GitHub Pages only if they all pass.
+# Publishes every change to main straight away.
+# The owner chose on 2026-12-27 not to wait for the tests for now. They run on pull requests, or by hand:
+# Actions > Test and publish > Run workflow. To make publishing wait again, give `publish` the line
+# `needs: test` and remove the `if` from `test`.
 name: Test and publish
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 env:
@@ -11,6 +15,7 @@ env:
 jobs:
   test:
     name: Test (${{ matrix.check }})
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -34,7 +39,6 @@ jobs:
       - run: ${{ matrix.command }}
 
   publish:
-    needs: test
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     concurrency: pages

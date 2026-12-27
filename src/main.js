@@ -32,7 +32,7 @@ const currentBlock = () => blockAt(new Date());
 const storage = (() => { try { return localStorage; } catch { return null; } })();
 const saved = load(storage);
 const hub = createStore(Hub.withOwnApps(saved.hub, OWN_APPS));             // kept between visits
-const view = createStore({ block: currentBlock(), query: '', optionsKey: null });  // forgotten on leaving
+const view = createStore({ block: currentBlock(), query: '', optionsKey: null, editing: false });  // forgotten on leaving
 const setView = change => view.update(current => ({ ...current, ...change }));
 
 const toast = createToast(byId('toast'));
@@ -84,7 +84,10 @@ function addChoices() {
 
 // ---- Features ----
 const sky = createSky(byId('sky'), { onPickTime: block => setView({ block }) });
-const forNow = createForNow(byId('for-now'), { hrefFor, tileActions, onAdd: openAdd });
+const forNow = createForNow(byId('for-now'), {
+  hrefFor, tileActions, onAdd: openAdd,
+  onToggleEdit: () => setView({ editing: !view.get().editing }),
+});
 const addApps = createAddApps(byId('add-apps'), {
   getChoices: addChoices,
   isInHub: app => hub.get().apps.includes(app.id),
@@ -107,6 +110,7 @@ for (const area of [byId('sky'), byId('main')]) {
 
 function openAdd() {
   toast.hide();
+  setView({ editing: false });
   searchBar.clear();
   addApps.open();
 }
@@ -120,17 +124,18 @@ function skyText(best, block) {
 function render() {
   const current = hub.get(), { block, optionsKey } = view.get();
   const apps = findApps(current, current.apps);
+  const canEdit = apps.length > 0, editing = canEdit && view.get().editing;
   const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
   const found = apps.filter(app => matches(app.name, query));
   const suggested = suggest(current, apps, block);
   const isFavorite = app => Hub.isFavorite(current, app.id), totalOf = app => Hub.totalOpens(current, app.id);
 
   sky.render({ block, text: skyText(suggested[0], block) });
-  forNow.render({ apps: query ? [] : suggested, isFavorite, optionsKey });
+  forNow.render({ apps: query || editing ? [] : suggested, isFavorite, optionsKey, editing, canEdit });
   searchBar.render({ visible: canSearch });
   appList.render({
     groups: groupApps(current, found, block, query ? 'used' : current.grouping),
-    grouping: current.grouping, query, optionsKey, isEmpty: apps.length === 0,
+    grouping: current.grouping, query, optionsKey, editing, isEmpty: apps.length === 0,
     showHoldTip: !current.favorites.length && !current.removed.length,  // until they have used it once
     isFavorite, totalOf, mostOpens: Math.max(0, ...apps.map(totalOf)),
   });

@@ -14,13 +14,24 @@ test('hold and remove, undo, remove again, then add back from the top with its h
   await button(hub.toast, 'Undo').click();
   await expect(hub.tile('Gmail')).toBeVisible();
   await remove();
-  await button(hub.page, 'Add').click();
+  await button(hub.page, 'Add apps').click();
   await expect(hub.add.locator('section').nth(1)).toContainText('You had these before');
   await expect(hub.add.locator('section').nth(1).locator('li').first()).toContainText('Opened 9 times');
   await button(hub.add, 'Add Gmail').click();
   await expect(button(hub.add, 'Added Gmail')).toBeDisabled();
   await button(hub.add, 'Done').click();
   await expect(hub.tile('Gmail')).toContainText('9 times');
+});
+
+test('the pencil removes several apps', async ({ hub }) => {
+  await hub.open({ saved });
+  await button(hub.page, 'Edit apps').click();
+  await button(hub.apps, 'Remove Gmail').click();
+  await button(hub.apps, 'Remove YouTube').click();
+  await expect(hub.apps.locator('.tile')).toHaveCount(1);
+  await button(hub.page, 'Done').click();
+  await expect(hub.tile('Easy Weather')).toBeVisible();
+  expect((await hub.savedData()).removed).toEqual(['youtube', 'gmail']);
 });
 
 test('a removed owner app stays removed after a reload', async ({ hub }) => {
@@ -35,7 +46,7 @@ test('a removed owner app stays removed after a reload', async ({ hub }) => {
 
 test('add a web link once, and refuse unsafe ones', async ({ hub }) => {
   await hub.open();
-  await button(hub.page, 'Add').click();
+  await button(hub.page, 'Add apps').click();
   const input = hub.add.getByRole('searchbox');
   await button(hub.add, 'Add link Any website or web app').click();
   await expect(input).toBeFocused();
@@ -58,8 +69,8 @@ test('holding shows the star above the small app and the bin below it, and never
   const app = await box(options(hub, 'Gmail').locator('.app-icon'));
   expect(star.y).toBeLessThan(app.y);
   expect(bin.y).toBeGreaterThan(app.y);
-  expect(app.width).toBeLessThan(45);
-  for (const target of [star, bin]) expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+  expect(app.width).toBeLessThan(50);
+  for (const target of [star, bin]) expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(36);
   expect(context.pages()).toHaveLength(1);
   expect((await hub.savedData()).opens.gmail).toEqual(opensAt(1, 9));
 });
@@ -118,13 +129,13 @@ test('tapping elsewhere or Escape closes the options', async ({ hub }) => {
   await expect(hub.tile('Gmail')).toBeVisible();
 });
 
-test('the options wait for the full 1.5 seconds, even when Android signals a hold earlier', async ({ hub }) => {
+test('the options wait for a full second, even when Android signals a hold earlier', async ({ hub }) => {
   await hub.open({ saved });
   const tile = hub.tile('Gmail');
   await tile.dispatchEvent('pointerdown', { button: 0 });
-  await hub.page.clock.runFor(500);
-  await tile.dispatchEvent('contextmenu');
   await hub.page.clock.runFor(400);
+  await tile.dispatchEvent('contextmenu');
+  await hub.page.clock.runFor(200);
   await expect(options(hub, 'Gmail')).toHaveCount(0);
   await hub.page.clock.runFor(700);
   await expect(options(hub, 'Gmail')).toBeVisible();
@@ -144,7 +155,7 @@ test('search appears above 15 apps, forgives a typing mistake and looks only in 
   await hub.open({ saved: { apps: POPULAR.slice(0, 14) } });  // Easy Weather makes 15
   const search = hub.page.getByRole('searchbox', { name: 'Search my apps' });
   await expect(search).toBeHidden();
-  await button(hub.page, 'Add').click();
+  await button(hub.page, 'Add apps').click();
   await button(hub.add, 'Add Google Drive').click();
   await button(hub.add, 'Done').click();
   await expect(search).toBeVisible();

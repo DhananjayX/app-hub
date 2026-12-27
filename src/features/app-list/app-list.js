@@ -27,21 +27,22 @@ export function createAppList(root, { hrefFor, tileActions, onPickGrouping }) {
     groupsBox.animate([{ opacity: 0, transform: `translateX(${side * SLIDE_FROM}px)` }, { opacity: 1, transform: 'none' }], SLIDE);
   }
 
-  function hintText({ grouping, query, groups, isEmpty, showHoldTip }) {
+  function hintText({ grouping, query, groups, isEmpty, showHoldTip, editing }) {
+    if (editing && !isEmpty) return 'Tap the apps you want to remove, then tap the check mark.';
     if (isEmpty) return 'Your hub is empty. Tap Add to choose some apps.';
     if (query) return groups.length ? '' : `No app called “${query}” in your hub.`;
     if (grouping === 'favorites' && !groups.length) return 'No favorites yet. Press and hold an app, then tap the star.';
     return showHoldTip ? 'Press and hold an app to remove it or make it a favorite.' : '';
   }
 
-  function groupSection(group, { isFavorite, totalOf, mostOpens, optionsKey }) {
+  function groupSection(group, { isFavorite, totalOf, mostOpens, optionsKey, editing }) {
     const tiles = group.apps.map(app => {
       const key = `${group.id} ${app.id}`, count = group.count(app);
       return appTile({
         app, key, href: hrefFor(app), favorite: isFavorite(app),
         note: count ? times(count) : 'new',
         scale: mostOpens ? SMALLEST + (1 - SMALLEST) * (totalOf(app) / mostOpens) : 1,
-        showOptions: key === optionsKey,
+        showOptions: key === optionsKey, editing,
       }, tileActions);
     });
     return el('section', {}, el('h2', {}, group.title, group.note && el('small', {}, group.note)), el('div', { class: 'tiles' }, ...tiles));

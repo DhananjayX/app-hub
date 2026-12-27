@@ -6,7 +6,7 @@ test('a first visit shows the owner’s apps and no suggestions', async ({ hub }
   await expect(hub.tile('Easy Weather')).toBeVisible();
   await expect(hub.page.locator('#for-now h2')).toHaveText('My apps');
   await expect(hub.page.locator('#for-now .tile')).toHaveCount(0);
-  await expect(hub.page.getByRole('button', { name: 'Add', exact: true })).toBeVisible();
+  await expect(hub.page.getByRole('button', { name: 'Add apps', exact: true })).toBeVisible();
 });
 
 test('tapping Easy Weather opens it and counts it, even after a reload', async ({ hub, context }) => {

@@ -11,6 +11,12 @@
   white-space: nowrap;
 }
 .button:disabled { background: none; color: var(--soft); cursor: default; }
+/* Small round button with only an icon. */
+.icon-button { display: grid; place-items: center; width: var(--tap); }
+.icon-button span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--card); color: var(--accent); }
+.icon-button[aria-pressed=true] span { background: var(--accent); color: var(--on-accent); }
+.icon-button svg { width: 18px; height: 18px; }
+
 .text-button { color: var(--accent); font-weight: 600; padding: 0 8px; }
 
 /* App icon: --app-color comes from the app, --scale from how much it is used. */
@@ -23,7 +29,6 @@
   border-radius: 29%;
   background: var(--app-color);
   color: var(--on-app);
-  transition: transform .18s;
 }
 .app-icon svg { width: 56%; aspect-ratio: 1; }
 
@@ -48,9 +53,7 @@
 }
 .tile-frame { position: relative; display: grid; place-items: center; height: var(--icon-size, var(--icon)); }
 .tile small { font-size: var(--text-small); color: var(--soft); }
-.tile { -webkit-user-drag: none; }
-.tile:active .app-icon { transform: scale(.92); }
-.tile.holding .app-icon { transform: scale(.55); transition: transform 1.5s ease-in; }  /* as long as the hold takes */
+.tile { -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; }  /* no flash when pressed */
 
 .badge {
   position: absolute;
@@ -62,17 +65,22 @@
   height: 24px;
   border: 2px solid var(--bg);
   border-radius: 50%;
-  background: var(--star);
-  color: var(--on-star);
+  background: var(--danger);
+  color: var(--on-danger);
 }
 .badge svg { width: 13px; height: 13px; }
 
-/* What holding an app shows: favorite above the small icon, remove below it. */
-.options { --icon-size: 34px; gap: 0; }
+/* While editing, tapping an app removes it. */
+.removable .app-icon { animation: jiggle .28s infinite alternate; }
+.removable:nth-child(even) .app-icon { animation-delay: -.14s; }
+@keyframes jiggle { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+/* What holding an app shows: favorite above the icon, remove below it. The tap areas are larger than they look. */
+.options { --icon-size: 46px; gap: 0; }
 .options .app-icon { animation: none; }
-.option { display: grid; place-items: center; width: 100%; min-height: 48px; }
-.option span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; animation: pop .2s ease-out; }
-.option svg { width: 22px; height: 22px; }
+.option { display: grid; place-items: center; width: 100%; min-height: 36px; }
+.option span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; animation: pop .2s ease-out; }
+.option svg { width: 14px; height: 14px; }
 .option.favorite span { background: var(--card); color: var(--soft); }
 .option.favorite.on span { background: var(--star); color: var(--on-star); }
 .option.remove span { background: var(--danger); color: var(--on-danger); }
