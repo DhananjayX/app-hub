@@ -1,8 +1,12 @@
 .app-list > header { display: flex; align-items: center; margin: 18px -6px 6px 0; }
 .app-list > header h2 { flex: 1; margin: 0; }
 
-.tabs { display: flex; padding: 3px; border-radius: 14px; background: var(--card); }
-.tabs button { flex: 1 1 auto; padding: 0 4px; border-radius: var(--round-small); font-size: var(--text-label); white-space: nowrap; color: var(--soft); }
+/* One row that scrolls sideways when there are more sections than fit. */
+.tabs { position: relative; display: flex; gap: 2px; overflow-x: auto; padding: 3px; border-radius: 14px; background: var(--card); scrollbar-width: none; touch-action: pan-x; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: 1 0 auto; display: grid; place-items: center; min-width: 48px; padding: 0 12px; border-radius: var(--round-small); font-size: var(--text-label); white-space: nowrap; color: var(--soft); }
+.tabs svg { width: 20px; height: 20px; }
 .tabs [aria-pressed=true] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 
-.groups > section:first-child > .tiles:first-child { margin-top: 20px; }  /* a group without a title */
+.sections-button { margin-top: 6px; }
+.apps { margin-top: 20px; }

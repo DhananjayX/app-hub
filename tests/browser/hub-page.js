@@ -37,7 +37,7 @@ export const test = base.extend({
         // Like a person, wait until the last change is drawn and the tile has stopped moving.
         await page.clock.runFor(100);
         await locator.evaluate(async tile => {
-          const moving = [tile, tile.closest('.groups')].flatMap(element => element?.getAnimations() ?? []);
+          const moving = [tile, tile.closest('.apps')].flatMap(element => element?.getAnimations() ?? []);
           await Promise.allSettled(moving.map(animation => animation.finished));
           tile.scrollIntoView({ block: 'center' });  // clear of the search bar
         });

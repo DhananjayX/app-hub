@@ -1,17 +1,16 @@
-// The user's hub as plain data, and every change that can be made to it.
+// The user's hub as plain data, and the changes that can be made to its apps. Sections are in sections.js.
 // Nothing here touches the screen or storage: each function takes a hub and returns a new one.
+import { ALL, FAVORITES_ID } from '../config/sections.js';
 import { TIME_BLOCKS } from '../config/time-blocks.js';
-
-// In the order of the tabs on screen.
-export const GROUPINGS = ['used', 'category', 'time', 'favorites'];
+import { isInSection, putInSection, startingSections, takeFromSection } from './sections.js';
 
 export const emptyHub = () => ({
-  apps: [],              // ids of apps in the hub
-  removed: [],           // ids taken out, latest first
-  favorites: [],         // ids; kept when an app is removed, so it comes back as a favorite
-  webLinks: {},          // id -> { name, url } for links the user added
-  opens: {},             // id -> number of opens in each time block
-  grouping: GROUPINGS[0],
+  apps: [],                      // ids of apps in the hub
+  removed: [],                   // ids taken out, latest first
+  sections: startingSections(),  // { id, name, apps }; a removed app keeps its places, so it comes back to them
+  section: ALL.id,               // the one on screen
+  webLinks: {},                  // id -> { name, url } for links the user added
+  opens: {},                     // id -> number of opens in each time block
 });
 
 const without = (list, id) => list.filter(item => item !== id);
@@ -19,37 +18,34 @@ const noOpens = () => TIME_BLOCKS.map(() => 0);
 
 export const opensOf = (hub, id) => hub.opens[id] ?? noOpens();
 export const totalOpens = (hub, id) => opensOf(hub, id).reduce((sum, count) => sum + count, 0);
-export const isFavorite = (hub, id) => hub.favorites.includes(id);
+export const mostUsedFirst = (hub, apps) => [...apps].sort((a, b) => totalOpens(hub, b.id) - totalOpens(hub, a.id));
 
-export function addApp(hub, id) {
-  if (hub.apps.includes(id)) return hub;
-  return { ...hub, apps: [...hub.apps, id], removed: without(hub.removed, id) };
+// Adds to the hub, and also to a section when one is given.
+export function addApp(hub, id, sectionId = ALL.id) {
+  const added = hub.apps.includes(id) ? hub : { ...hub, apps: [...hub.apps, id], removed: without(hub.removed, id) };
+  return sectionId === ALL.id ? added : putInSection(added, sectionId, id);
 }
 
-export function removeApp(hub, id) {
-  if (!hub.apps.includes(id)) return hub;
+// Taken out of All, an app leaves the hub. Taken out of a section, it stays in All.
+export function removeApp(hub, id, sectionId = ALL.id) {
+  if (!isInSection(hub, sectionId, id)) return hub;
+  if (sectionId !== ALL.id) return takeFromSection(hub, sectionId, id);
   return { ...hub, apps: without(hub.apps, id), removed: [id, ...without(hub.removed, id)] };
 }
 
 export const webLinkId = url => `link:${url}`;
 
-export function addWebLink(hub, { url, name }) {
+export function addWebLink(hub, { url, name }, sectionId = ALL.id) {
   const id = webLinkId(url);
-  return addApp({ ...hub, webLinks: { ...hub.webLinks, [id]: { name, url } } }, id);
+  return addApp({ ...hub, webLinks: { ...hub.webLinks, [id]: { name, url } } }, id, sectionId);
 }
 
-export function toggleFavorite(hub, id) {
-  return { ...hub, favorites: isFavorite(hub, id) ? without(hub.favorites, id) : [...hub.favorites, id] };
-}
+export const isFavorite = (hub, id) => isInSection(hub, FAVORITES_ID, id);
+export const toggleFavorite = (hub, id) => (isFavorite(hub, id) ? takeFromSection : putInSection)(hub, FAVORITES_ID, id);
 
 export function recordOpen(hub, id, block) {
   return { ...hub, opens: { ...hub.opens, [id]: opensOf(hub, id).with(block, opensOf(hub, id)[block] + 1) } };
 }
-
-export const setGrouping = (hub, grouping) => (GROUPINGS.includes(grouping) ? { ...hub, grouping } : hub);
-
-// Moves to the grouping before (-1) or after (+1) this one, stopping at the ends.
-export const stepGrouping = (hub, step) => setGrouping(hub, GROUPINGS[GROUPINGS.indexOf(hub.grouping) + step]);
 
 // The owner's experimental apps are always in the hub.
 export const withOwnApps = (hub, ownApps) => ownApps.reduce((result, app) => addApp(result, app.id), hub);

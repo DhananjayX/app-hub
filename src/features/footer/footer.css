@@ -14,11 +14,6 @@ main { flex: 1; width: 100%; }
   .footer-groups section:last-child { grid-column: auto; }
 }
 
-.privacy { width: calc(100% - 32px); max-width: 480px; margin: auto; padding: 20px; border: 0; border-radius: 20px; background: var(--bg); color: var(--ink); }
-.privacy::backdrop { background: var(--backdrop); }
-.privacy h2 { margin-top: 0; }
-.privacy p { margin-bottom: 12px; }
-
 /* DhananjayX badge: quiet, neutral, the same in every app. */
 .dx { display: inline-flex; font-size: var(--text-small); align-items: center; min-height: var(--tap); line-height: 28px; color: inherit; text-decoration: none; white-space: nowrap; }
 .dx span { height: 30px; padding: 0 10px; border: 1px solid var(--brand); }

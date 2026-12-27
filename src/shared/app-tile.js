@@ -25,13 +25,13 @@ function openTile({ app, href, favorite, note, scale, key }, { onOpen, onHold })
 }
 
 // The app made small, with favorite above it and remove below it.
-function optionsTile({ app, favorite, key }, { onFavorite, onRemove }) {
+function optionsTile({ app, favorite, key, canFavorite = true, canRemove }, { onFavorite, onRemove }) {
   const option = (kind, iconName, label, action) =>
     el('button', { type: 'button', class: `option ${kind}`, 'aria-label': label, onclick: () => action(app) }, el('span', {}, icon(iconName)));
   return el('div', { class: tileClass(app, 'options'), 'data-key': key, role: 'group', 'aria-label': `Options for ${app.name}` },
-    option(favorite ? 'favorite on' : 'favorite', 'star', favorite ? `Remove ${app.name} from favorites` : `Make ${app.name} a favorite`, onFavorite),
+    canFavorite && option(favorite ? 'favorite on' : 'favorite', 'star', favorite ? `Remove ${app.name} from favorites` : `Make ${app.name} a favorite`, onFavorite),
     appIcon(app),
-    !app.experimental && option('remove', 'bin', `Remove ${app.name}`, onRemove));
+    canRemove && option('remove', 'bin', `Remove ${app.name}`, onRemove));
 }
 
 const removeTile = ({ app, scale, key }, { onRemove }) =>
@@ -39,9 +39,8 @@ const removeTile = ({ app, scale, key }, { onRemove }) =>
     el('span', { class: 'tile-frame' }, appIcon(app, scale), el('span', { class: 'badge' }, icon('minus'))),
     el('span', {}, app.name));
 
-// Experimental apps are fixed: they can be favorites but never removed.
 // `actions` is { onOpen(app), onHold(key), onFavorite(app), onRemove(app) }.
 export function appTile(tile, actions) {
-  const build = tile.editing && !tile.app.experimental ? removeTile : tile.showOptions ? optionsTile : openTile;
+  const build = tile.editing && tile.canRemove ? removeTile : tile.showOptions ? optionsTile : openTile;
   return build(tile, actions);
 }

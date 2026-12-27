@@ -8,10 +8,11 @@ test('notes need no extra tests', () => {
 
 test('a change brings only its own tests', () => {
   assert.deepEqual(testsFor(['src/config/own-apps.js']), ['unit', 'opening']);
-  assert.deepEqual(testsFor(['src/features/sky/sky.css', 'src/sw.js']), ['unit', 'time-and-groups', 'install-and-swipe']);
+  assert.deepEqual(testsFor(['src/features/sky/sky.css', 'src/sw.js']), ['unit', 'time-and-order', 'install-and-swipe']);
+  assert.deepEqual(testsFor(['src/core/sections.js']), ['unit', 'sections', 'install-and-swipe']);
   assert.deepEqual(testsFor(['tests/browser/changing-apps.test.js']), ['changing-apps']);
 });
 
 test('shared or unknown files need every test', () => {
-  for (const file of ['src/main.js', 'src/styles/theme.css', 'src/something-new.js']) assert.equal(testsFor([file]).length, 5);
+  for (const file of ['src/main.js', 'src/styles/theme.css', 'src/something-new.js']) assert.equal(testsFor([file]).length, 6);
 });

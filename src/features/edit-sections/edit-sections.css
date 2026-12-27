@@ -1,0 +1,8 @@
+.edit-sections ul { margin: 0 0 12px; padding: 0; list-style: none; }
+.edit-sections li { display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.edit-sections li svg { width: 20px; height: 20px; }
+.edit-sections li > span { flex: 1; font-weight: 600; }
+.edit-sections li > small { color: var(--soft); }
+.edit-sections input { flex: 1; height: 46px; }
+.edit-sections form { display: flex; align-items: center; gap: 10px; }
+.section-message { min-height: 1.4em; margin: 6px 0; font-size: var(--text-label); color: var(--soft); }

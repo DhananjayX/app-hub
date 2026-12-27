@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as Hub from '../../src/core/hub.js';
 
-const hubWith = (...ids) => ids.reduce(Hub.addApp, Hub.emptyHub());
+const hubWith = (...ids) => ids.reduce((hub, id) => Hub.addApp(hub, id), Hub.emptyHub());
 
 test('adding twice keeps one copy', () => {
   assert.deepEqual(hubWith('a', 'a').apps, ['a']);
@@ -49,15 +49,4 @@ test('the owner’s apps are always there, even if removed in an older version',
   const hub = Hub.withOwnApps(Hub.removeApp(hubWith('old'), 'old'), [{ id: 'old' }, { id: 'new' }]);
   assert.deepEqual(hub.apps, ['old', 'new']);
   assert.deepEqual(hub.removed, []);
-});
-
-test('an unknown grouping is ignored', () => {
-  assert.equal(Hub.setGrouping(Hub.emptyHub(), 'nonsense').grouping, 'used');
-});
-
-test('stepping through the groupings stops at both ends', () => {
-  const start = Hub.emptyHub(), end = Hub.setGrouping(start, 'favorites');
-  assert.equal(Hub.stepGrouping(start, 1).grouping, 'category');
-  assert.equal(Hub.stepGrouping(start, -1), start);
-  assert.equal(Hub.stepGrouping(end, 1), end);
 });

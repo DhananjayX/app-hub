@@ -30,21 +30,6 @@ test('the sky moves on when a new part of the day starts', async ({ hub }) => {
   await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Noon');
 });
 
-test('each tab groups the apps, and the choice is remembered', { tag: '@base' }, async ({ hub }) => {
-  await hub.open({ saved });
-  const titles = hub.apps.locator('.groups h2'), tab = name => hub.page.getByRole('button', { name, exact: true }).click();
-  expect((await names(hub.apps)).slice(0, 2)).toEqual(['Gmail', 'YouTube']);
-  await tab('Theme');
-  await expect(titles).toHaveText(['Everyday', 'Communication', 'Bank and money', 'Watch and listen']);
-  await tab('Time');
-  await expect(titles).toHaveText([/^Morning/, /^Early night/, 'Not opened yet']);
-  await tab('Favorites');
-  await expect(titles).toHaveText(['Favorites']);
-  await hub.page.reload();
-  await expect(titles).toHaveText(['Favorites']);
-  expect(await names(hub.apps)).toEqual(['YouTube']);
-});
-
 test('apps keep their places while the hub is open and are rearranged next time', async ({ hub }) => {
   await hub.open({ saved: { apps: ['gmail', 'youtube'], opens: { gmail: opensAt(1, 2), youtube: opensAt(1, 1) } } });
   const before = await names(hub.apps);

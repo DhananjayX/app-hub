@@ -1,7 +1,8 @@
 // Saves the hub in this browser and reads it back. Saved data may be missing, old or damaged.
 import { TIME_BLOCKS } from '../config/time-blocks.js';
-import { emptyHub, GROUPINGS } from './hub.js';
+import { emptyHub } from './hub.js';
 import { parseWebLink } from './links.js';
+import { repairSections } from './sections.js';
 
 // This web address may be shared with other apps, so every key starts with the hub's own prefix.
 export const KEY = 'hub.data';
@@ -15,16 +16,16 @@ const isCounts = value => Array.isArray(value) && value.length === TIME_BLOCKS.l
 
 // Keeps every part that is usable and drops the rest.
 export function repair(data) {
-  const apps = idList(data.apps);
+  const apps = idList(data.apps), sections = repairSections(data.sections, idList(data.favorites), idList);
   const links = entriesOf(data.webLinks)
     .filter(([, link]) => typeof link?.name === 'string' && typeof link.url === 'string' && parseWebLink(link.url));
   return {
     apps,
     removed: idList(data.removed).filter(id => !apps.includes(id)),
-    favorites: idList(data.favorites),
+    sections,
+    section: sections.some(({ id }) => id === data.section) ? data.section : emptyHub().section,
     webLinks: Object.fromEntries(links.map(([id, { name, url }]) => [id, { name, url }])),
     opens: Object.fromEntries(entriesOf(data.opens).filter(([, counts]) => isCounts(counts))),
-    grouping: GROUPINGS.includes(data.grouping) ? data.grouping : emptyHub().grouping,
   };
 }
 

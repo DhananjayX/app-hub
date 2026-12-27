@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="features/app-list/app-list.css">
 <link rel="stylesheet" href="features/search-bar/search-bar.css">
 <link rel="stylesheet" href="features/add-apps/add-apps.css">
+<link rel="stylesheet" href="features/edit-sections/edit-sections.css">
 <link rel="stylesheet" href="features/footer/footer.css">
 
 <script type="module" src="main.js"></script>
@@ -51,8 +52,9 @@
 
   <section id="app-list" class="app-list" aria-label="My apps">
     <header><h2>My apps</h2><button type="button" class="icon-button edit"></button><button type="button" class="icon-button add" aria-label="Add apps"></button></header>
-    <div class="tabs" role="group" aria-label="Group apps by"></div>
-    <div class="groups"></div>
+    <div class="tabs" role="group" aria-label="Sections"></div>
+    <button type="button" class="sections-button text-button" hidden>Edit sections</button>
+    <div class="apps"></div>
   </section>
 </main>
 
@@ -92,7 +94,18 @@
   <div class="choices"></div>
 </dialog>
 
-<dialog id="privacy" class="privacy" aria-labelledby="privacy-title">
+<dialog id="edit-sections" class="card-dialog edit-sections" aria-labelledby="sections-title">
+  <h2 id="sections-title">Sections</h2>
+  <ul></ul>
+  <form>
+    <input type="text" placeholder="New section" aria-label="New section" autocomplete="off">
+    <button type="submit" class="button">Add</button>
+  </form>
+  <p class="section-message" role="status"></p>
+  <button type="button" class="button done">Done</button>
+</dialog>
+
+<dialog id="privacy" class="card-dialog" aria-labelledby="privacy-title">
   <h2 id="privacy-title">Privacy and terms</h2>
   <p>Your apps, favorites and how often you open them at each time of day are kept only in this browser. The hub has no accounts, ads or tracking. Clearing your browser data also clears your hub.</p>
   <p>GitHub hosts the hub and, like any web host, sees the internet (IP) address of visitors.</p>

@@ -17,7 +17,8 @@ Main instructions and notes for this project, for both people and Claude Code. K
 2. **Add button:** users pick a popular app from a ready-made list, or paste a web link. Each entry is a shortcut; the hub does not install or contain the app.
 3. **Search:** find any app in the hub quickly.
 4. **Top used:** the user's most-started apps.
-5. **Suggestion:** the sky names the app the user probably wants at this moment, based on open counts for the time of day.
+5. **Sections:** the tabs. All, Favorites and Travel are fixed; users can rename, remove and add the others. Adding in a section also adds to All.
+6. **Suggestion:** the sky names the app the user probably wants at this moment, based on open counts for the time of day.
 
 ### Shortcuts to phone apps
 
@@ -76,6 +77,7 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 | --- | --- |
 | Add one of the owner's apps | `src/config/own-apps.js` |
 | Add a popular app | `src/config/popular-apps.js`, then `docs/shortcut-checks.md` |
+| Change the sections a new user starts with | `src/config/sections.js` (never change an `id`) |
 | Change colors, sizes or fonts | `src/styles/theme.css` |
 | Change the sky colors | `src/styles/sky-colors.css` |
 | Add an icon | `src/assets/icons.svg` |
@@ -141,12 +143,14 @@ Record important choices and the reason, newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-27 | Tabs are sections the user fills, starting with All, Favorites, Travel, $ and Social. This replaces the Theme and Time tabs | Owner's choice; people group apps their own way |
+| 2026-12-27 | Sections are saved by id, not name | They can be renamed without losing their apps |
+| 2026-12-27 | Removing an app inside a section keeps it in All; removing it in All takes it off the hub | Tidying a section should not lose an app |
 | 2026-12-27 | Swipe left or right to change tabs; keep the sky short | Quick with one thumb, and more room for apps |
 | 2026-12-27 | No framework, build step or server | Simple to read and change, and cheap to run for many users |
 | 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
 | 2026-12-27 | Suggest apps from open counts in 8 time blocks, kept on the phone | Simple, private and works offline |
 | 2026-12-27 | Experimental apps come first on a yellow background, replacing "For now" | The owner's apps should stand out; the sky message still suggests an app |
-| 2026-12-27 | Tabs in this order: All (most used first), Theme, Time, Favorites | Owner's choice |
 | 2026-12-27 | Apps are rearranged only when the hub is opened again, or after a 30-minute break | Nothing should move while it is being used |
 | 2026-12-27 | Real logos for popular apps, from the CC0 sets gilbarbara/logos and Simple Icons | Familiar icons are found faster. The names and logos remain trademarks; LinkedIn requires written permission and Amazon was not in either set, so both keep drawn icons |
 | 2026-12-27 | 12 base tests always run; the rest depend on the change | Fast publishing, with the most important things always checked |
@@ -154,7 +158,6 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | Favorites have no star on the icon | Cleaner; the Favorites tab shows them |
 | 2026-12-27 | No Undo | Owner's choice; removed apps can be added back from the Add screen |
 | 2026-12-27 | Search appears only above 15 apps | Keeps the screen simple until it is needed |
-| 2026-12-27 | Favorites is one of the groupings | Quick to reach |
 | 2026-12-27 | Removed apps keep their history and appear first in Add | Easy to change your mind |
 | 2026-12-27 | The owner's experimental apps are fixed and cannot be removed; users control everything else | Owner's choice |
 | 2026-12-27 | Android shortcuts name the exact app and fall back to its Play Store page, never the website | A shortcut must open the app |

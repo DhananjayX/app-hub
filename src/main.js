@@ -2,14 +2,15 @@
 // Features never talk to each other. They call the actions below, and everything is redrawn from the result.
 import { OWN_APPS } from './config/own-apps.js';
 import { POPULAR_APPS } from './config/popular-apps.js';
+import { ALL } from './config/sections.js';
 import { SITE } from './config/site.js';
 import { CATEGORIES } from './config/categories.js';
 import { findApps } from './core/catalog.js';
-import { groupApps } from './core/groups.js';
 import * as Hub from './core/hub.js';
 import { detectPlatform, linkFor } from './core/platform.js';
 import { matches } from './core/search.js';
 import { KEY, load, save } from './core/storage.js';
+import * as Sections from './core/sections.js';
 import { createStore } from './core/store.js';
 import { isHabit, suggest } from './core/suggestions.js';
 import { blockAt } from './core/time.js';
@@ -17,6 +18,7 @@ import { times } from './core/wording.js';
 import { createAddApps } from './features/add-apps/add-apps.js';
 import { createAppList } from './features/app-list/app-list.js';
 import { createFooter } from './features/footer/footer.js';
+import { createEditSections } from './features/edit-sections/edit-sections.js';
 import { createExperimentalApps } from './features/experimental-apps/experimental-apps.js';
 import { createInstall } from './features/install/install.js';
 import { createSearchBar } from './features/search-bar/search-bar.js';
@@ -59,10 +61,12 @@ function toggleFavorite(app) {
   toast.show(`${app.name} is ${Hub.isFavorite(hub.get(), app.id) ? 'now' : 'no longer'} a favorite`);
 }
 
+// In a section this only takes the app out of that section. In All, and in search results, it leaves the hub.
 function removeApp(app) {
+  const section = view.get().query ? ALL : Sections.currentSection(hub.get());
   closeOptions();
-  changeHub(Hub.removeApp, app.id);
-  toast.show(`${app.name} removed`);
+  changeHub(Hub.removeApp, app.id, section.id);
+  toast.show(section.id === ALL.id ? `${app.name} removed` : `${app.name} removed from ${section.name}`);
 }
 
 // What can be done with an app's tile, wherever it is shown. A tile's key says which one is being held.
@@ -76,12 +80,17 @@ function closeOptions() { if (view.get().optionsKey) setView({ optionsKey: null 
 document.addEventListener('pointerdown', event => { if (!event.target.closest('.options')) closeOptions(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeOptions(); });
 
+// What the Add screen offers, for the section on screen.
 function addChoices() {
-  const current = hub.get(), before = findApps(current, current.removed), wasRemoved = app => current.removed.includes(app.id);
-  const opens = app => Hub.totalOpens(current, app.id);
+  const current = hub.get(), section = Sections.currentSection(current);
+  const opens = app => Hub.totalOpens(current, app.id), openedNote = app => (opens(app) ? `Opened ${times(opens(app))}` : 'Never opened');
+  const missing = current.apps.filter(id => !Sections.isInSection(current, section.id, id));
+  const known = new Set([...current.removed, ...missing]);
   return {
-    before: before.map(app => ({ app, note: opens(app) ? `Opened ${times(opens(app))}. Your history comes back too.` : 'Never opened' })),
-    popular: POPULAR_APPS.filter(app => !wasRemoved(app)).map(app => ({ app, note: CATEGORIES[app.category] })),
+    title: section.id === ALL.id ? 'Add apps' : `Add to ${section.name}`,
+    inHub: Hub.mostUsedFirst(current, findApps(current, missing)).map(app => ({ app, note: openedNote(app) })),
+    before: findApps(current, current.removed).map(app => ({ app, note: opens(app) ? `${openedNote(app)}. Your history comes back too.` : openedNote(app) })),
+    popular: POPULAR_APPS.filter(app => !known.has(app.id)).map(app => ({ app, note: CATEGORIES[app.category] })),
   };
 }
 
@@ -90,23 +99,36 @@ const sky = createSky(byId('sky'), { onPickTime: block => setView({ block }) });
 const experimentalApps = createExperimentalApps(byId('experimental-apps'), { hrefFor, tileActions });
 const addApps = createAddApps(byId('add-apps'), {
   getChoices: addChoices,
-  isInHub: app => hub.get().apps.includes(app.id),
-  isLinkInHub: link => hub.get().apps.includes(Hub.webLinkId(link.url)),
-  onAdd: app => changeHub(Hub.addApp, app.id),
-  onAddLink: link => changeHub(Hub.addWebLink, link),
+  isAdded: app => Sections.isInSection(hub.get(), hub.get().section, app.id),
+  isLinkAdded: link => Sections.isInSection(hub.get(), hub.get().section, Hub.webLinkId(link.url)),
+  onAdd: app => changeHub(Hub.addApp, app.id, hub.get().section),
+  onAddLink: link => changeHub(Hub.addWebLink, link, hub.get().section),
 });
 const searchBar = createSearchBar(byId('search-bar'), { onSearch: query => setView({ query }) });
+// Makes a change to the sections and says whether it was accepted.
+function changeSections(change, ...details) {
+  const before = hub.get();
+  changeHub(change, ...details);
+  return hub.get() !== before;
+}
+const editSections = createEditSections(byId('edit-sections'), {
+  getSections: () => Sections.listSections(hub.get()),
+  onAdd: name => changeSections(Sections.addSection, name),
+  onRename: (id, name) => changeSections(Sections.renameSection, id, name),
+  onRemove: id => changeSections(Sections.removeSection, id),
+});
 const appList = createAppList(byId('app-list'), {
   hrefFor, tileActions, onAdd: openAdd,
   onToggleEdit: () => setView({ editing: !view.get().editing }),
-  onPickGrouping: grouping => changeHub(Hub.setGrouping, grouping),
+  onShowSection: id => changeHub(Sections.showSection, id),
+  onEditSections: () => editSections.open(),
 });
 createFooter(byId('footer'), { privacyDialog: byId('privacy') });
 createInstall({ card: byId('install'), againButton: byId('install-again'), storage });
 
-// Swiping the sky or the apps moves between the tabs. Search results have no tabs.
+// Swiping the sky or the apps moves between the sections. Search results have none.
 for (const area of [byId('sky'), byId('main')]) {
-  onSwipe(area, step => { if (!view.get().query) changeHub(Hub.stepGrouping, step); });
+  onSwipe(area, step => { if (!view.get().query) changeHub(Sections.stepSection, step); });
 }
 
 function openAdd() {
@@ -123,15 +145,13 @@ function skyText(best, block) {
 }
 
 function render() {
-  const current = hub.get(), { block, optionsKey } = view.get();
+  const current = hub.get(), { block, optionsKey, editing } = view.get(), section = Sections.currentSection(current);
   const apps = findApps(current, current.apps);
-  const hasOwnChoices = apps.some(app => !app.experimental);  // experimental apps cannot be removed
-  const { editing } = view.get(), canEdit = hasOwnChoices || editing;
   const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
   const arranged = { ...current, opens: arrangedBy };
-  const found = apps.filter(app => matches(app.name, query));
+  const shown = query ? apps.filter(app => matches(app.name, query)) : findApps(current, Sections.appIdsIn(current, section.id));
   const [best] = suggest(current, apps, block, 1);
-  const isFavorite = app => Hub.isFavorite(current, app.id), totalOf = app => Hub.totalOpens(arranged, app.id);
+  const isFavorite = app => Hub.isFavorite(current, app.id), opensOf = app => Hub.totalOpens(arranged, app.id);
 
   sky.render({ block, text: skyText(best, block) });
   experimentalApps.render({
@@ -140,10 +160,11 @@ function render() {
   });
   searchBar.render({ visible: canSearch });
   appList.render({
-    groups: groupApps(arranged, found, block, query ? 'used' : current.grouping),
-    grouping: current.grouping, query, optionsKey, editing, canEdit, isEmpty: !hasOwnChoices,
-    showHoldTip: !current.favorites.length && !current.removed.length,  // until they have used it once
-    isFavorite, totalOf, mostOpens: Math.max(0, ...apps.map(totalOf)),
+    sections: Sections.listSections(current), section, query, optionsKey, editing, isFavorite, opensOf,
+    apps: Hub.mostUsedFirst(arranged, shown),
+    mostOpens: Math.max(0, ...apps.map(opensOf)),
+    nothingAdded: apps.every(app => app.experimental),
+    showHoldTip: !current.removed.length && !apps.some(isFavorite),  // until they have used it once
   });
 }
 

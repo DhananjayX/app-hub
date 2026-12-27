@@ -22,6 +22,8 @@
 .icon-button[aria-pressed=true] span { background: var(--accent); color: var(--on-accent); }
 .icon-button svg { width: 18px; height: 18px; }
 
+.button.danger { background: var(--danger); color: var(--on-danger); }
+
 .text-button { color: var(--accent); font-weight: 600; padding: 0 8px; }
 
 /* App icon: --app-color comes from the app, --scale from how much it is used. */
@@ -93,6 +95,12 @@
 .option.favorite.on span { background: var(--star); color: var(--on-star); }
 .option.remove span { background: var(--danger); color: var(--on-danger); }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+
+/* A small window in the middle of the screen. */
+.card-dialog { width: calc(100% - 32px); max-width: 480px; margin: auto; padding: 20px; border: 0; border-radius: 20px; background: var(--bg); color: var(--ink); }
+.card-dialog::backdrop { background: var(--backdrop); }
+.card-dialog h2 { margin-top: 0; }
+.card-dialog p { margin-bottom: 12px; }
 
 /* Short message at the bottom. */
 .toast {

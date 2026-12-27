@@ -4,7 +4,7 @@ Status: approved; in development. Project rules are in [CLAUDE.md](CLAUDE.md).
 
 ## What it is
 
-A web app that is a hub of apps. It holds three kinds of entry, and tapping any of them opens it. All are counted, grouped and suggested in the same way:
+A web app that is a hub of apps. It holds three kinds of entry, and tapping any of them opens it. All are counted, put in sections and suggested in the same way:
 
 | Kind | Examples | Who provides it |
 | --- | --- | --- |
@@ -25,9 +25,9 @@ Users can add or remove any entry except the owner's experimental apps, which ar
 See the clickable mockup in [design/mockup.html](design/mockup.html). From top to bottom:
 1. **Sky:** shows the current time block with a moving sun or moon, and turns dark at night.
 2. **Experimental apps:** the owner's own web apps, on a yellow background here and wherever else they are listed.
-3. **All apps,** scrollable. The user picks the grouping: **All** (default, most used first), **Theme** (such as Communication, or Bank and money), **Time** or **Favorites**. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the groupings.
+3. **All apps,** scrollable. The tabs are sections: **All** (default), **Favorites**, **Travel**, **$** and **Social**. Each lists its apps with the most used first. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the sections.
 4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
-5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them.
+5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them, and shows **Edit sections**: rename, remove or add sections, up to 12 besides All. All, Favorites and Travel cannot be changed. The + adds to the section on screen, and always to All too.
 6. **Search** at the bottom, only when the hub has more than 15 apps.
 
 ### 3. Search
@@ -35,6 +35,7 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 - Filters as the user types and forgives small typing mistakes.
 
 ### 4. Add
+- **In your hub:** when adding to a section, the apps in All that are not in it yet.
 - **You had these before:** removed apps come first, latest on top. Adding one back restores its open counts.
 - **Made by DhananjayX:** the owner's web apps.
 - **Popular apps:** ready-made list with search; tap to add.
@@ -42,7 +43,7 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 - An app already in the hub shows as "Added" and is not added twice.
 
 ### 5. Hold an app
-- Holding an app for 1 second (or right-clicking it on a computer) makes it small, with a **star above** to make it a favorite and a **bin below** to remove it. There is no Undo: a removed app is at the top of the Add screen.
+- Holding an app for 1 second (or right-clicking it on a computer) makes it small, with a **star above** to make it a favorite and a **bin below** to remove it. Inside a section, the bin only takes it out of that section. There is no Undo: a removed app is at the top of the Add screen.
 - Tapping anywhere else closes the options.
 - An app that is removed and added back is still a favorite.
 - Possible later additions: reorder and rename.
@@ -79,7 +80,7 @@ The message in the sky names the app the user most likely wants. It ranks apps b
 
 ## What is stored
 
-- **On the phone:** the app list, removed apps, favorites, open counts per time block and settings. No login or server.
+- **On the phone:** the app list, removed apps, sections and what is in them, open counts per time block and settings. No login or server.
 - **Risk:** clearing browser data deletes the list, and iPhones may clear it after a period without use if the hub was not added to the home screen. Saving to a file is the safeguard.
 - **Default and ready-made lists:** files published with the hub. New default apps appear marked "New"; removed ones stay removed.
 
@@ -97,6 +98,7 @@ Each must pass a test on a real Android phone and iPhone. Any that does not open
 | Removing and order | Changes survive closing and reopening; removed apps stay removed; experimental apps cannot be removed |
 | Opening | Every entry uses the right link for Android, iPhone and computer; the open is counted; one bad entry does not break the hub |
 | Holding | Shows the options after 1 second and never opens the app; scrolling cancels it; favorites survive closing and reopening |
+| Sections | Adding in one also adds to All; renaming keeps the apps; fixed ones cannot change; older favorites are kept |
 | Search | Exact, partial and mistyped names; no match |
 | Top used and suggestions | Correct ranking for known histories; hidden when there is too little data |
 | Saved data | Damaged or older data does not crash the hub or lose the list without warning |
@@ -110,7 +112,7 @@ Tests run automatically on every change, and a failing test blocks publishing. O
 **Built and tested**
 - Automated checks
 - Home, opening the real Easy Weather
-- Add, hold to remove or favorite, search and grouping
+- Add, hold to remove or favorite, search and sections
 - Counts, top used and suggestions
 - Installing to the home screen, and offline use
 - Swiping left or right to change tabs

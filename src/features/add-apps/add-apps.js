@@ -24,8 +24,9 @@ function row({ app, name = app.name, note, label = 'Add', added = false, justAdd
 
 const section = (title, rows) => rows.length > 0 && el('section', {}, title && el('h2', {}, title), el('ul', {}, ...rows));
 
-// `getChoices` returns { before, popular }: lists of { app, note }.
-export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd, onAddLink }) {
+// `getChoices` returns { title, inHub, before, popular }; the last three are lists of { app, note }.
+// isAdded and isLinkAdded say whether something is already in the section being added to.
+export function createAddApps(dialog, { getChoices, isAdded, isLinkAdded, onAdd, onAddLink }) {
   const input = dialog.querySelector('input'), list = dialog.querySelector('.choices');
   let justAdded = null;
   let choices;  // fixed while the screen is open, so rows do not jump when something is added
@@ -34,7 +35,7 @@ export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd,
 
   const appRows = items => items
     .filter(({ app }) => matches(app.name, input.value))
-    .map(({ app, note }) => row({ app, note, added: isInHub(app), justAdded: justAdded === app.id, onclick: addWith(app.id, () => onAdd(app)) }));
+    .map(({ app, note }) => row({ app, note, added: isAdded(app), justAdded: justAdded === app.id, onclick: addWith(app.id, () => onAdd(app)) }));
 
   function askForLink() { input.placeholder = LINK_HINT; input.focus(); }
 
@@ -43,13 +44,14 @@ export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd,
     if (!looksLikeLink(text)) return null;
     const link = parseWebLink(text);
     if (!link) return el('p', { class: 'hint' }, 'That link can’t be added. Use a web address that starts with https.');
-    const added = isLinkInHub(link);
-    return section('Web link', [row({ app: WEB_LINK_LOOK, name: link.name, note: added ? 'Already in your hub' : 'Opens this website', added, justAdded: justAdded === link.url, onclick: addWith(link.url, () => onAddLink(link)) })]);
+    const added = isLinkAdded(link);
+    return section('Web link', [row({ app: WEB_LINK_LOOK, name: link.name, note: added ? 'Already added' : 'Opens this website', added, justAdded: justAdded === link.url, onclick: addWith(link.url, () => onAddLink(link)) })]);
   }
 
   function render() {
     const sections = [
       linkSection(input.value.trim()),
+      section('In your hub', appRows(choices.inHub)),
       section('You had these before', appRows(choices.before)),
       section('Popular apps', appRows(choices.popular)),
     ].filter(Boolean);
@@ -63,6 +65,7 @@ export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd,
   return {
     open() {
       choices = getChoices();
+      dialog.querySelector('h2').textContent = choices.title;
       input.value = '';
       input.placeholder = SEARCH_HINT;
       render();

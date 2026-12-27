@@ -55,7 +55,7 @@ test('works when the browser blocks saving', async ({ hub }) => {
   await hub.page.getByRole('button', { name: 'Favorites' }).click();
   await hub.page.clock.runFor(100);
   await expect(hub.toast).toContainText('isn’t saving');
-  await expect(hub.page.getByRole('button', { name: 'Favorites' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(hub.page.getByRole('button', { name: 'Favorites', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('the page never scrolls sideways', async ({ hub }) => {
