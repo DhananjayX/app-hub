@@ -24,10 +24,12 @@ test('the clock moves every minute and the sky changes with the part of the day'
   await hub.open({ time: new Date('2026-12-27T19:58:30-05:00') });
   const time = () => hub.page.locator('html').getAttribute('data-time');
   await expect(clock(hub)).toHaveText('7:58 PM');
+  await expect(hub.page.locator('.sky-title')).toHaveText('App Hub Everything in easy reach');
   expect(await time()).toBe('evening');
   await expect(hub.page.locator('.orb svg')).toBeHidden();
   await hub.page.clock.runFor(90_000);
   await expect(clock(hub)).toHaveText('8:00 PM');
+  await expect(hub.page.locator('.sky-title')).toHaveText('App Hub Your apps, lined up like stars');
   expect(await time()).toBe('early-night');
   await expect(hub.page.locator('.orb svg')).toBeVisible();  // the moon
   await expect(hub.page.locator('html')).toHaveCSS('color-scheme', 'dark');
@@ -49,7 +51,7 @@ test('opens are counted in the current part of the day', async ({ hub }) => {
 test('experimental apps are yellow only in their own panel', async ({ hub }) => {
   await hub.open({ saved });
   const background = locator => locator.evaluate(node => [node, ...node.querySelectorAll('.tile')].map(item => getComputedStyle(item).backgroundImage + getComputedStyle(item, '::before').backgroundImage).join());
-  expect(await background(hub.page.locator('#experimental-apps .tiles'))).toContain('gradient');
+  expect(await background(hub.page.locator('#experimental-apps'))).toContain('gradient');
   expect(await background(hub.apps.locator('.tiles'))).not.toContain('gradient');
 });
 

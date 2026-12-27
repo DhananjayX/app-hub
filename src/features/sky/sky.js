@@ -10,8 +10,8 @@ const STARS = 26, MOON_RADIUS = 23;
 // Spreads stars over the sky without lining them up.
 const star = (_, i) => el('i', { vars: { left: `${(i * 61.8 + 7) % 100}%`, top: `${(i * i * 7.3 + i * 13 + 4) % 62}%`, 'animation-delay': `-${(i % 7) * 0.6}s` } });
 
-// The path rises from behind the hills, beside the clock, and sets behind them at the right. In % of the sky.
-const LEFT = 56, WIDTH = 37, HORIZON = 74, HEIGHT = 50;
+// The path rises from behind the hills, beside the clock, and sets behind them at the right, staying below the title. In % of the sky.
+const LEFT = 56, WIDTH = 37, HORIZON = 74, HEIGHT = 38;
 const placeOnPath = along => ({ x: LEFT + WIDTH * along, y: HORIZON - HEIGHT * Math.sqrt(1 - (2 * along - 1) ** 2) });
 const pathLine = Array.from({ length: 41 }, (_, i) => placeOnPath(i / 40)).map(({ x, y }, i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join('');
 
@@ -35,7 +35,9 @@ export function createSky(root) {
 
   return {
     render(now) {
-      page.dataset.time = TIME_BLOCKS[blockAt(now)].id;
+      const { id, tagline } = TIME_BLOCKS[blockAt(now)];
+      page.dataset.time = id;
+      find('.sky-title span').textContent = tagline;
       matchBar();
       const { time, half } = clockText(now), { x, y } = placeOnPath(pathAt(now));
       find('.clock').replaceChildren(time, half && el('small', {}, ` ${half}`));

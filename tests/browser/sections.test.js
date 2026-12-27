@@ -15,7 +15,8 @@ test('adding in a section puts the app there and in All, and is remembered', { t
   await hub.open({ saved });
   expect(await tabNames(hub)).toEqual(['All', 'Favorites', 'Travel', '$', 'Social']);
   await tab(hub, 'Travel').click();
-  await expect(hub.apps).toContainText('Nothing in Travel yet');
+  await expect(hub.apps.locator('.tile')).toHaveCount(0);
+  await expect(hub.apps.locator('.hint')).toHaveCount(0);  // the dotted square is enough
   await button(hub.page, 'Add apps to Travel').click();
   await expect(hub.add.getByRole('heading', { name: 'Add to Travel' })).toBeVisible();
   await button(hub.add, 'Add Google Maps').click();  // new to the hub

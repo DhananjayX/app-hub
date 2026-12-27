@@ -19,6 +19,7 @@
   --on-done: #fff;
   --experimental: linear-gradient(120deg, #ffe066, #ffb84d 55%, #ff9a76);
   --experimental-glow: rgb(255 255 255 / .28);
+  --experimental-title: rgb(255 255 255 / .75);
   --backdrop: rgb(0 0 0 / .5);
   --shadow: rgb(0 0 0 / .28);
   --notice: rgb(255 233 166 / .92);  /* the install card, the same day and night */
@@ -70,4 +71,5 @@
   --on-accent: #0f1820;
   --experimental: linear-gradient(120deg, #7d5410, #8c4118 55%, #7c2d3c);
   --experimental-glow: rgb(255 255 255 / .09);
+  --experimental-title: rgb(255 255 255 / .3);
 }

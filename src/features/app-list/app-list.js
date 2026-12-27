@@ -46,10 +46,9 @@ export function createAppList(root, { hrefFor, tileActions, onShowSection, onAdd
     box.animate([{ opacity: 0, transform: `translateX(${side * SLIDE_FROM}px)` }, { opacity: 1, transform: 'none' }], SLIDE);
   }
 
-  function hintText({ section, query, apps, nothingAdded, showHoldTip, editing }) {
+  function hintText({ section, query, apps, showHoldTip, editing }) {
     if (query) return apps.length ? '' : `No app called “${query}” in your hub.`;
-    if (section.id !== 'all' && !apps.length) return `Nothing in ${section.name} yet. Tap + to add apps.`;
-    if (nothingAdded) return 'Tap + to add the apps you use.';
+    if (!apps.length) return editing ? 'Nothing to remove here.' : '';  // the dotted + square explains itself
     if (editing) return `Tap the apps you want to remove${section.id === 'all' ? '' : ` from ${section.name}`}, then tap the check mark.`;
     return showHoldTip ? 'Press and hold an app to remove it or make it a favorite.' : '';
   }

@@ -1,11 +1,13 @@
-.experimental-apps h2 { margin: 18px 0 10px; }
-.experimental-apps .tiles { position: relative; isolation: isolate; overflow: hidden; padding: 16px 8px; border-radius: 20px; background: var(--experimental); }
+.experimental-apps { margin-top: 18px; position: relative; isolation: isolate; overflow: hidden; padding: 16px 8px; border-radius: 20px; background: var(--experimental); }
+
+/* The title is part of the background: large, see-through and behind the apps. */
+.experimental-apps h2 { position: absolute; z-index: -1; right: 16px; bottom: 10px; max-width: calc(100% - 110px); margin: 0; text-align: right; font-size: var(--text-large); font-weight: 700; line-height: 1.2; color: var(--experimental-title); }
 
 /* Soft bubbles that drift behind the apps. */
-.experimental-apps .tiles::before,
-.experimental-apps .tiles::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; background: var(--experimental-glow); animation: float 9s ease-in-out infinite alternate; }
-.experimental-apps .tiles::before { width: 150px; height: 150px; top: -60px; right: 14%; }
-.experimental-apps .tiles::after { width: 90px; height: 90px; right: -14px; bottom: -34px; animation-duration: 7s; animation-delay: -3s; }
+.experimental-apps::before,
+.experimental-apps::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; background: var(--experimental-glow); animation: float 9s ease-in-out infinite alternate; }
+.experimental-apps::before { width: 150px; height: 150px; top: -60px; right: 14%; }
+.experimental-apps::after { width: 90px; height: 90px; right: -14px; bottom: -34px; animation-duration: 7s; animation-delay: -3s; }
 @keyframes float { to { transform: translate(-26px, 16px) scale(1.12); } }
 
 .experimental-apps .tile:not(.options) .app-icon { animation: bob 4s ease-in-out infinite alternate; }

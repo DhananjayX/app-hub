@@ -1,12 +1,14 @@
 .sky {
   position: relative;
-  height: 172px;
+  height: 190px;
   touch-action: pan-y;  /* sideways swipes change the tab */
   overflow: hidden;
   background: linear-gradient(var(--sky-top), var(--sky-low) 85%);
   color: var(--sky-ink);
 }
-.sky .column { position: relative; z-index: 3; padding-top: 12px; }
+.sky .column { position: relative; z-index: 3; padding-top: 10px; }
+.sky-title { overflow: hidden; font-size: var(--text-label); white-space: nowrap; text-overflow: ellipsis; }
+.sky-title span { margin-left: 6px; opacity: .85; }
 .clock { font-size: var(--text-clock); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .clock small { font-size: var(--text-title); font-weight: 600; letter-spacing: 0; }
 .today { max-width: 54%; font-weight: 600; line-height: 1.25; text-wrap: balance; }

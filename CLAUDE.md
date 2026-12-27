@@ -83,6 +83,7 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 | Change the sections a new user starts with | `src/config/sections.js` (never change an `id`) |
 | Change colors, sizes or fonts | `src/styles/theme.css` |
 | Add a fact to the sky | `src/core/sky-facts.js` |
+| Change the lines beside the hub's name | `tagline` in `src/config/time-blocks.js` |
 | Change the sky colors | `src/styles/sky-colors.css` |
 | Add an icon | `src/assets/icons.svg` |
 | Add, rename or delete any file in `src/` | Also update the list in `src/sw.js`, which is the offline copy |

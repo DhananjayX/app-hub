@@ -70,3 +70,7 @@ test('there are 8 time blocks in order, each with a sky', () => {
   const sky = read('styles/sky-colors.css');
   for (const { id } of TIME_BLOCKS) assert.match(sky, new RegExp(`^\\[data-time=${id}\\]`, 'm'));
 });
+
+test('every part of the day has a tagline that fits a small phone', () => {
+  for (const { id, tagline } of TIME_BLOCKS) assert.ok(tagline?.length > 0 && tagline.length < 32, id);
+});

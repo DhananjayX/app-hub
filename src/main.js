@@ -151,8 +151,8 @@ function render() {
     canRemove: app => current.apps.includes(app.id),
     apps: Hub.mostUsedFirst(arranged, shown),
     mostOpens: Math.max(0, ...apps.map(opensOf)),
-    nothingAdded: apps.every(app => app.experimental),
-    showHoldTip: !current.removed.length && !apps.some(isFavorite),  // until they have used it once
+    // Once they have added an app, until they have used it.
+    showHoldTip: apps.some(app => !app.experimental) && !current.removed.length && !apps.some(isFavorite),
   });
 }
 
