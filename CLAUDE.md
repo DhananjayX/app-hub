@@ -84,7 +84,7 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 
 ## Rules
 
-1. **All tests must pass.** Work is not done while any test fails.
+1. **The tests a change needs must pass:** the 12 base tests always, plus the ones picked for the change. See Testing.
 2. **Every new feature needs tests** in the same change, covering normal use, edge cases and failures.
 3. **Every bug fix needs a test** that fails without the fix.
 4. **Never get to green by weakening tests.** Do not skip, delete or loosen a test to make it pass. If a test is wrong, fix it and explain why.
@@ -105,7 +105,7 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 
 ## Tech stack
 
-Plain HTML, CSS and JavaScript modules, with no framework, build step or server, like Easy Weather. Data is saved in the browser. Node.js is needed only for the tests (`node:test`, Playwright, ESLint). Hosted on GitHub Pages at https://dhananjayx.github.io/app-hub/. Every change to `main` is published automatically. For now, publishing does not wait for the tests (owner's choice, 2026-12-27, for speed). Run `npm test` before sharing the hub widely, then make publishing wait for the tests again, as explained in `.github/workflows/test-and-publish.yml`.
+Plain HTML, CSS and JavaScript modules, with no framework, build step or server, like Easy Weather. Data is saved in the browser. Node.js is needed only for the tests (`node:test`, Playwright, ESLint). Hosted on GitHub Pages at https://dhananjayx.github.io/app-hub/. Every change to `main` is published automatically. Publishing waits for the 12 base tests; see Testing.
 
 If the hub and apps share one web address (such as the same `github.io` domain), they also share browser storage and caches. Each app must then use its own key and cache prefix (the hub uses `hub.`, Easy Weather uses `ew.` and `easy-weather-`) and delete only its own data.
 
@@ -115,16 +115,24 @@ If the hub and apps share one web address (such as the same `github.io` domain),
 | --- | --- |
 | Install the test tools | `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci` (needs Node.js 22 or later, and Chrome) |
 | Run locally | `scripts/dev.sh`, then open http://localhost:8090 |
-| Run all checks | `npm test` |
+| Run the 12 base tests | `npm run test:base` |
+| Run the extra tests for your change | `npm run test:changed` |
+| Run everything | `npm test` |
 | Only lint, unit or browser tests | `npm run lint`, `npm run test:unit`, `npm run test:browser` |
 
 On the owner's computer Node.js is in `~/.local/node-24/bin`.
 
+## Testing
+
+- **Base tests:** the 12 most important ones, marked `@base` in `tests/browser/`. They run on every change, and nothing is published unless they pass. Keep it at 12: to add one, take one out.
+- **Extra tests:** picked from the changed files by the rules in `tests/which-tests.js`. Run them before pushing. GitHub also runs them on each change to `main`, without holding up publishing.
+- **Everything, on all devices:** on pull requests, or by hand on GitHub (Actions > Test and publish > Run workflow). Do this before sharing the hub widely.
+- New features still need tests. Add a rule in `tests/which-tests.js` for new folders; until then, a change there runs everything.
+
 ## Before calling a change done
 
 - [ ] Tests added or updated for the change
-- [ ] Full test suite passes
-- [ ] Lint and type checks pass
+- [ ] `npm run test:base` and `npm run test:changed` pass
 - [ ] This file updated if commands, structure or decisions changed
 
 ## Decisions
@@ -137,6 +145,7 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | No framework, build step or server | Simple to read and change, and cheap to run for many users |
 | 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
 | 2026-12-27 | Suggest apps from open counts in 8 time blocks, kept on the phone | Simple, private and works offline |
+| 2026-12-27 | 12 base tests always run; the rest depend on the change | Fast publishing, with the most important things always checked |
 | 2026-12-27 | Hold an app for 1 second to remove it or make it a favorite; the pencil removes several | Quick for one, quick for many |
 | 2026-12-27 | Favorites have no star on the icon | Cleaner; the Favorites tab shows them |
 | 2026-12-27 | Search appears only above 15 apps | Keeps the screen simple until it is needed |

@@ -6,7 +6,7 @@ const button = (scope, name) => scope.getByRole('button', { name, exact: true })
 const POPULAR = ['whatsapp', 'gmail', 'instagram', 'facebook', 'telegram', 'linkedin', 'zoom', 'youtube', 'spotify', 'netflix', 'google-maps', 'uber', 'google-calendar', 'google-photos', 'google-drive', 'paypal'];
 const options = (hub, name) => hub.apps.getByRole('group', { name: `Options for ${name}` });
 
-test('hold and remove, undo, remove again, then add back from the top with its history', async ({ hub }) => {
+test('hold and remove, undo, remove again, then add back from the top with its history', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
   const remove = async () => { await hub.hold(hub.tile('Gmail')); await button(options(hub, 'Gmail'), 'Remove Gmail').click(); };
   await remove();
@@ -23,7 +23,7 @@ test('hold and remove, undo, remove again, then add back from the top with its h
   await expect(hub.tile('Gmail')).toContainText('9 times');
 });
 
-test('the pencil removes several apps', async ({ hub }) => {
+test('the pencil removes several apps', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
   await button(hub.page, 'Edit apps').click();
   await button(hub.apps, 'Remove Gmail').click();
@@ -44,7 +44,7 @@ test('a removed owner app stays removed after a reload', async ({ hub }) => {
   await expect(hub.tile('Easy Weather')).toHaveCount(0);
 });
 
-test('add a web link once, and refuse unsafe ones', async ({ hub }) => {
+test('add a web link once, and refuse unsafe ones', { tag: '@base' }, async ({ hub }) => {
   await hub.open();
   await button(hub.page, 'Add apps').click();
   const input = hub.add.getByRole('searchbox');
@@ -99,7 +99,7 @@ test('lifting a real finger keeps the options open and presses nothing', async (
   await expect(tile).toHaveAccessibleName('Open Gmail, favorite');
 });
 
-test('the star makes a favorite, and the same way undoes it', async ({ hub }) => {
+test('the star makes a favorite, and the same way undoes it', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
   await hub.hold(hub.tile('Gmail'));
   await button(options(hub, 'Gmail'), 'Make Gmail a favorite').click();
@@ -151,7 +151,7 @@ test('moving a finger to scroll cancels the hold', async ({ hub }) => {
   await expect(options(hub, 'Gmail')).toHaveCount(0);
 });
 
-test('search appears above 15 apps, forgives a typing mistake and looks only in the hub', async ({ hub }) => {
+test('search appears above 15 apps, forgives a typing mistake and looks only in the hub', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved: { apps: POPULAR.slice(0, 14) } });  // Easy Weather makes 15
   const search = hub.page.getByRole('searchbox', { name: 'Search my apps' });
   await expect(search).toBeHidden();

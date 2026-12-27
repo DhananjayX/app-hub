@@ -81,7 +81,7 @@ test('Chrome accepts the hub as installable', async ({ hub, context }) => {
   expect(installabilityErrors.map(error => error.errorId).filter(id => id !== 'in-incognito')).toEqual([]);
 });
 
-test('the hub opens offline with the user’s apps', async ({ hub, context }) => {
+test('the hub opens offline with the user’s apps', { tag: '@base' }, async ({ hub, context }) => {
   await hub.open({ saved });
   await hub.page.evaluate(() => navigator.serviceWorker.ready);
   await context.setOffline(true);

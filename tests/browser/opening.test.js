@@ -1,6 +1,6 @@
 import { expect, opensAt, test } from './hub-page.js';
 
-test('a first visit shows the owner’s apps and no suggestions', async ({ hub }) => {
+test('a first visit shows the owner’s apps and no suggestions', { tag: '@base' }, async ({ hub }) => {
   await hub.open();
   await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Morning');
   await expect(hub.tile('Easy Weather')).toBeVisible();
@@ -9,7 +9,7 @@ test('a first visit shows the owner’s apps and no suggestions', async ({ hub }
   await expect(hub.page.getByRole('button', { name: 'Add apps', exact: true })).toBeVisible();
 });
 
-test('tapping Easy Weather opens it and counts it, even after a reload', async ({ hub, context }) => {
+test('tapping Easy Weather opens it and counts it, even after a reload', { tag: '@base' }, async ({ hub, context }) => {
   await hub.open();
   const opened = context.waitForEvent('page');
   await hub.tile('Easy Weather').click();
@@ -19,7 +19,7 @@ test('tapping Easy Weather opens it and counts it, even after a reload', async (
   await expect(hub.tile('Easy Weather')).toContainText('once');
 });
 
-test('phone apps use the link for the device', async ({ hub }, { project }) => {
+test('phone apps use the link for the device', { tag: '@base' }, async ({ hub }, { project }) => {
   await hub.open({ saved: { apps: ['whatsapp'] } });
   const expected = { android: /^intent:.*package=com\.whatsapp/, iphone: /^whatsapp:/, computer: /^https:\/\/web\.whatsapp\.com/ };
   await expect(hub.tile('WhatsApp')).toHaveAttribute('href', expected[project.name]);
@@ -37,7 +37,7 @@ test('an app that is no longer listed does not break the hub', async ({ hub }) =
   await expect(hub.tile('Gmail')).toBeVisible();
 });
 
-test('damaged data does not break the hub, and the user is told', async ({ hub }) => {
+test('damaged data does not break the hub, and the user is told', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved: '{broken' });
   await expect(hub.tile('Easy Weather')).toBeVisible();
   await expect(hub.toast).toContainText('couldn’t be read');

@@ -1,0 +1,26 @@
+// Decides which tests a change needs, on top of the 12 base tests that always run.
+// The first rule that matches a file wins. Files that match no rule need every test, to be safe.
+const ALL = ['unit', 'opening', 'changing-apps', 'time-and-groups', 'install-and-swipe'];
+
+const RULES = [
+  [/\.md$|^docs\/|^design\/|^LICENSE$|^\.gitignore$|^scripts\/|^\.github\//, []],
+  [/^tests\/unit\//, ['unit']],
+  [/^tests\/browser\/([\w-]+)\.test\.js$/, match => [match[1]]],
+  [/^src\/config\/(own-apps|popular-apps|categories|site)\.js$/, ['unit', 'opening']],
+  [/^src\/features\/(sky|for-now)\/|^src\/config\/time-blocks|^src\/core\/(time|suggestions|groups)\.js$/, ['unit', 'time-and-groups']],
+  [/^src\/features\/(add-apps|search-bar)\/|^src\/core\/(links|search)\.js$|^src\/shared\/(press-and-hold|app-tile|toast)\.js$/, ['unit', 'changing-apps']],
+  [/^src\/features\/app-list\//, ['unit', 'changing-apps', 'time-and-groups']],
+  [/^src\/features\/install\/|^src\/core\/install-help\.js$|^src\/shared\/swipe\.js$|^src\/(sw\.js|manifest)|\.png$/, ['unit', 'install-and-swipe']],
+  [/^src\/features\/footer\/|^src\/core\/(platform|storage|catalog)\.js$/, ['unit', 'opening']],
+];
+
+export function testsFor(files) {
+  const needed = new Set(files.flatMap(file => {
+    for (const [pattern, tests] of RULES) {
+      const match = file.match(pattern);
+      if (match) return typeof tests === 'function' ? tests(match) : tests;
+    }
+    return ALL;
+  }));
+  return ALL.filter(name => needed.has(name));
+}

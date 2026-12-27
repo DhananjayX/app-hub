@@ -1,7 +1,6 @@
-# Publishes every change to main straight away.
-# The owner chose on 2026-12-27 not to wait for the tests for now. They run on pull requests, or by hand:
-# Actions > Test and publish > Run workflow. To make publishing wait again, give `publish` the line
-# `needs: test` and remove the `if` from `test`.
+# On each change to main: the 12 base tests run, then the hub is published to GitHub Pages if they pass.
+# The extra tests for that change run at the same time and do not hold up publishing.
+# On pull requests, or when started by hand, every test runs on every device.
 name: Test and publish
 on:
   push:
@@ -13,32 +12,49 @@ permissions:
 env:
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1  # the tests use the Chrome that is already there
 jobs:
-  test:
-    name: Test (${{ matrix.check }})
+  base:
+    name: Base tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run test:base
+
+  extra:
+    name: Extra tests for this change
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }  # needed to see what changed
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run test:changed -- ${{ github.event.before }}
+
+  everything:
+    name: All tests (${{ matrix.check }})
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
-          - check: code and logic
-            command: npm run lint && npm run test:unit
-          - check: android
-            command: npm run test:browser -- --project=android
-          - check: iphone
-            command: npm run test:browser -- --project=iphone
-          - check: computer
-            command: npm run test:browser -- --project=computer
+          - { check: code and logic, command: npm run lint && npm run test:unit }
+          - { check: android, command: npm run test:browser -- --project=android }
+          - { check: iphone, command: npm run test:browser -- --project=iphone }
+          - { check: computer, command: npm run test:browser -- --project=computer }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
+        with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: ${{ matrix.command }}
 
   publish:
+    needs: base
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     concurrency: pages

@@ -6,7 +6,7 @@ const saved = {
 };
 const names = locator => locator.locator('.tile').evaluateAll(tiles => tiles.map(tile => tile.getAttribute('aria-label').replace(/^Open |, favorite$/g, '')));
 
-test('suggestions follow the time of day, and a dot looks at another time', async ({ hub }) => {
+test('suggestions follow the time of day, and a dot looks at another time', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
   await expect(hub.page.locator('.sky-message')).toHaveText('You usually open Gmail at this time.');
   await hub.page.getByRole('button', { name: /^Early night/ }).click();
@@ -31,7 +31,7 @@ test('the sky moves on when a new part of the day starts', async ({ hub }) => {
   await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Noon');
 });
 
-test('each tab groups the apps, and the choice is remembered', async ({ hub }) => {
+test('each tab groups the apps, and the choice is remembered', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
   const titles = hub.apps.locator('h2'), tab = name => hub.page.getByRole('button', { name, exact: true }).click();
   expect((await names(hub.apps)).slice(0, 2)).toEqual(['Gmail', 'YouTube']);

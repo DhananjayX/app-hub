@@ -7,5 +7,5 @@ export default [
   { rules: { eqeqeq: 'error', 'prefer-const': 'error', 'no-var': 'error' } },
   { files: ['src/**'], languageOptions: { globals: globals.browser } },
   { files: ['src/sw.js'], languageOptions: { globals: globals.serviceworker } },
-  { files: ['tests/**', '*.config.js'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
+  { files: ['tests/**', 'scripts/**', '*.config.js'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
 ];
