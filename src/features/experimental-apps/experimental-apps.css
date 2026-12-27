@@ -1,6 +1,5 @@
 .experimental-apps h2 { margin: 18px 0 10px; }
 .experimental-apps .tiles { position: relative; isolation: isolate; overflow: hidden; padding: 16px 8px; border-radius: 20px; background: var(--experimental); }
-.experimental-apps .tile::before { content: none; }  /* the panel is the background here */
 
 /* Soft bubbles that drift behind the apps. */
 .experimental-apps .tiles::before,

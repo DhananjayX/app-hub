@@ -5,8 +5,8 @@ export const ALL = { id: 'all', name: 'All', fixed: true };
 export const FAVORITES_ID = 'favorites';
 
 export const DEFAULT_SECTIONS = [
-  { id: FAVORITES_ID, name: 'Favorites', icon: 'star', fixed: true },
-  { id: 'travel', name: 'Travel', icon: 'car', fixed: true },
+  { id: FAVORITES_ID, name: 'Favorites', icon: 'heart', fixed: true },
+  { id: 'travel', name: 'Travel', icon: 'drive', fixed: true },
   { id: 'money', name: '$' },
   { id: 'social', name: 'Social', icon: 'chats' },
 ];

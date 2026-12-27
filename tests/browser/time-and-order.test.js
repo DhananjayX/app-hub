@@ -6,28 +6,51 @@ const saved = {
 };
 const names = locator => locator.locator('.tile').evaluateAll(tiles => tiles.map(tile => tile.getAttribute('aria-label').replace(/^Open |, favorite$/g, '')));
 
-test('suggestions follow the time of day, and a dot looks at another time', { tag: '@base' }, async ({ hub }) => {
+const clock = hub => hub.page.getByRole('heading', { level: 1 }), fact = hub => hub.page.locator('.sky-fact');
+
+test('the sky shows the time, the day and a fact, and a tap shows the next fact', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
-  await expect(hub.page.locator('.sky-message')).toHaveText('You usually open Gmail at this time.');
-  await hub.page.getByRole('button', { name: /^Early night/ }).click();
-  await hub.page.clock.runFor(1000);
-  await expect(hub.page.locator('.sky-message')).toHaveText('You usually open YouTube at this time.');
+  await expect(clock(hub)).toHaveText('9:00 AM');
+  await expect(hub.page.locator('.today')).toHaveText('Sunday, December 27');
+  await expect(hub.page.locator('#sky')).not.toContainText('Gmail');  // it no longer talks about apps
+  const seen = ['15 h left today', 'New moon in 11 days', 'Day 361 of 365, 4 to go'];
+  for (const text of [...seen, seen[0]]) {
+    await expect(fact(hub)).toHaveText(text);
+    await fact(hub).click();
+  }
+});
+
+test('the clock moves every minute and the sky changes with the part of the day', async ({ hub }) => {
+  await hub.open({ time: new Date('2026-12-27T19:58:30-05:00') });
+  const time = () => hub.page.locator('html').getAttribute('data-time');
+  await expect(clock(hub)).toHaveText('7:58 PM');
+  expect(await time()).toBe('evening');
+  await expect(hub.page.locator('.orb svg')).toBeHidden();
+  await hub.page.clock.runFor(90_000);
+  await expect(clock(hub)).toHaveText('8:00 PM');
+  expect(await time()).toBe('early-night');
+  await expect(hub.page.locator('.orb svg')).toBeVisible();  // the moon
   await expect(hub.page.locator('html')).toHaveCSS('color-scheme', 'dark');
 });
 
-test('opens are counted at the real time, not the one being looked at', async ({ hub }) => {
+test('a minute passing does not close the options of an app', async ({ hub }) => {
   await hub.open({ saved });
-  await hub.page.getByRole('button', { name: /^Night/ }).click();
-  await hub.page.clock.runFor(1000);
+  await hub.hold(hub.tile('Gmail'));
+  await hub.page.clock.runFor(61_000);
+  await expect(hub.apps.getByRole('group', { name: 'Options for Gmail' })).toBeVisible();
+});
+
+test('opens are counted in the current part of the day', async ({ hub }) => {
+  await hub.open({ saved });
   await hub.tile('PayPal').click();
   expect((await hub.savedData()).opens.paypal).toEqual(opensAt(1, 1));
 });
 
-test('the sky moves on when a new part of the day starts', async ({ hub }) => {
-  await hub.open({ time: new Date('2026-12-27T10:59:00-05:00') });
-  await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Morning');
-  await hub.page.clock.runFor(121_000);
-  await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Noon');
+test('experimental apps are yellow only in their own panel', async ({ hub }) => {
+  await hub.open({ saved });
+  const background = locator => locator.evaluate(node => [node, ...node.querySelectorAll('.tile')].map(item => getComputedStyle(item).backgroundImage + getComputedStyle(item, '::before').backgroundImage).join());
+  expect(await background(hub.page.locator('#experimental-apps .tiles'))).toContain('gradient');
+  expect(await background(hub.apps.locator('.tiles'))).not.toContain('gradient');
 });
 
 test('apps keep their places while the hub is open and are rearranged next time', async ({ hub }) => {

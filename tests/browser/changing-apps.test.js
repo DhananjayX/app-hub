@@ -59,16 +59,16 @@ test('add a web link once, and refuse unsafe ones', { tag: '@base' }, async ({ h
   await expect(hub.tile('bbc.com')).toHaveAttribute('href', 'https://bbc.com/news');
 });
 
-test('holding shows the star above the small app and the bin below it, and never opens the app', async ({ hub, context }) => {
+test('holding shows the heart above the small app and the bin below it, and never opens the app', async ({ hub, context }) => {
   await hub.open({ saved });
   await hub.hold(hub.tile('Gmail'));
   const box = async locator => (await locator.boundingBox());
-  const star = await box(button(options(hub, 'Gmail'), 'Make Gmail a favorite')), bin = await box(button(options(hub, 'Gmail'), 'Remove Gmail'));
+  const heart = await box(button(options(hub, 'Gmail'), 'Make Gmail a favorite')), bin = await box(button(options(hub, 'Gmail'), 'Remove Gmail'));
   const app = await box(options(hub, 'Gmail').locator('.app-icon'));
-  expect(star.y).toBeLessThan(app.y);
+  expect(heart.y).toBeLessThan(app.y);
   expect(bin.y).toBeGreaterThan(app.y);
   expect(app.width).toBeLessThan(50);
-  for (const target of [star, bin]) expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(36);
+  for (const target of [heart, bin]) expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(36);
   expect(context.pages()).toHaveLength(1);
   expect((await hub.savedData()).opens.gmail).toEqual(opensAt(1, 9));
 });
@@ -79,7 +79,7 @@ test('lifting a real finger keeps the options open and presses nothing', async (
   const touch = await context.newCDPSession(hub.page), tile = hub.tile('Gmail');
   await tile.evaluate(element => element.scrollIntoView({ block: 'center' }));
   const box = await tile.boundingBox();
-  // Two places: where the star appears, and where the bin appears.
+  // Two places: where the heart appears, and where the bin appears.
   for (const y of [box.y + 24, box.y + box.height - 12]) {
     await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x + box.width / 2, y }] });
     await hub.page.clock.runFor(1600);
@@ -97,7 +97,7 @@ test('lifting a real finger keeps the options open and presses nothing', async (
   await expect(tile).toHaveAccessibleName('Open Gmail, favorite');
 });
 
-test('the star makes a favorite, and the same way undoes it', { tag: '@base' }, async ({ hub }) => {
+test('the heart makes a favorite, and the same way undoes it', { tag: '@base' }, async ({ hub }) => {
   await hub.open({ saved });
   await hub.hold(hub.tile('Gmail'));
   await button(options(hub, 'Gmail'), 'Make Gmail a favorite').click();

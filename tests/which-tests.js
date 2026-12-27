@@ -8,7 +8,7 @@ const RULES = [
   [/^tests\/browser\/([\w-]+)\.test\.js$/, match => [match[1]]],
   [/^src\/assets\/logos\//, ['unit', 'opening']],
   [/^src\/config\/(own-apps|popular-apps|categories|site)\.js$/, ['unit', 'opening']],
-  [/^src\/features\/(sky|experimental-apps)\/|^src\/config\/time-blocks|^src\/core\/(time|suggestions)\.js$/, ['unit', 'time-and-order']],
+  [/^src\/features\/(sky|experimental-apps)\/|^src\/config\/time-blocks|^src\/core\/(time|moon|sky-facts)\.js$/, ['unit', 'time-and-order']],
   [/^src\/features\/(add-apps|search-bar)\/|^src\/core\/(links|search)\.js$|^src\/shared\/(press-and-hold|app-tile|toast)\.js$/, ['unit', 'changing-apps', 'sections']],
   [/^src\/features\/edit-sections\/|^src\/(config|core)\/sections\.js$/, ['unit', 'sections', 'install-and-swipe']],
   [/^src\/features\/app-list\//, ['unit', 'changing-apps', 'time-and-order', 'sections']],

@@ -6,22 +6,28 @@
   background: linear-gradient(var(--sky-top), var(--sky-low) 85%);
   color: var(--sky-ink);
 }
-.sky .column { position: relative; z-index: 3; padding-top: 16px; }
-.sky h1 { font-size: var(--text-hero); font-weight: 600; line-height: 1.05; }
-.sky-message { max-width: 25ch; margin-top: 4px; line-height: 1.3; }
+.sky .column { position: relative; z-index: 3; padding-top: 12px; }
+.clock { font-size: var(--text-clock); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock small { font-size: var(--text-title); font-weight: 600; letter-spacing: 0; }
+.today { max-width: 54%; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+
+/* The way the sun and moon travel. Both go behind the hills. */
+.sky-path { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--sky-dot); opacity: .6; }
+.sky-path path { stroke-width: 2; stroke-dasharray: 1 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 .orb {
   position: absolute;
-  left: var(--orb-x);
-  top: var(--orb-y);
   width: 46px;
   height: 46px;
   margin: -23px;
   border-radius: 50%;
   background: var(--orb);
-  box-shadow: inset -10px -5px 0 var(--orb-shade), 0 0 0 9px var(--orb-glow), 0 0 0 20px var(--orb-glow);
+  box-shadow: 0 0 0 9px var(--orb-glow), 0 0 0 20px var(--orb-glow);
   transition: left var(--slow), top var(--slow), background-color var(--slow);
 }
+
+.orb svg { display: none; width: 100%; height: 100%; fill: var(--moon-lit); }
+:is([data-time=early-night], [data-time=night]) .orb svg { display: block; }
 
 .cloud { position: absolute; top: 78px; left: 0; width: 84px; fill: var(--cloud); opacity: .75; animation: drift 60s linear infinite; }
 .cloud.far { top: 22px; width: 56px; opacity: .55; animation-duration: 85s; animation-delay: -40s; }
@@ -39,8 +45,9 @@
 .hills .far { fill: var(--hill-far); }
 .hills .near { fill: var(--hill-near); }
 
-.day { position: absolute; z-index: 3; inset: auto 0 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
-.day button { display: grid; place-items: center; }
-.day button:focus-visible { outline: 2px solid var(--sky-dot); outline-offset: -5px; border-radius: 12px; }
-.day i { width: 10px; height: 10px; border-radius: 9px; background: var(--sky-dot); opacity: .65; transition: .3s; }
-.day [aria-pressed=true] i { width: 30px; opacity: 1; }
+.sky .fact-row { position: absolute; inset: auto 0 0; padding-top: 0; pointer-events: none; }
+.sky-fact { display: flex; align-items: center; gap: 10px; min-height: var(--tap); font-size: var(--text-label); font-weight: 600; color: var(--on-hill); pointer-events: auto; }
+.fact-dots { display: flex; gap: 4px; }
+.fact-dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .45; }
+.fact-dots .on { opacity: 1; }
+.sky-fact:focus-visible { outline: 2px solid var(--on-hill); outline-offset: -5px; border-radius: 12px; }

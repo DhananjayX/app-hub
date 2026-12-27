@@ -11,8 +11,8 @@
   --on-accent: #fff;
   --danger: #d92d3a;
   --on-danger: #fff;
-  --star: #ffd23f;
-  --on-star: #15232f;
+  --favorite: #e64980;
+  --on-favorite: #fff;
   --on-app: #fff;
   --experimental: linear-gradient(120deg, #ffe066, #ffb84d 55%, #ff9a76);
   --experimental-glow: rgb(255 255 255 / .28);
@@ -33,7 +33,7 @@
   --text: 16px;
   --text-title: 18px;
   --text-large: 24px;
-  --text-hero: 30px;
+  --text-clock: 50px;
 
   /* Sizes */
   --page: 720px;

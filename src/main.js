@@ -12,7 +12,6 @@ import { matches } from './core/search.js';
 import { KEY, load, save } from './core/storage.js';
 import * as Sections from './core/sections.js';
 import { createStore } from './core/store.js';
-import { isHabit, suggest } from './core/suggestions.js';
 import { blockAt } from './core/time.js';
 import { times } from './core/wording.js';
 import { createAddApps } from './features/add-apps/add-apps.js';
@@ -34,7 +33,7 @@ const currentBlock = () => blockAt(new Date());
 const storage = (() => { try { return localStorage; } catch { return null; } })();
 const saved = load(storage);
 const hub = createStore(Hub.withOwnApps(saved.hub, OWN_APPS));             // kept between visits
-const view = createStore({ block: currentBlock(), query: '', optionsKey: null, editing: false });  // forgotten on leaving
+const view = createStore({ query: '', optionsKey: null, editing: false });  // forgotten on leaving
 const setView = change => view.update(current => ({ ...current, ...change }));
 
 // Apps are arranged by the counts from when the hub was opened, so nothing moves while it is being used.
@@ -95,7 +94,7 @@ function addChoices() {
 }
 
 // ---- Features ----
-const sky = createSky(byId('sky'), { onPickTime: block => setView({ block }) });
+const sky = createSky(byId('sky'));
 const experimentalApps = createExperimentalApps(byId('experimental-apps'), { hrefFor, tileActions });
 const addApps = createAddApps(byId('add-apps'), {
   getChoices: addChoices,
@@ -139,22 +138,15 @@ function openAdd() {
 }
 
 // ---- Drawing ----
-function skyText(best, block) {
-  if (best && isHabit(hub.get(), best, block)) return `You usually open ${best.name} at this time.`;
-  return 'Open apps here and I’ll learn your habits.';
-}
-
 function render() {
-  const current = hub.get(), { block, optionsKey, editing } = view.get(), section = Sections.currentSection(current);
+  const current = hub.get(), { optionsKey, editing } = view.get(), section = Sections.currentSection(current);
   // Experimental apps are always on the page, even when the user took them out of All.
   const apps = findApps(current, [...new Set([...EXPERIMENTAL_APPS.map(app => app.id), ...current.apps])]);
   const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
   const arranged = { ...current, opens: arrangedBy };
   const shown = query ? apps.filter(app => matches(app.name, query)) : findApps(current, Sections.appIdsIn(current, section.id));
-  const [best] = suggest(current, apps, block, 1);
   const isFavorite = app => Hub.isFavorite(current, app.id), opensOf = app => Hub.totalOpens(arranged, app.id);
 
-  sky.render({ block, text: skyText(best, block) });
   experimentalApps.render({
     apps: query ? [] : EXPERIMENTAL_APPS,
     isFavorite, optionsKey,
@@ -176,19 +168,20 @@ function renderSoon() { clearTimeout(drawing); drawing = setTimeout(render); }
 hub.subscribe(renderSoon);
 view.subscribe(renderSoon);
 
-// Go back to the real time of day when the user returns, and when a new part of the day starts.
-let lastBlock = currentBlock();
+// The sky follows the clock by itself, exactly on the minute, without redrawing the apps.
+const MINUTE = 60_000;
+let nextMinute;
 function followClock() {
-  if (currentBlock() === lastBlock) return;
-  lastBlock = currentBlock();
-  setView({ block: lastBlock });
+  sky.render(new Date());
+  clearTimeout(nextMinute);
+  nextMinute = setTimeout(followClock, MINUTE - Date.now() % MINUTE);
 }
-setInterval(followClock, 60_000);
 let leftAt = Date.now();
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { leftAt = Date.now(); return; }
   if (Date.now() - leftAt > REARRANGE_AFTER_MS) arrangedBy = hub.get().opens;
-  setView({ block: lastBlock = currentBlock() });
+  renderSoon();
+  followClock();
 });
 
 // Another tab changed the hub: use its version so that neither overwrites the other.
@@ -198,6 +191,7 @@ addEventListener('storage', event => {
 });
 
 render();
+followClock();
 // Keeps a copy of the hub on the device, for opening offline. Off on localhost, where it would hide your latest edits.
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (saved.damaged) toast.show('Your saved hub couldn’t be read, so it was reset');

@@ -4,7 +4,7 @@ Status: approved; in development. Project rules are in [CLAUDE.md](CLAUDE.md).
 
 ## What it is
 
-A web app that is a hub of apps. It holds three kinds of entry, and tapping any of them opens it. All are counted, put in sections and suggested in the same way:
+A web app that is a hub of apps. It holds three kinds of entry, and tapping any of them opens it. All are counted, and put in sections in the same way:
 
 | Kind | Examples | Who provides it |
 | --- | --- | --- |
@@ -23,8 +23,8 @@ Users can add or remove any entry in All and the other sections. The experimenta
 
 ### 2. Home
 See the clickable mockup in [design/mockup.html](design/mockup.html). From top to bottom:
-1. **Sky:** shows the current time block with a moving sun or moon, and turns dark at night.
-2. **Experimental apps:** the owner's own web apps, on a yellow background here and wherever else they are listed.
+1. **Sky:** shows the time and day. The sun travels from sunrise to sunset (5 am to 8 pm, not the real local times), then the moon in its real shape, and the sky turns dark at night. One small fact is shown at a time, such as the hours left today or the next full moon; a tap shows the next.
+2. **Experimental apps:** the owner's own web apps, on a yellow background. In other sections they look like any other app.
 3. **All apps,** scrollable. The tabs are sections: **All** (default), **Favorites**, **Travel**, **$** and **Social**. Each lists its apps with the most used first. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the sections.
 4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
 5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them, and shows **Edit sections**: rename, remove or add sections, up to 12 besides All. All, Favorites and Travel cannot be changed. The + adds to the section on screen, and always to All too.
@@ -43,14 +43,14 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 - An app already in the hub shows as "Added" and is not added twice.
 
 ### 5. Hold an app
-- Holding an app for 1 second (or right-clicking it on a computer) makes it small, with a **star above** to make it a favorite and a **bin below** to remove it. Inside a section, the bin only takes it out of that section. There is no Undo: a removed app is at the top of the Add screen.
+- Holding an app for 1 second (or right-clicking it on a computer) makes it small, with a **heart above** to make it a favorite and a **bin below** to remove it. Inside a section, the bin only takes it out of that section. There is no Undo: a removed app is at the top of the Add screen.
 - Tapping anywhere else closes the options.
 - An app that is removed and added back is still a favorite.
 - Possible later additions: reorder and rename.
 
 ### 6. Settings
 - Save the app list to a file, and load it on a new phone.
-- Turn suggestions off, or clear usage history.
+- Clear usage history.
 - Privacy page and "Add to home screen" help.
 
 ## What a tap does
@@ -65,7 +65,7 @@ One tap opens the app itself, with no screen in between that the user must dismi
 
 Where Android and iPhone need different links for the same app, the ready-made list holds both and the hub uses the one for that phone. The open is counted before leaving the hub, so the count is never lost.
 
-## How suggestions work
+## How opens are counted
 
 Each time an app is opened from the hub, the hub adds one to that app's count for the current time block:
 
@@ -76,7 +76,7 @@ Each time an app is opened from the hub, the hub adds one to that app's count fo
 | Noon | 11 am to 1 pm | Early night | 8 to 11 pm |
 | Early afternoon | 1 to 4 pm | Night | 11 pm to 5 am |
 
-The message in the sky names the app the user most likely wants. It ranks apps by opens in the current block first, then the blocks just before and after, then overall use. With little history it falls back to the most used apps. This is simple counting, not a chatbot-style AI: free to run, works offline and sends nothing out.
+The counts put the most used apps first. Those for each part of the day are kept but not used on screen now.
 
 ## What is stored
 
@@ -100,7 +100,7 @@ Each must pass a test on a real Android phone and iPhone. Any that does not open
 | Holding | Shows the options after 1 second and never opens the app; scrolling cancels it; favorites survive closing and reopening |
 | Sections | Adding in one also adds to All; renaming keeps the apps; fixed ones cannot change; older favorites are kept |
 | Search | Exact, partial and mistyped names; no match |
-| Top used and suggestions | Correct ranking for known histories; hidden when there is too little data |
+| Sky | Right time, day, moon and facts, checked against published moon dates |
 | Saved data | Damaged or older data does not crash the hub or lose the list without warning |
 | Offline | The hub opens and shows the list with no connection |
 | Accessibility | Usable by keyboard and screen reader |
@@ -113,7 +113,7 @@ Tests run automatically on every change, and a failing test blocks publishing. O
 - Automated checks
 - Home, opening the real Easy Weather
 - Add, hold to remove or favorite, search and sections
-- Counts, top used and suggestions
+- Counts, most used first, and the living sky
 - Installing to the home screen, and offline use
 - Swiping left or right to change tabs
 - Published at https://dhananjayx.github.io/app-hub/

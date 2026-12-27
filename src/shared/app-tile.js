@@ -7,12 +7,10 @@ export const appIcon = (app, scale = 1) =>
   el('span', { class: 'app-icon', vars: { '--app-color': app.color, '--scale': scale } },
     app.logo ? el('img', { src: app.logo, alt: '', draggable: 'false', class: app.logoFills && 'fills' }) : icon(app.icon));
 
-const tileClass = (app, kind = '') => `tile ${kind} ${app.experimental ? 'experimental' : ''}`;
-
 // Tapping opens the app. It is a real link, so the phone can hand it over to the installed app.
 function openTile({ app, href, favorite, note, scale, key }, { onOpen, onHold }) {
   const tile = el('a', {
-    class: tileClass(app), href, 'data-key': key, draggable: 'false',
+    class: 'tile', href, 'data-key': key, draggable: 'false',
     target: href.startsWith('https:') && '_blank', rel: 'noopener noreferrer',
     'aria-label': `Open ${app.name}${favorite ? ', favorite' : ''}`,
     onclick: () => onOpen(app),
@@ -28,14 +26,14 @@ function openTile({ app, href, favorite, note, scale, key }, { onOpen, onHold })
 function optionsTile({ app, favorite, key, canFavorite = true, canRemove }, { onFavorite, onRemove }) {
   const option = (kind, iconName, label, action) =>
     el('button', { type: 'button', class: `option ${kind}`, 'aria-label': label, onclick: () => action(app) }, el('span', {}, icon(iconName)));
-  return el('div', { class: tileClass(app, 'options'), 'data-key': key, role: 'group', 'aria-label': `Options for ${app.name}` },
-    canFavorite && option(favorite ? 'favorite on' : 'favorite', 'star', favorite ? `Remove ${app.name} from favorites` : `Make ${app.name} a favorite`, onFavorite),
+  return el('div', { class: 'tile options', 'data-key': key, role: 'group', 'aria-label': `Options for ${app.name}` },
+    canFavorite && option(favorite ? 'favorite on' : 'favorite', 'heart', favorite ? `Remove ${app.name} from favorites` : `Make ${app.name} a favorite`, onFavorite),
     appIcon(app),
     canRemove && option('remove', 'bin', `Remove ${app.name}`, onRemove));
 }
 
 const removeTile = ({ app, scale, key }, { onRemove }) =>
-  el('button', { type: 'button', class: tileClass(app, 'removable'), 'data-key': key, 'aria-label': `Remove ${app.name}`, onclick: () => onRemove(app) },
+  el('button', { type: 'button', class: 'tile removable', 'data-key': key, 'aria-label': `Remove ${app.name}`, onclick: () => onRemove(app) },
     el('span', { class: 'tile-frame' }, appIcon(app, scale), el('span', { class: 'badge' }, icon('minus'))),
     el('span', {}, app.name));
 

@@ -2,7 +2,7 @@ import { expect, opensAt, test } from './hub-page.js';
 
 test('a first visit shows the experimental apps first', { tag: '@base' }, async ({ hub }) => {
   await hub.open();
-  await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('Morning');
+  await expect(hub.page.getByRole('heading', { level: 1 })).toHaveText('9:00 AM');
   await expect(hub.tile('Easy Weather')).toBeVisible();
   const first = hub.page.locator('#experimental-apps');
   await expect(first.locator('h2')).toHaveText('Experimental apps');
