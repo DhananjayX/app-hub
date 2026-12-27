@@ -29,7 +29,7 @@ export function createAppList(root, { hrefFor, tileActions, onPickGrouping }) {
 
   function hintText({ grouping, query, groups, isEmpty, showHoldTip, editing }) {
     if (editing && !isEmpty) return 'Tap the apps you want to remove, then tap the check mark.';
-    if (isEmpty) return 'Your hub is empty. Tap Add to choose some apps.';
+    if (isEmpty) return 'Tap + to add the apps you use.';
     if (query) return groups.length ? '' : `No app called “${query}” in your hub.`;
     if (grouping === 'favorites' && !groups.length) return 'No favorites yet. Press and hold an app, then tap the star.';
     return showHoldTip ? 'Press and hold an app to remove it or make it a favorite.' : '';

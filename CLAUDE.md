@@ -13,7 +13,7 @@ Main instructions and notes for this project, for both people and Claude Code. K
 
 ## Hub features
 
-1. **Default apps:** a list chosen by the owner, shown to every user at first. Users can remove them and add them back.
+1. **Default apps:** a list chosen by the owner, shown first to every user. They are fixed: users cannot remove them.
 2. **Add button:** users pick a popular app from a ready-made list, or paste a web link. Each entry is a shortcut; the hub does not install or contain the app.
 3. **Search:** find any app in the hub quickly.
 4. **Top used:** the user's most-started apps.
@@ -25,7 +25,7 @@ The hub is a web app, so it opens phone apps through links that those apps suppo
 
 - **Works for:** apps that offer a link, such as WhatsApp, YouTube, Google Maps and Spotify.
 - **Does not work for:** apps with no link. This is common for built-in tools such as a phone's own calculator.
-- **Prefer the app's normal `https` link.** It opens the app if installed and otherwise usually opens its website. App-only links (such as `whatsapp://`) may do nothing if the app is missing.
+- **On Android,** each link names the exact app (`androidPackage`). If the app is missing or refuses, its Play Store page opens. **On iPhone,** the app's own link is used, and the phone may choose the website.
 - **Ready-made list:** we keep the links so users never have to find them. Test each on a real Android phone and iPhone before listing it.
 - The hub cannot see which apps are installed, so it must not claim that one is.
 
@@ -154,7 +154,8 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | Search appears only above 15 apps | Keeps the screen simple until it is needed |
 | 2026-12-27 | Favorites is one of the groupings | Quick to reach |
 | 2026-12-27 | Removed apps keep their history and appear first in Add | Easy to change your mind |
-| 2026-12-27 | Users can add or remove any app in their hub, including defaults | Each user controls their own hub |
+| 2026-12-27 | The owner's experimental apps are fixed and cannot be removed; users control everything else | Owner's choice |
+| 2026-12-27 | Android shortcuts name the exact app and fall back to its Play Store page, never the website | A shortcut must open the app |
 | 2026-12-27 | The hub is a web app only, not an Android or iPhone app | Owner's choice; listing installed apps is not needed |
 | 2026-12-27 | Users can add web apps and shortcuts to phone apps | The hub is a shortcut to all their apps, not only ours |
 | 2026-12-27 | Scale work goes into the hub, not each app | Only the hub is expected to reach 100K users |

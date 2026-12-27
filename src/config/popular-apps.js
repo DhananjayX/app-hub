@@ -1,48 +1,66 @@
 // Well-known apps that people can add with one tap.
-// `web` is required: phones usually open the installed app from it, and computers open the website.
-// `android` and `iphone` are only for apps whose web link does not open the installed app.
-// Android only opens apps that allow it. For one that does not, such as Gmail, its Play Store page has an Open button.
+// `links.web` is required: computers open it, and phones use it to find the app.
+// `androidPackage` is the app's name in the Play Store address. Android then opens that exact app, never the website.
+// If the app is missing, or does not allow being opened from a browser, its Play Store page opens instead.
+// `links.android` and `links.iphone` are for apps that need a different link from the web one.
 // `logo` is an image in assets/logos/ on a `color` background; `icon` is a drawing from assets/icons.svg.
 // Check every entry on real phones and record it in docs/shortcut-checks.md.
 export const POPULAR_APPS = [
   {
     id: 'whatsapp', name: 'WhatsApp', category: 'communication', logo: 'assets/logos/whatsapp.svg', color: '#ffffff',
+    androidPackage: 'com.whatsapp',
     links: {
       web: 'https://web.whatsapp.com/',
-      android: 'intent://app#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.whatsapp;end',
+      android: 'whatsapp://app',
       iphone: 'whatsapp://app',
     },
   },
   { id: 'gmail', name: 'Gmail', category: 'communication', logo: 'assets/logos/gmail.svg', color: '#ffffff',
-    links: { web: 'https://mail.google.com/', android: 'https://play.google.com/store/apps/details?id=com.google.android.gm', iphone: 'googlegmail://' } },
+    androidPackage: 'com.google.android.gm',
+    links: { web: 'https://mail.google.com/', iphone: 'googlegmail://' } },
   { id: 'instagram', name: 'Instagram', category: 'communication', logo: 'assets/logos/instagram.svg', color: '#d62976',
+    androidPackage: 'com.instagram.android',
     links: { web: 'https://www.instagram.com/' } },
   { id: 'facebook', name: 'Facebook', category: 'communication', logo: 'assets/logos/facebook.svg', color: '#ffffff',
+    androidPackage: 'com.facebook.katana',
     links: { web: 'https://www.facebook.com/' } },
   { id: 'telegram', name: 'Telegram', category: 'communication', logo: 'assets/logos/telegram.svg', color: '#ffffff',
+    androidPackage: 'org.telegram.messenger',
     links: { web: 'https://web.telegram.org/', iphone: 'tg://' } },
   { id: 'linkedin', name: 'LinkedIn', category: 'communication', icon: 'people', color: '#17629c',
+    androidPackage: 'com.linkedin.android',
     links: { web: 'https://www.linkedin.com/' } },
   { id: 'zoom', name: 'Zoom', category: 'communication', logo: 'assets/logos/zoom.svg', color: '#ffffff',
+    androidPackage: 'us.zoom.videomeetings',
     links: { web: 'https://app.zoom.us/wc/home', iphone: 'zoomus://' } },
   { id: 'youtube', name: 'YouTube', category: 'media', logo: 'assets/logos/youtube.svg', color: '#ffffff',
+    androidPackage: 'com.google.android.youtube',
     links: { web: 'https://www.youtube.com/' } },
   { id: 'spotify', name: 'Spotify', category: 'media', logo: 'assets/logos/spotify.svg', color: '#ffffff',
+    androidPackage: 'com.spotify.music',
     links: { web: 'https://open.spotify.com/' } },
   { id: 'netflix', name: 'Netflix', category: 'media', logo: 'assets/logos/netflix.svg', color: '#000000',
+    androidPackage: 'com.netflix.mediaclient',
     links: { web: 'https://www.netflix.com/' } },
   { id: 'google-maps', name: 'Google Maps', category: 'travel', logo: 'assets/logos/google-maps.svg', color: '#ffffff',
+    androidPackage: 'com.google.android.apps.maps',
     links: { web: 'https://www.google.com/maps' } },
   { id: 'uber', name: 'Uber', category: 'travel', logo: 'assets/logos/uber.svg', color: '#000000',
+    androidPackage: 'com.ubercab',
     links: { web: 'https://m.uber.com/ul/' } },
   { id: 'google-calendar', name: 'Google Calendar', category: 'everyday', logo: 'assets/logos/google-calendar.svg', color: '#ffffff',
+    androidPackage: 'com.google.android.calendar',
     links: { web: 'https://calendar.google.com/' } },
   { id: 'google-photos', name: 'Google Photos', category: 'everyday', logo: 'assets/logos/google-photos.svg', color: '#ffffff',
+    androidPackage: 'com.google.android.apps.photos',
     links: { web: 'https://photos.google.com/' } },
   { id: 'google-drive', name: 'Google Drive', category: 'everyday', logo: 'assets/logos/google-drive.svg', color: '#ffffff',
+    androidPackage: 'com.google.android.apps.docs',
     links: { web: 'https://drive.google.com/' } },
   { id: 'paypal', name: 'PayPal', category: 'money', logo: 'assets/logos/paypal.svg', color: '#ffffff',
+    androidPackage: 'com.paypal.android.p2pmobile',
     links: { web: 'https://www.paypal.com/' } },
   { id: 'amazon', name: 'Amazon', category: 'shopping', icon: 'bag', color: '#b8620b',
+    androidPackage: 'com.amazon.mShop.android.shopping',
     links: { web: 'https://www.amazon.com/' } },
 ];

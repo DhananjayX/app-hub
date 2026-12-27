@@ -53,20 +53,21 @@
     <div class="tabs" role="group" aria-label="Group apps by"></div>
     <div class="groups"></div>
   </section>
+</main>
 
-  <footer id="footer" class="site-footer">
+<footer id="footer" class="site-footer">
+  <div class="column">
     <a class="dx" href="https://github.com/DhananjayX/app-hub">
       <span class="dx-name"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="currentColor" d="M8 6h42a44 44 0 0 1 0 88H8z"/><path class="dx-cut" stroke-width="13" d="M26 28L68 72M68 28L26 72"/></svg>DhananjayX</span><span class="dx-free">Free &amp; open source</span>
     </a>
-    <p class="legal"></p>
-    <button type="button" id="install-again" class="text-button" hidden>Install app</button>
-    <details>
-      <summary>Privacy and terms</summary>
-      <p>Your apps, favorites and how often you open them at each time of day are kept only in this browser. The hub has no accounts, ads or tracking. Clearing your browser data also clears your hub.</p>
-      <p>Shortcuts open apps and websites made by others. Their own terms and privacy policies apply. The hub is not connected with them, and their names belong to their owners.</p>
-    </details>
-  </footer>
-</main>
+    <div class="footer-groups">
+      <section><h2>About</h2><div class="about-links"><button type="button" id="install-again" hidden>Install app</button></div></section>
+      <section><h2>Legal</h2><div class="legal-links"></div></section>
+      <section><h2>Contact</h2><div class="contact-links"></div></section>
+    </div>
+    <p class="copyright"></p>
+  </div>
+</footer>
 
 <div id="search-bar" class="search-bar" hidden>
   <div class="column">
@@ -88,6 +89,15 @@
     <input type="search" aria-label="Search apps or paste a web link" autocomplete="off">
   </header>
   <div class="choices"></div>
+</dialog>
+
+<dialog id="privacy" class="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Privacy and terms</h2>
+  <p>Your apps, favorites and how often you open them at each time of day are kept only in this browser. The hub has no accounts, ads or tracking. Clearing your browser data also clears your hub.</p>
+  <p>GitHub hosts the hub and, like any web host, sees the internet (IP) address of visitors.</p>
+  <p>Shortcuts open apps and websites made by others. Their own terms and privacy policies apply. The hub is not connected with them, and their names and logos belong to their owners.</p>
+  <p>The hub is provided as is, without warranty of any kind.</p>
+  <button type="button" class="button">Close</button>
 </dialog>
 
 </body>

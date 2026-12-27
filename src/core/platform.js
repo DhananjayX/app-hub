@@ -5,4 +5,14 @@ export function detectPlatform({ userAgent = '', maxTouchPoints = 0 } = {}) {
   return /Android/.test(userAgent) ? 'android' : 'computer';
 }
 
-export const linkFor = (app, platform) => app.links[platform] ?? app.links.web;
+// Asks Android for one exact app, with its Play Store page as the fallback. A plain web address could open the website.
+function androidAppLink(link, packageName) {
+  const [scheme, rest] = link.split('://');
+  const store = encodeURIComponent(`https://play.google.com/store/apps/details?id=${packageName}`);
+  return `intent://${rest}#Intent;scheme=${scheme};package=${packageName};S.browser_fallback_url=${store};end`;
+}
+
+export function linkFor(app, platform) {
+  const link = app.links[platform] ?? app.links.web;
+  return platform === 'android' && app.androidPackage ? androidAppLink(link, app.androidPackage) : link;
+}

@@ -23,6 +23,7 @@ for (const app of apps) test(`${app.name} is complete`, () => {
   else assert.ok(icons.has(app.icon), `no icon ${app.icon}`);
   assert.match(app.color, /^#[0-9a-f]{6}$/);
   assert.equal(new URL(app.links.web).protocol, 'https:');
+  if (POPULAR_APPS.includes(app)) assert.match(app.androidPackage, /^[a-z]\w*(\.\w+)+$/i);
   for (const [device, link] of Object.entries(app.links)) {
     assert.ok(['web', 'android', 'iphone'].includes(device), `unknown device ${device}`);
     assert.match(link, APP_LINK);

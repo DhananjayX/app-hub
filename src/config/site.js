@@ -3,6 +3,7 @@
 export const SITE = {
   name: 'App Hub',
   maker: 'DhananjayX',
+  email: 'dnkulkarni30@gmail.com',
   sourceUrl: 'https://github.com/DhananjayX/app-hub',
   licenseName: 'GPL-3.0 license',
   licenseUrl: 'https://github.com/DhananjayX/app-hub/blob/main/LICENSE',

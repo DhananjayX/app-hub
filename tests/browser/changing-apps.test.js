@@ -34,14 +34,14 @@ test('the pencil removes several apps', { tag: '@base' }, async ({ hub }) => {
   expect((await hub.savedData()).removed).toEqual(['youtube', 'gmail']);
 });
 
-test('a removed owner app stays removed after a reload', async ({ hub }) => {
+test('a removed app stays removed after a reload', async ({ hub }) => {
   await hub.open({ saved });
-  await hub.hold(hub.tile('Easy Weather'));
-  await button(options(hub, 'Easy Weather'), 'Remove Easy Weather').click();
-  await expect(hub.tile('Easy Weather')).toHaveCount(0);
+  await hub.hold(hub.tile('Gmail'));
+  await button(options(hub, 'Gmail'), 'Remove Gmail').click();
+  await expect(hub.tile('Gmail')).toHaveCount(0);
   await hub.page.reload();
-  await expect(hub.tile('Gmail')).toBeVisible();
-  await expect(hub.tile('Easy Weather')).toHaveCount(0);
+  await expect(hub.tile('YouTube')).toBeVisible();
+  await expect(hub.tile('Gmail')).toHaveCount(0);
 });
 
 test('add a web link once, and refuse unsafe ones', { tag: '@base' }, async ({ hub }) => {
@@ -110,13 +110,16 @@ test('the star makes a favorite, and the same way undoes it', { tag: '@base' }, 
   await expect(hub.tile('Gmail')).toHaveAccessibleName('Open Gmail');
 });
 
-test('experimental apps have the same options, and leave both places when removed', async ({ hub }) => {
-  await hub.open({ saved });
+test('experimental apps can be favorites but never removed', async ({ hub }) => {
+  await hub.open({ saved: { ...saved, removed: ['easy-weather'] } });  // removed in an older version
   const first = hub.page.locator('#experimental-apps');
   await hub.hold(first.getByRole('link', { name: 'Open Easy Weather' }));
-  await button(first, 'Remove Easy Weather').click();
-  await expect(hub.tile('Easy Weather')).toHaveCount(0);
-  await expect(first.locator('.tile')).toHaveCount(0);
+  await expect(button(first, 'Make Easy Weather a favorite')).toBeVisible();
+  await expect(button(first, 'Remove Easy Weather')).toHaveCount(0);
+  await hub.page.keyboard.press('Escape');
+  await button(hub.page, 'Edit apps').click();
+  await expect(button(hub.apps, 'Remove Gmail')).toBeVisible();
+  await expect(button(hub.page, 'Remove Easy Weather')).toHaveCount(0);
 });
 
 test('adding shows progress before it says Added', async ({ hub }) => {
@@ -204,7 +207,7 @@ test('everything can be done with the keyboard', async ({ hub, context }) => {
   await hub.page.keyboard.press('Escape');
   await expect(hub.tile('Gmail')).toBeFocused();
   const opened = context.waitForEvent('page');
-  await hub.tile('YouTube').focus();  // a web link on every device
+  await hub.tile('Easy Weather').focus();  // a web link on every device
   await hub.page.keyboard.press('Enter');
   await opened;
 });

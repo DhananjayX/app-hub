@@ -4,7 +4,7 @@ import { OWN_APPS } from './config/own-apps.js';
 import { POPULAR_APPS } from './config/popular-apps.js';
 import { SITE } from './config/site.js';
 import { CATEGORIES } from './config/categories.js';
-import { EXPERIMENTAL_APPS, findApps } from './core/catalog.js';
+import { findApps } from './core/catalog.js';
 import { groupApps } from './core/groups.js';
 import * as Hub from './core/hub.js';
 import { detectPlatform, linkFor } from './core/platform.js';
@@ -16,7 +16,7 @@ import { blockAt } from './core/time.js';
 import { times } from './core/wording.js';
 import { createAddApps } from './features/add-apps/add-apps.js';
 import { createAppList } from './features/app-list/app-list.js';
-import { fillFooter } from './features/footer/footer.js';
+import { createFooter } from './features/footer/footer.js';
 import { createExperimentalApps } from './features/experimental-apps/experimental-apps.js';
 import { createInstall } from './features/install/install.js';
 import { createSearchBar } from './features/search-bar/search-bar.js';
@@ -77,7 +77,6 @@ function addChoices() {
   const opens = app => Hub.totalOpens(current, app.id);
   return {
     before: before.map(app => ({ app, note: opens(app) ? `Opened ${times(opens(app))}. Your history comes back too.` : 'Never opened' })),
-    own: EXPERIMENTAL_APPS.filter(app => !wasRemoved(app)).map(app => ({ app, note: 'Web app, nothing to install' })),
     popular: POPULAR_APPS.filter(app => !wasRemoved(app)).map(app => ({ app, note: CATEGORIES[app.category] })),
   };
 }
@@ -100,7 +99,7 @@ const appList = createAppList(byId('app-list'), {
   hrefFor, tileActions,
   onPickGrouping: grouping => changeHub(Hub.setGrouping, grouping),
 });
-fillFooter(byId('footer'));
+createFooter(byId('footer'), { privacyDialog: byId('privacy') });
 createInstall({ card: byId('install'), againButton: byId('install-again'), storage });
 
 // Swiping the sky or the apps moves between the tabs. Search results have no tabs.
@@ -124,7 +123,8 @@ function skyText(best, block) {
 function render() {
   const current = hub.get(), { block, optionsKey } = view.get();
   const apps = findApps(current, current.apps);
-  const canEdit = apps.length > 0, editing = canEdit && view.get().editing;
+  const hasOwnChoices = apps.some(app => !app.experimental);  // experimental apps cannot be removed
+  const { editing } = view.get(), canEdit = hasOwnChoices || editing;
   const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
   const found = apps.filter(app => matches(app.name, query));
   const [best] = suggest(current, apps, block, 1);
@@ -138,7 +138,7 @@ function render() {
   searchBar.render({ visible: canSearch });
   appList.render({
     groups: groupApps(current, found, block, query ? 'used' : current.grouping),
-    grouping: current.grouping, query, optionsKey, editing, isEmpty: apps.length === 0,
+    grouping: current.grouping, query, optionsKey, editing, isEmpty: !hasOwnChoices,
     showHoldTip: !current.favorites.length && !current.removed.length,  // until they have used it once
     isFavorite, totalOf, mostOpens: Math.max(0, ...apps.map(totalOf)),
   });

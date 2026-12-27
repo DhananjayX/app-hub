@@ -4,22 +4,22 @@ Automated tests cannot confirm that a phone really opens an installed app, so ea
 
 For each phone, write **OK**, or what went wrong. Check once with the app installed and once without it.
 
-| App | Special phone link | Android | iPhone |
+| App | Special phone link | Android | Check again: link changed 2026-12-27 | Not checked |
 | --- | --- | --- | --- |
-| WhatsApp | Android, iPhone | Did not open on 2026-12-27; link changed, check again | Check again |
-| Gmail | Android, iPhone | Did not open on 2026-12-27; now opens its Play Store page, which has an Open button | Check again |
-| Instagram | None | Not checked | Not checked |
-| Facebook | None | Not checked | Not checked |
-| Telegram | iPhone | Not checked | Not checked |
-| LinkedIn | None | OK on the owner's phone (type not recorded) | |
-| Zoom | iPhone | Not checked | Not checked |
-| YouTube | None | Not checked | Not checked |
-| Spotify | None | OK on the owner's phone (type not recorded) | |
-| Netflix | None | Not checked | Not checked |
-| Google Maps | None | Not checked | Not checked |
-| Uber | None | Not checked | Not checked |
-| Google Calendar | None | Not checked | Not checked |
-| Google Photos | None | Not checked | Not checked |
-| Google Drive | None | Not checked | Not checked |
-| PayPal | None | Not checked | Not checked |
-| Amazon | None | Not checked | Not checked |
+| WhatsApp | Android, iPhone | Check again: link changed 2026-12-27 | Not checked |
+| Gmail | Android, iPhone | Check again: link changed 2026-12-27 | Not checked |
+| Instagram | None | Check again: link changed 2026-12-27 | Not checked |
+| Facebook | None | Check again: link changed 2026-12-27 | Not checked |
+| Telegram | iPhone | Check again: link changed 2026-12-27 | Not checked |
+| LinkedIn | None | Check again: link changed 2026-12-27 | Not checked |
+| Zoom | iPhone | Check again: link changed 2026-12-27 | Not checked |
+| YouTube | None | Check again: link changed 2026-12-27 | Not checked |
+| Spotify | None | Check again: link changed 2026-12-27 | Not checked |
+| Netflix | None | Check again: link changed 2026-12-27 | Not checked |
+| Google Maps | None | Check again: link changed 2026-12-27 | Not checked |
+| Uber | None | Check again: link changed 2026-12-27 | Not checked |
+| Google Calendar | None | Check again: link changed 2026-12-27 | Not checked |
+| Google Photos | None | Check again: link changed 2026-12-27 | Not checked |
+| Google Drive | None | Check again: link changed 2026-12-27 | Not checked |
+| PayPal | None | Check again: link changed 2026-12-27 | Not checked |
+| Amazon | None | Check again: link changed 2026-12-27 | Not checked |

@@ -51,7 +51,5 @@ export const setGrouping = (hub, grouping) => (GROUPINGS.includes(grouping) ? { 
 // Moves to the grouping before (-1) or after (+1) this one, stopping at the ends.
 export const stepGrouping = (hub, step) => setGrouping(hub, GROUPINGS[GROUPINGS.indexOf(hub.grouping) + step]);
 
-// Adds the owner's apps, including ones released later, but never brings back one the user removed.
-export function withOwnApps(hub, ownApps) {
-  return ownApps.filter(app => !hub.removed.includes(app.id)).reduce((result, app) => addApp(result, app.id), hub);
-}
+// The owner's experimental apps are always in the hub.
+export const withOwnApps = (hub, ownApps) => ownApps.reduce((result, app) => addApp(result, app.id), hub);

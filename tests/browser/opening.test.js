@@ -26,11 +26,16 @@ test('phone apps use the link for the device', { tag: '@base' }, async ({ hub },
   await expect(hub.tile('WhatsApp')).toHaveAttribute('href', expected[project.name]);
 });
 
-test('the footer links to the source code and license', async ({ hub }) => {
+test('the footer has the source code, license, contact and privacy', async ({ hub }) => {
   await hub.open();
   const footer = hub.page.locator('#footer');
   await expect(footer.getByRole('link', { name: /DhananjayX/ })).toHaveAttribute('href', 'https://github.com/DhananjayX/app-hub');
   await expect(footer.getByRole('link', { name: 'GPL-3.0 license' })).toHaveAttribute('href', /app-hub\/blob\/main\/LICENSE$/);
+  await expect(footer.getByRole('link', { name: '@' })).toHaveAttribute('href', /^mailto:/);
+  await footer.getByRole('button', { name: 'Privacy and terms' }).click();
+  await expect(hub.page.locator('#privacy')).toContainText('kept only in this browser');
+  await hub.page.locator('#privacy').getByRole('button', { name: 'Close' }).click();
+  await expect(hub.page.locator('#privacy')).toBeHidden();
 });
 
 test('an app that is no longer listed does not break the hub', async ({ hub }) => {

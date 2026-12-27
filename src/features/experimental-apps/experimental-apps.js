@@ -15,7 +15,7 @@ export function createExperimentalApps(root, { hrefFor, tileActions, onAdd, onTo
       editButton.setAttribute('aria-pressed', editing);
       editButton.setAttribute('aria-label', editing ? 'Done' : 'Edit apps');
       editButton.replaceChildren(el('span', {}, icon(editing ? 'check' : 'pencil')));
-      title.textContent = apps.length ? SITE.experimentalTitle : 'My apps';
+      title.textContent = apps.length ? SITE.experimentalTitle : 'My apps';  // hidden while searching
       tiles.hidden = apps.length === 0;
       replaceContents(tiles, ...apps.map(app => {
         const key = `experimental ${app.id}`;

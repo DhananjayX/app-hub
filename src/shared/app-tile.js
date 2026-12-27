@@ -31,7 +31,7 @@ function optionsTile({ app, favorite, key }, { onFavorite, onRemove }) {
   return el('div', { class: tileClass(app, 'options'), 'data-key': key, role: 'group', 'aria-label': `Options for ${app.name}` },
     option(favorite ? 'favorite on' : 'favorite', 'star', favorite ? `Remove ${app.name} from favorites` : `Make ${app.name} a favorite`, onFavorite),
     appIcon(app),
-    option('remove', 'bin', `Remove ${app.name}`, onRemove));
+    !app.experimental && option('remove', 'bin', `Remove ${app.name}`, onRemove));
 }
 
 const removeTile = ({ app, scale, key }, { onRemove }) =>
@@ -39,8 +39,9 @@ const removeTile = ({ app, scale, key }, { onRemove }) =>
     el('span', { class: 'tile-frame' }, appIcon(app, scale), el('span', { class: 'badge' }, icon('minus'))),
     el('span', {}, app.name));
 
+// Experimental apps are fixed: they can be favorites but never removed.
 // `actions` is { onOpen(app), onHold(key), onFavorite(app), onRemove(app) }.
 export function appTile(tile, actions) {
-  const build = tile.editing ? removeTile : tile.showOptions ? optionsTile : openTile;
+  const build = tile.editing && !tile.app.experimental ? removeTile : tile.showOptions ? optionsTile : openTile;
   return build(tile, actions);
 }

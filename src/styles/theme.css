@@ -43,6 +43,7 @@
   --round: 16px;
   --round-small: 11px;
 
+  --bottom-card: 0px;      /* height of a card floating there */
   --bottom-used: 0px;      /* height of a bar fixed to the bottom, when there is one */
 
   /* Movement */

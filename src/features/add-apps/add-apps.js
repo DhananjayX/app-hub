@@ -1,5 +1,4 @@
-// The Add screen: apps the user had before, the owner's apps, popular apps, or any web link.
-import { SITE } from '../../config/site.js';
+// The Add screen: apps the user had before, popular apps, or any web link.
 import { WEB_LINK_LOOK } from '../../core/catalog.js';
 import { looksLikeLink, parseWebLink } from '../../core/links.js';
 import { matches } from '../../core/search.js';
@@ -20,12 +19,12 @@ function addAfterPause(button, add) {
 
 function row({ app, name = app.name, note, label = 'Add', added = false, justAdded = false, onclick }) {
   const button = el('button', { type: 'button', class: `button ${justAdded ? 'just-added' : ''}`, disabled: added, 'data-key': `add ${name}`, 'aria-label': `${added ? 'Added' : label} ${name}`, onclick }, ...(added ? [icon('check'), 'Added'] : [label]));
-  return el('li', { class: app.experimental && 'experimental' }, appIcon(app), el('p', {}, name, el('small', {}, note)), button);
+  return el('li', {}, appIcon(app), el('p', {}, name, el('small', {}, note)), button);
 }
 
 const section = (title, rows) => rows.length > 0 && el('section', {}, title && el('h2', {}, title), el('ul', {}, ...rows));
 
-// `getChoices` returns { before, own, popular }: lists of { app, note }.
+// `getChoices` returns { before, popular }: lists of { app, note }.
 export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd, onAddLink }) {
   const input = dialog.querySelector('input'), list = dialog.querySelector('.choices');
   let justAdded = null;
@@ -52,7 +51,6 @@ export function createAddApps(dialog, { getChoices, isInHub, isLinkInHub, onAdd,
     const sections = [
       linkSection(input.value.trim()),
       section('You had these before', appRows(choices.before)),
-      section(SITE.experimentalTitle, appRows(choices.own)),
       section('Popular apps', appRows(choices.popular)),
     ].filter(Boolean);
     replaceContents(list, ...(sections.length ? sections : [el('p', { class: 'hint' }, 'Nothing found. Paste its web link above to add it.')]));

@@ -1,12 +1,17 @@
-// The DhananjayX footer, the same as in Easy Weather, with the privacy text.
+// The band at the bottom of the page: the DhananjayX badge, grouped links, and the copyright line.
 import { SITE } from '../../config/site.js';
 import { el } from '../../shared/dom.js';
 
-export function fillFooter(root) {
+export function createFooter(root, { privacyDialog }) {
+  const link = (text, href) => el('a', { href }, text);
   root.querySelector('.dx').href = SITE.sourceUrl;
-  root.querySelector('.legal').append(
-    `© ${SITE.year} ${SITE.maker}. No ads. Use, share and change it under the `,
-    el('a', { href: SITE.licenseUrl }, SITE.licenseName),
-    '. No warranty.',
+  root.querySelector('.about-links').prepend(link('Source code', SITE.sourceUrl));
+  root.querySelector('.legal-links').append(
+    el('button', { type: 'button', onclick: () => privacyDialog.showModal() }, 'Privacy and terms'),
+    link(SITE.licenseName, SITE.licenseUrl),
   );
+  root.querySelector('.contact-links').append(link(SITE.email, `mailto:${SITE.email}`));
+  root.querySelector('.copyright').textContent = `© ${SITE.year} ${SITE.maker}. No ads. No warranty.`;
+  privacyDialog.querySelector('.button').addEventListener('click', () => privacyDialog.close());
+  privacyDialog.addEventListener('click', event => { if (event.target === privacyDialog) privacyDialog.close(); });
 }

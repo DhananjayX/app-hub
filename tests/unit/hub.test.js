@@ -45,9 +45,10 @@ test('the same web link is added once', () => {
   assert.equal(Hub.addWebLink(Hub.addWebLink(Hub.emptyHub(), link), link).apps.length, 1);
 });
 
-test('new owner apps appear, but removed ones stay removed', () => {
+test('the owner’s apps are always there, even if removed in an older version', () => {
   const hub = Hub.withOwnApps(Hub.removeApp(hubWith('old'), 'old'), [{ id: 'old' }, { id: 'new' }]);
-  assert.deepEqual(hub.apps, ['new']);
+  assert.deepEqual(hub.apps, ['old', 'new']);
+  assert.deepEqual(hub.removed, []);
 });
 
 test('an unknown grouping is ignored', () => {

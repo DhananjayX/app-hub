@@ -12,7 +12,7 @@ A web app that is a hub of apps. It holds three kinds of entry, and tapping any 
 | Phone app shortcuts | WhatsApp, YouTube | The user adds them from a ready-made list |
 | Web links | Any website or web app | The user pastes the link |
 
-Users can add or remove any entry. Removing one only takes it off the hub; it never uninstalls anything.
+Users can add or remove any entry except the owner's experimental apps, which are fixed. Removing one only takes it off the hub; it never uninstalls anything.
 
 ## Screens
 
@@ -59,7 +59,7 @@ One tap opens the app itself, with no screen in between that the user must dismi
 | Kind | What opens |
 | --- | --- |
 | Our web apps and web links | The web app or website |
-| Phone app shortcuts, on Android or iPhone | The installed app, through the link it supports. If it is not installed, usually its website |
+| Phone app shortcuts, on Android or iPhone | The installed app. On Android, its Play Store page if that fails. On iPhone, possibly its website |
 | Phone app shortcuts, on a computer | The app's website, where there is one |
 
 Where Android and iPhone need different links for the same app, the ready-made list holds both and the hub uses the one for that phone. The open is counted before leaving the hub, so the count is never lost.
