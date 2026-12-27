@@ -12,7 +12,7 @@ A web app that is a hub of apps. It holds three kinds of entry, and tapping any 
 | Phone app shortcuts | WhatsApp, YouTube | The user adds them from a ready-made list |
 | Web links | Any website or web app | The user pastes the link |
 
-Users can add or remove any entry except the owner's experimental apps, which are fixed. Removing one only takes it off the hub; it never uninstalls anything.
+Users can add or remove any entry in All and the other sections. The experimental panel itself is fixed: nothing can be removed from it. Removing one only takes it off the hub; it never uninstalls anything.
 
 ## Screens
 
@@ -95,7 +95,7 @@ Each must pass a test on a real Android phone and iPhone. Any that does not open
 | Area | What must be proven |
 | --- | --- |
 | Adding | Valid links are saved; unsafe, broken and duplicate links are refused |
-| Removing and order | Changes survive closing and reopening; removed apps stay removed; experimental apps cannot be removed |
+| Removing and order | Changes survive closing and reopening; removed apps stay removed; experimental apps can leave All and other sections but never their own panel |
 | Opening | Every entry uses the right link for Android, iPhone and computer; the open is counted; one bad entry does not break the hub |
 | Holding | Shows the options after 1 second and never opens the app; scrolling cancels it; favorites survive closing and reopening |
 | Sections | Adding in one also adds to All; renaming keeps the apps; fixed ones cannot change; older favorites are kept |

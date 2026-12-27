@@ -54,7 +54,7 @@ export function createAppList(root, { hrefFor, tileActions, onShowSection, onAdd
     return showHoldTip ? 'Press and hold an app to remove it or make it a favorite.' : '';
   }
 
-  function tileFor(app, { section, query, isFavorite, opensOf, mostOpens, optionsKey, editing }) {
+  function tileFor(app, { section, query, isFavorite, canRemove, opensOf, mostOpens, optionsKey, editing }) {
     const key = `list ${app.id}`, opens = opensOf(app);
     return appTile({
       app, key, href: hrefFor(app), favorite: isFavorite(app),
@@ -62,7 +62,7 @@ export function createAppList(root, { hrefFor, tileActions, onShowSection, onAdd
       scale: mostOpens ? SMALLEST + (1 - SMALLEST) * (opens / mostOpens) : 1,
       showOptions: key === optionsKey, editing,
       canFavorite: section.id !== 'favorites' || Boolean(query),  // there, removing it does the same
-      canRemove: !app.experimental || (section.id !== 'all' && !query),
+      canRemove: canRemove(app),
     }, tileActions);
   }
 

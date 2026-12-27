@@ -41,11 +41,11 @@ export function addWebLink(hub, { url, name }, sectionId = ALL.id) {
 }
 
 export const isFavorite = (hub, id) => isInSection(hub, FAVORITES_ID, id);
-export const toggleFavorite = (hub, id) => (isFavorite(hub, id) ? takeFromSection : putInSection)(hub, FAVORITES_ID, id);
+export const toggleFavorite = (hub, id) => (isFavorite(hub, id) ? takeFromSection(hub, FAVORITES_ID, id) : addApp(hub, id, FAVORITES_ID));
 
 export function recordOpen(hub, id, block) {
   return { ...hub, opens: { ...hub.opens, [id]: opensOf(hub, id).with(block, opensOf(hub, id)[block] + 1) } };
 }
 
-// The owner's experimental apps are always in the hub.
-export const withOwnApps = (hub, ownApps) => ownApps.reduce((result, app) => addApp(result, app.id), hub);
+// Everyone starts with the owner's experimental apps in All. Once removed from there they stay out.
+export const withOwnApps = (hub, ownApps) => ownApps.filter(app => !hub.removed.includes(app.id)).reduce((result, app) => addApp(result, app.id), hub);

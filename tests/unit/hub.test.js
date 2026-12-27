@@ -45,8 +45,13 @@ test('the same web link is added once', () => {
   assert.equal(Hub.addWebLink(Hub.addWebLink(Hub.emptyHub(), link), link).apps.length, 1);
 });
 
-test('the owner’s apps are always there, even if removed in an older version', () => {
+test('the owner’s apps start in All, and stay out once removed', () => {
   const hub = Hub.withOwnApps(Hub.removeApp(hubWith('old'), 'old'), [{ id: 'old' }, { id: 'new' }]);
-  assert.deepEqual(hub.apps, ['old', 'new']);
-  assert.deepEqual(hub.removed, []);
+  assert.deepEqual([hub.apps, hub.removed], [['new'], ['old']]);
+});
+
+test('making a removed app a favorite brings it back to All too', () => {
+  const hub = Hub.toggleFavorite(Hub.removeApp(hubWith('a'), 'a'), 'a');
+  assert.ok(Hub.isFavorite(hub, 'a'));
+  assert.deepEqual([hub.apps, hub.removed], [['a'], []]);
 });

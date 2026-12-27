@@ -5,7 +5,7 @@ import { POPULAR_APPS } from './config/popular-apps.js';
 import { ALL } from './config/sections.js';
 import { SITE } from './config/site.js';
 import { CATEGORIES } from './config/categories.js';
-import { findApps } from './core/catalog.js';
+import { EXPERIMENTAL_APPS, findApps } from './core/catalog.js';
 import * as Hub from './core/hub.js';
 import { detectPlatform, linkFor } from './core/platform.js';
 import { matches } from './core/search.js';
@@ -146,7 +146,8 @@ function skyText(best, block) {
 
 function render() {
   const current = hub.get(), { block, optionsKey, editing } = view.get(), section = Sections.currentSection(current);
-  const apps = findApps(current, current.apps);
+  // Experimental apps are always on the page, even when the user took them out of All.
+  const apps = findApps(current, [...new Set([...EXPERIMENTAL_APPS.map(app => app.id), ...current.apps])]);
   const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
   const arranged = { ...current, opens: arrangedBy };
   const shown = query ? apps.filter(app => matches(app.name, query)) : findApps(current, Sections.appIdsIn(current, section.id));
@@ -155,12 +156,13 @@ function render() {
 
   sky.render({ block, text: skyText(best, block) });
   experimentalApps.render({
-    apps: query ? [] : apps.filter(app => app.experimental),
+    apps: query ? [] : EXPERIMENTAL_APPS,
     isFavorite, optionsKey,
   });
   searchBar.render({ visible: canSearch });
   appList.render({
     sections: Sections.listSections(current), section, query, optionsKey, editing, isFavorite, opensOf,
+    canRemove: app => current.apps.includes(app.id),
     apps: Hub.mostUsedFirst(arranged, shown),
     mostOpens: Math.max(0, ...apps.map(opensOf)),
     nothingAdded: apps.every(app => app.experimental),

@@ -108,16 +108,27 @@ test('the star makes a favorite, and the same way undoes it', { tag: '@base' }, 
   await expect(hub.tile('Gmail')).toHaveAccessibleName('Open Gmail');
 });
 
-test('experimental apps can be favorites but never removed', async ({ hub }) => {
-  await hub.open({ saved: { ...saved, removed: ['easy-weather'] } });  // removed in an older version
-  const first = hub.page.locator('#experimental-apps');
-  await hub.hold(first.getByRole('link', { name: 'Open Easy Weather' }));
-  await expect(button(first, 'Make Easy Weather a favorite')).toBeVisible();
-  await expect(button(first, 'Remove Easy Weather')).toHaveCount(0);
-  await hub.page.keyboard.press('Escape');
+test('experimental apps can be removed from All and Favorites, but never from their own panel', async ({ hub }) => {
+  await hub.open({ saved });
+  const panel = hub.page.locator('#experimental-apps'), inPanel = panel.getByRole('link', { name: /^Open Easy Weather/ });
+  const favorites = button(hub.page.locator('.tabs'), 'Favorites');
+  await hub.hold(hub.tile('Easy Weather'));
+  await button(options(hub, 'Easy Weather'), 'Remove Easy Weather').click();
+  await expect(hub.tile('Easy Weather')).toHaveCount(0);
+  await hub.page.reload();
+  await expect(hub.tile('Gmail')).toBeVisible();
+  await expect(hub.tile('Easy Weather')).toHaveCount(0);
+
+  await hub.hold(inPanel);
+  await expect(button(panel, 'Remove Easy Weather')).toHaveCount(0);
+  await button(panel, 'Make Easy Weather a favorite').click();
+  await favorites.click();
+  await expect(hub.tile('Easy Weather')).toBeVisible();
   await button(hub.page, 'Edit apps').click();
-  await expect(button(hub.apps, 'Remove Gmail')).toBeVisible();
-  await expect(button(hub.page, 'Remove Easy Weather')).toHaveCount(0);
+  await button(hub.apps, 'Remove Easy Weather').click();
+  await expect(hub.apps.locator('.tile')).toHaveCount(0);
+  await expect(button(panel, 'Remove Easy Weather')).toHaveCount(0);
+  await expect(inPanel).toBeVisible();
 });
 
 test('adding shows progress before it says Added', async ({ hub }) => {

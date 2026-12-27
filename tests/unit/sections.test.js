@@ -33,6 +33,12 @@ test('a renamed section keeps its id and apps', () => {
   assert.deepEqual(Sections.appIdsIn(hub, 'money'), ['paypal']);
 });
 
+test('a section with an icon shows its new name once renamed', () => {
+  const social = hub => Sections.listSections(hub).find(section => section.id === 'social');
+  assert.equal(social(emptyHub()).icon, 'chats');
+  assert.equal(social(Sections.renameSection(emptyHub(), 'social', 'Friends')).icon, undefined);
+});
+
 test('All, Favorites and Travel cannot be renamed or removed', () => {
   const hub = emptyHub();
   for (const id of ['all', 'favorites', 'travel']) {

@@ -7,8 +7,10 @@ const DEFAULTS = new Map(DEFAULT_SECTIONS.map(section => [section.id, section]))
 export const startingSections = () => DEFAULT_SECTIONS.map(({ id, name }) => ({ id, name, apps: [] }));
 export const isFixed = id => id === ALL.id || Boolean(DEFAULTS.get(id)?.fixed);
 
+// A renamed section shows its new name, not the old icon.
+const iconOf = ({ id, name }) => (DEFAULTS.get(id)?.name === name ? DEFAULTS.get(id).icon : undefined);
 // Everything the screen needs, "All" first: { id, name, icon, fixed }.
-export const listSections = hub => [ALL, ...hub.sections.map(({ id, name }) => ({ id, name, icon: DEFAULTS.get(id)?.icon, fixed: isFixed(id) }))];
+export const listSections = hub => [ALL, ...hub.sections.map(section => ({ id: section.id, name: section.name, icon: iconOf(section), fixed: isFixed(section.id) }))];
 export const currentSection = hub => listSections(hub).find(section => section.id === hub.section) ?? ALL;
 
 const change = (hub, id, update) => ({ ...hub, sections: hub.sections.map(section => (section.id === id ? { ...section, ...update(section) } : section)) });

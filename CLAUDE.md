@@ -13,7 +13,7 @@ Main instructions and notes for this project, for both people and Claude Code. K
 
 ## Hub features
 
-1. **Default apps:** a list chosen by the owner, shown first to every user. They are fixed: users cannot remove them.
+1. **Default apps:** a list chosen by the owner, shown first to every user. They always stay in the experimental panel; users can remove them from All and other sections.
 2. **Add button:** users pick a popular app from a ready-made list, or paste a web link. Each entry is a shortcut; the hub does not install or contain the app.
 3. **Search:** find any app in the hub quickly.
 4. **Top used:** the user's most-started apps.
@@ -159,7 +159,7 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | No Undo | Owner's choice; removed apps can be added back from the Add screen |
 | 2026-12-27 | Search appears only above 15 apps | Keeps the screen simple until it is needed |
 | 2026-12-27 | Removed apps keep their history and appear first in Add | Easy to change your mind |
-| 2026-12-27 | The owner's experimental apps are fixed and cannot be removed; users control everything else | Owner's choice |
+| 2026-12-27 | Experimental apps always stay in their own panel. Their copies in All and other sections can be removed like any app | Owner's choice |
 | 2026-12-27 | Android shortcuts name the exact app and fall back to its Play Store page, never the website | A shortcut must open the app |
 | 2026-12-27 | The hub is a web app only, not an Android or iPhone app | Owner's choice; listing installed apps is not needed |
 | 2026-12-27 | Users can add web apps and shortcuts to phone apps | The hub is a shortcut to all their apps, not only ours |
