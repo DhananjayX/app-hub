@@ -146,7 +146,8 @@ Record important choices and the reason, newest first.
 | 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
 | 2026-12-27 | Suggest apps from open counts in 8 time blocks, kept on the phone | Simple, private and works offline |
 | 2026-12-27 | Experimental apps come first on a yellow background, replacing "For now" | The owner's apps should stand out; the sky message still suggests an app |
-| 2026-12-27 | Tabs in this order: Most used, Theme, Time, Favorites | Owner's choice |
+| 2026-12-27 | Tabs in this order: All (most used first), Theme, Time, Favorites | Owner's choice |
+| 2026-12-27 | Apps are rearranged only when the hub is opened again, or after a 30-minute break | Nothing should move while it is being used |
 | 2026-12-27 | Real logos for popular apps, from the CC0 sets gilbarbara/logos and Simple Icons | Familiar icons are found faster. The names and logos remain trademarks; LinkedIn requires written permission and Amazon was not in either set, so both keep drawn icons |
 | 2026-12-27 | 12 base tests always run; the rest depend on the change | Fast publishing, with the most important things always checked |
 | 2026-12-27 | Hold an app for 1 second to remove it or make it a favorite; the pencil removes several | Quick for one, quick for many |

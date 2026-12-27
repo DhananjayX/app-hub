@@ -8,7 +8,7 @@ const MAX_PER_BLOCK = 4;
 const mostFirst = count => (a, b) => count(b) - count(a);
 
 const GROUPERS = {
-  used: (hub, apps, block, count) => [{ id: 'used', title: 'Most used', apps, count }],
+  used: (hub, apps, block, count) => [{ id: 'used', title: 'All', apps, count }],
 
   favorites: (hub, apps, block, count) =>
     [{ id: 'favorites', title: 'Favorites', apps: apps.filter(app => isFavorite(hub, app.id)), count }],

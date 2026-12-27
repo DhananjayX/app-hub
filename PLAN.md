@@ -25,7 +25,7 @@ Users can add or remove any entry except the owner's experimental apps, which ar
 See the clickable mockup in [design/mockup.html](design/mockup.html). From top to bottom:
 1. **Sky:** shows the current time block with a moving sun or moon, and turns dark at night.
 2. **Experimental apps:** the owner's own web apps, on a yellow background here and wherever else they are listed.
-3. **All apps,** scrollable. The user picks the grouping: **Most used** (default), **Theme** (such as Communication, or Bank and money), **Time** or **Favorites**. More-used apps have bigger icons. Swiping left or right on the sky or the apps moves between the groupings.
+3. **All apps,** scrollable. The user picks the grouping: **All** (default, most used first), **Theme** (such as Communication, or Bank and money), **Time** or **Favorites**. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the groupings.
 4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
 5. **Pencil and + buttons** at the top right, beside the title. The pencil lets the user tap several apps to remove them.
 6. **Search** at the bottom, only when the hub has more than 15 apps.

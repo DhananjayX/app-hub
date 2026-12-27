@@ -12,7 +12,7 @@ const hub = { ...emptyHub(), favorites: ['film'], opens: {
 } };
 const shape = (grouping, block = 0) => groupApps(hub, apps, block, grouping).map(group => [group.id, group.apps.map(app => app.id)]);
 
-test('most used puts the most opened first', () => {
+test('all apps are listed with the most opened first', () => {
   assert.deepEqual(shape('used'), [['used', ['chat', 'mail', 'film', 'bank']]]);
 });
 

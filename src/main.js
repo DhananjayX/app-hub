@@ -35,6 +35,10 @@ const hub = createStore(Hub.withOwnApps(saved.hub, OWN_APPS));             // ke
 const view = createStore({ block: currentBlock(), query: '', optionsKey: null, editing: false });  // forgotten on leaving
 const setView = change => view.update(current => ({ ...current, ...change }));
 
+// Apps are arranged by the counts from when the hub was opened, so nothing moves while it is being used.
+const REARRANGE_AFTER_MS = 30 * 60 * 1000;  // an installed hub can stay open for days, so also after a long break
+let arrangedBy = hub.get().opens;
+
 const toast = createToast(byId('toast'));
 let warnedAboutSaving = false;
 hub.subscribe(value => {
@@ -126,9 +130,10 @@ function render() {
   const hasOwnChoices = apps.some(app => !app.experimental);  // experimental apps cannot be removed
   const { editing } = view.get(), canEdit = hasOwnChoices || editing;
   const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
+  const arranged = { ...current, opens: arrangedBy };
   const found = apps.filter(app => matches(app.name, query));
   const [best] = suggest(current, apps, block, 1);
-  const isFavorite = app => Hub.isFavorite(current, app.id), totalOf = app => Hub.totalOpens(current, app.id);
+  const isFavorite = app => Hub.isFavorite(current, app.id), totalOf = app => Hub.totalOpens(arranged, app.id);
 
   sky.render({ block, text: skyText(best, block) });
   experimentalApps.render({
@@ -137,7 +142,7 @@ function render() {
   });
   searchBar.render({ visible: canSearch });
   appList.render({
-    groups: groupApps(current, found, block, query ? 'used' : current.grouping),
+    groups: groupApps(arranged, found, block, query ? 'used' : current.grouping),
     grouping: current.grouping, query, optionsKey, editing, isEmpty: !hasOwnChoices,
     showHoldTip: !current.favorites.length && !current.removed.length,  // until they have used it once
     isFavorite, totalOf, mostOpens: Math.max(0, ...apps.map(totalOf)),
@@ -158,7 +163,12 @@ function followClock() {
   setView({ block: lastBlock });
 }
 setInterval(followClock, 60_000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) setView({ block: lastBlock = currentBlock() }); });
+let leftAt = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { leftAt = Date.now(); return; }
+  if (Date.now() - leftAt > REARRANGE_AFTER_MS) arrangedBy = hub.get().opens;
+  setView({ block: lastBlock = currentBlock() });
+});
 
 // Another tab changed the hub: use its version so that neither overwrites the other.
 // Other apps on the same web address also save data, so look only at the hub's own.

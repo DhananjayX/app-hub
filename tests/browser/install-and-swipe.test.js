@@ -15,7 +15,7 @@ test('swiping the sky or the apps moves between the tabs and stops at the ends',
   await hub.open({ saved });
   const sky = hub.page.locator('#sky');
   await swipe(hub.page, sky, 90);
-  await expect(tab(hub.page, 'Most used')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(hub.page, 'All')).toHaveAttribute('aria-pressed', 'true');
   await swipe(hub.page, sky, -90);
   await expect(tab(hub.page, 'Theme')).toHaveAttribute('aria-pressed', 'true');
   await swipe(hub.page, hub.apps, -90);
@@ -27,7 +27,7 @@ test('swiping the sky or the apps moves between the tabs and stops at the ends',
 test('scrolling, short and slanted movements do not change the tab', async ({ hub }) => {
   await hub.open({ saved });
   for (const [across, down] of [[-10, 200], [-30, 0], [-90, 80]]) await swipe(hub.page, hub.apps, across, down);
-  await expect(tab(hub.page, 'Most used')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(hub.page, 'All')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('swiping across an app neither opens it nor makes it a favorite', async ({ hub, context }) => {

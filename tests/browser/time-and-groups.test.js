@@ -44,3 +44,14 @@ test('each tab groups the apps, and the choice is remembered', { tag: '@base' },
   await expect(titles).toHaveText(['Favorites']);
   expect(await names(hub.apps)).toEqual(['YouTube']);
 });
+
+test('apps keep their places while the hub is open and are rearranged next time', async ({ hub }) => {
+  await hub.open({ saved: { apps: ['gmail', 'youtube'], opens: { gmail: opensAt(1, 2), youtube: opensAt(1, 1) } } });
+  const before = await names(hub.apps);
+  expect(before).toEqual(['Gmail', 'YouTube', 'Easy Weather']);
+  for (let i = 0; i < 3; i++) { await hub.tile('Easy Weather').click(); await hub.page.clock.runFor(500); }
+  expect(await names(hub.apps)).toEqual(before);
+  await hub.page.reload();
+  await expect(hub.tile('Easy Weather')).toContainText('3 times');
+  expect(await names(hub.apps)).toEqual(['Easy Weather', 'Gmail', 'YouTube']);
+});
