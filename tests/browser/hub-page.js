@@ -34,7 +34,13 @@ export const test = base.extend({
       },
       savedData: () => page.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY),
       async hold(locator, ms = 1600) {
-        await locator.evaluate(tile => tile.scrollIntoView({ block: 'center' }));  // clear of the search bar
+        // Like a person, wait until the last change is drawn and the tile has stopped moving.
+        await page.clock.runFor(100);
+        await locator.evaluate(async tile => {
+          const moving = [tile, tile.closest('.groups')].flatMap(element => element?.getAnimations() ?? []);
+          await Promise.allSettled(moving.map(animation => animation.finished));
+          tile.scrollIntoView({ block: 'center' });  // clear of the search bar
+        });
         const box = await locator.boundingBox();
         await page.mouse.move(box.x + box.width / 2, box.y + 30);
         await page.mouse.down();
