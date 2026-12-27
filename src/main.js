@@ -17,8 +17,10 @@ import { createAddApps } from './features/add-apps/add-apps.js';
 import { createAppList } from './features/app-list/app-list.js';
 import { fillFooter } from './features/footer/footer.js';
 import { createForNow } from './features/for-now/for-now.js';
+import { createInstall } from './features/install/install.js';
 import { createSearchBar } from './features/search-bar/search-bar.js';
 import { createSky } from './features/sky/sky.js';
+import { onSwipe } from './shared/swipe.js';
 import { createToast } from './shared/toast.js';
 
 const byId = id => document.getElementById(id);
@@ -86,6 +88,12 @@ const appList = createAppList(byId('app-list'), {
   onFindInAdd: query => openAdd(query),
 });
 fillFooter(byId('footer'));
+createInstall({ card: byId('install'), againButton: byId('install-again'), storage });
+
+// Swiping the sky or the apps moves between the tabs. Search results have no tabs.
+for (const area of [byId('sky'), byId('main')]) {
+  onSwipe(area, step => { if (!view.get().query) changeHub(Hub.stepGrouping, step); });
+}
 
 function openAdd(query) {
   toast.hide();
@@ -97,7 +105,7 @@ function openAdd(query) {
 // ---- Drawing ----
 function skyText(best, block) {
   if (best && isHabit(hub.get(), best, block)) return `You usually open ${best.name} at this time.`;
-  return 'Open your apps from here and I’ll learn what you use when.';
+  return 'Open apps here and I’ll learn your habits.';
 }
 
 function render() {
@@ -139,4 +147,6 @@ addEventListener('storage', event => {
 });
 
 render();
+// Keeps a copy of the hub on the device, for opening offline. Off on localhost, where it would hide your latest edits.
+if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 if (saved.damaged) toast.show('Your saved hub couldn’t be read, so it was reset');

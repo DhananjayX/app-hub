@@ -14,9 +14,15 @@ export function createSky(root, { onPickTime }) {
     el('button', { type: 'button', 'aria-label': `${block.name}, ${block.hours}`, onclick: () => onPickTime(index) }, el('i')));
   root.querySelector('.day').append(...dots);
 
+  // Colors the phone's status bar like the sky, once the sky has finished changing.
+  const page = document.documentElement, barColor = document.querySelector('meta[name=theme-color]');
+  const matchBar = () => { barColor.content = getComputedStyle(page).getPropertyValue('--sky-top'); };
+  page.addEventListener('transitionend', event => { if (event.propertyName === '--sky-top') matchBar(); });
+
   return {
     render({ block, text }) {
-      document.documentElement.dataset.time = TIME_BLOCKS[block].id;
+      page.dataset.time = TIME_BLOCKS[block].id;
+      matchBar();
       title.textContent = TIME_BLOCKS[block].name;
       message.textContent = text;
       dots.forEach((dot, index) => dot.setAttribute('aria-pressed', index === block));

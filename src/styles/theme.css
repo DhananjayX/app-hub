@@ -15,6 +15,10 @@
   --on-star: #15232f;
   --on-app: #fff;
   --backdrop: rgb(0 0 0 / .5);
+  --notice: #ffe9a6;       /* the install card, the same day and night */
+  --on-notice: #15232f;
+  --notice-accent: #0f5590;
+  --on-notice-accent: #fff;
   --brand: #24323e;
   --on-brand: #fff;
 
@@ -25,7 +29,7 @@
   --text: 16px;
   --text-title: 18px;
   --text-large: 24px;
-  --text-hero: clamp(34px, 10.5vw, 42px);
+  --text-hero: 30px;
 
   /* Sizes */
   --page: 720px;

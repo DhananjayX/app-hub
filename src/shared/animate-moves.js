@@ -4,8 +4,10 @@ const APPEAR = { duration: 260, easing: 'ease-out' };
 
 const placesIn = container => new Map([...container.querySelectorAll('[data-key]')].map(tile => [tile.dataset.key, tile.getBoundingClientRect()]));
 
+export const prefersStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function animateMoves(container, redraw) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return redraw();
+  if (prefersStill()) return redraw();
   const before = placesIn(container);
   redraw();
   for (const tile of container.querySelectorAll('[data-key]')) {

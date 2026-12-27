@@ -2,6 +2,7 @@
 // Nothing here touches the screen or storage: each function takes a hub and returns a new one.
 import { TIME_BLOCKS } from '../config/time-blocks.js';
 
+// In the order of the tabs on screen.
 export const GROUPINGS = ['used', 'favorites', 'time', 'category'];
 
 export const emptyHub = () => ({
@@ -46,6 +47,9 @@ export function recordOpen(hub, id, block) {
 }
 
 export const setGrouping = (hub, grouping) => (GROUPINGS.includes(grouping) ? { ...hub, grouping } : hub);
+
+// Moves to the grouping before (-1) or after (+1) this one, stopping at the ends.
+export const stepGrouping = (hub, step) => setGrouping(hub, GROUPINGS[GROUPINGS.indexOf(hub.grouping) + step]);
 
 // Adds the owner's apps, including ones released later, but never brings back one the user removed.
 export function withOwnApps(hub, ownApps) {

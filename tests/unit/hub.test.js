@@ -53,3 +53,10 @@ test('new owner apps appear, but removed ones stay removed', () => {
 test('an unknown grouping is ignored', () => {
   assert.equal(Hub.setGrouping(Hub.emptyHub(), 'nonsense').grouping, 'used');
 });
+
+test('stepping through the groupings stops at both ends', () => {
+  const start = Hub.emptyHub(), end = Hub.setGrouping(start, 'category');
+  assert.equal(Hub.stepGrouping(start, 1).grouping, 'favorites');
+  assert.equal(Hub.stepGrouping(start, -1), start);
+  assert.equal(Hub.stepGrouping(end, 1), end);
+});

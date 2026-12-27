@@ -9,7 +9,7 @@ body {
   overflow-x: clip;
   transition: background-color var(--slow);
 }
-main { overflow-x: clip; padding-bottom: 110px; }
+main { overflow-x: clip; min-height: 100vh; padding-bottom: 110px; touch-action: pan-y; }
 
 button, input { font: inherit; color: inherit; }
 button { min-height: var(--tap); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }

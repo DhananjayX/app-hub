@@ -1,0 +1,6 @@
+.install { margin-top: 16px; padding: 14px 16px 8px; border-radius: var(--round); background: var(--notice); color: var(--on-notice); }
+.install div { display: flex; gap: 8px; margin-top: 8px; }
+.install .button { background: var(--notice-accent); color: var(--on-notice-accent); }
+.install .text-button { color: var(--notice-accent); }
+.install-steps { margin-top: 8px; }
+.site-footer #install-again { padding: 0; }

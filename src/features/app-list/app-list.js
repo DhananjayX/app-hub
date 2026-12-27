@@ -1,17 +1,32 @@
 // All the user's apps, with tabs to group them and an Edit mode to remove them.
 import { times } from '../../core/wording.js';
-import { animateMoves } from '../../shared/animate-moves.js';
+import { animateMoves, prefersStill } from '../../shared/animate-moves.js';
 import { openTile, removeTile } from '../../shared/app-tile.js';
 import { el, replaceContents } from '../../shared/dom.js';
 
 const TABS = [['used', 'Most used'], ['favorites', 'Favorites'], ['time', 'Time'], ['category', 'Theme']];
+const SLIDE = { duration: 260, easing: 'ease-out' }, SLIDE_FROM = 60;
 const SMALLEST = 0.76;  // size of an app that was never opened, next to the most used one
+
+const position = grouping => TABS.findIndex(([id]) => id === grouping);
 
 export function createAppList(root, { hrefFor, onOpen, onHold, onRemove, onPickGrouping, onToggleEdit, onFindInAdd }) {
   const groupsBox = root.querySelector('.groups'), editButton = root.querySelector('.edit');
   const tabs = TABS.map(([grouping, label]) => el('button', { type: 'button', onclick: () => onPickGrouping(grouping) }, label));
   root.querySelector('.tabs').append(...tabs);
   editButton.addEventListener('click', onToggleEdit);
+
+  // A new tab slides in from its own side; anything else lets the tiles glide to their places.
+  let shown;
+  function draw(grouping, contents) {
+    const redraw = () => replaceContents(groupsBox, ...contents);
+    const side = Math.sign(position(grouping) - position(shown ?? grouping));
+    shown = grouping;
+    if (!side) return animateMoves(groupsBox, redraw);
+    redraw();
+    if (prefersStill()) return;
+    groupsBox.animate([{ opacity: 0, transform: `translateX(${side * SLIDE_FROM}px)` }, { opacity: 1, transform: 'none' }], SLIDE);
+  }
 
   function hint({ grouping, query, groups, isEmpty }) {
     if (isEmpty) return el('p', { class: 'hint' }, 'Your hub is empty. Tap Add to choose some apps.');
@@ -43,7 +58,7 @@ export function createAppList(root, { hrefFor, onOpen, onHold, onRemove, onPickG
       editButton.textContent = view.editing ? 'Done' : 'Edit';
       editButton.hidden = view.isEmpty;
       const contents = [...view.groups.map(group => groupSection(group, view)), hint(view)].filter(Boolean);
-      animateMoves(groupsBox, () => replaceContents(groupsBox, ...contents));
+      draw(view.grouping, contents);
     },
   };
 }

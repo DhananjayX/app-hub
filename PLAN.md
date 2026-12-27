@@ -25,7 +25,7 @@ Users can add or remove any entry. Removing one only takes it off the hub; it ne
 See the clickable mockup in [design/mockup.html](design/mockup.html). From top to bottom:
 1. **Sky:** shows the current time block with a moving sun or moon, and turns dark at night.
 2. **For now:** 3 apps suggested for this time of day.
-3. **All apps,** scrollable. The user picks the grouping: **Most used** (default), **Favorites**, **Time** or **Theme** (such as Communication, or Bank and money). More-used apps have bigger icons.
+3. **All apps,** scrollable. The user picks the grouping: **Most used** (default), **Favorites**, **Time** or **Theme** (such as Communication, or Bank and money). More-used apps have bigger icons. Swiping left or right on the sky or the apps moves between the groupings.
 4. **Footer:** the DhananjayX badge, GPL-3.0 license, and privacy and terms, as in Easy Weather.
 5. **Search and Add,** always visible at the bottom.
 
@@ -111,14 +111,15 @@ Tests run automatically on every change, and a failing test blocks publishing. O
 - Home, opening the real Easy Weather
 - Add, Edit, favorites, search and grouping
 - Counts, top used and suggestions
+- Installing to the home screen, and offline use
+- Swiping left or right to change tabs
 - Published at https://dhananjayx.github.io/app-hub/, only when all tests pass
 - Ready-made list (17 apps), not yet checked on real phones
 
 **Next**
 1. Check the shortcuts on real phones: [docs/shortcut-checks.md](docs/shortcut-checks.md)
-2. Offline use and "Add to home screen"
-3. Save the app list to a file and load it back
-4. Welcome screen, and a "New" mark on newly released default apps
+2. Save the app list to a file and load it back
+3. Welcome screen, and a "New" mark on newly released default apps
 
 Not in version 1: accounts, syncing between phones, Calculator.
 

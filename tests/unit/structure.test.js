@@ -18,7 +18,7 @@ const areaOf = file => (file.startsWith('features/') ? file.split('/').slice(0, 
 const ALLOWED = { config: [], core: ['config'], shared: ['core', 'config'], features: ['shared', 'core', 'config'] };
 
 test('each area only uses the areas below it, and features never use each other', () => {
-  for (const file of scripts.filter(name => name !== 'main.js')) {
+  for (const file of scripts.filter(name => !['main.js', 'sw.js'].includes(name))) {
     const area = areaOf(file), allowed = ALLOWED[area.split('/')[0]];
     assert.ok(allowed, `${file} is outside the agreed folders`);
     for (const target of importsOf(file)) {
@@ -46,4 +46,10 @@ test('text never becomes markup', () => {
 test('every stylesheet is loaded by the page', () => {
   const page = read('index.html');
   for (const file of styles) assert.ok(page.includes(`href="${file}"`), `${file} is not linked in index.html`);
+});
+
+test('the offline copy includes every file', () => {
+  const listed = [...read('sw.js').match(/const FILES = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+  const needed = files.filter(file => /\.\w+$/.test(file) && !['sw.js', 'index.html'].includes(file));
+  assert.deepEqual([...listed].sort(), ['./', ...needed].sort());
 });

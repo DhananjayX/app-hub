@@ -79,6 +79,7 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 | Change colors, sizes or fonts | `src/styles/theme.css` |
 | Change the sky colors | `src/styles/sky-colors.css` |
 | Add an icon | `src/assets/icons.svg` |
+| Add, rename or delete any file in `src/` | Also update the list in `src/sw.js`, which is the offline copy |
 | Add a feature | A new folder in `src/features/`, linked in `index.html` and connected in `main.js` |
 
 ## Rules
@@ -132,6 +133,7 @@ Record important choices and the reason, newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-27 | Swipe left or right to change tabs; keep the sky short | Quick with one thumb, and more room for apps |
 | 2026-12-27 | No framework, build step or server | Simple to read and change, and cheap to run for many users |
 | 2026-12-27 | Same look and DhananjayX footer as Easy Weather, under GPL-3.0 | One family of apps |
 | 2026-12-27 | Suggest apps from open counts in 8 time blocks, kept on the phone | Simple, private and works offline |
