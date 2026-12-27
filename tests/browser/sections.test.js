@@ -6,7 +6,6 @@ const tab = (hub, name) => button(hub.page.locator('.tabs'), name);
 const tabNames = hub => hub.page.locator('.tabs button').evaluateAll(tabs => tabs.map(item => item.getAttribute('aria-label')));
 
 async function openEditor(hub) {
-  await button(hub.page, 'Edit apps').click();
   await button(hub.page, 'Edit sections').click();
   return hub.page.locator('#edit-sections');
 }
@@ -48,6 +47,19 @@ test('every section ends with a dotted square, the size of an app, that adds to 
   await expect(hub.tile('Gmail')).toBeVisible();
   await button(hub.page, 'Edit apps').click();  // removing: nothing to add
   await expect(button(hub.page, 'Add an app to Social')).toHaveCount(0);
+});
+
+test('the pencil shows only when the section has apps, and removing the last one ends editing', async ({ hub }) => {
+  await hub.open({ saved });
+  await tab(hub, 'Travel').click();
+  await expect(button(hub.page, 'Edit apps')).toBeHidden();
+  await expect(button(hub.page, 'Edit sections')).toBeVisible();
+  await tab(hub, 'Favorites').click();
+  await button(hub.page, 'Edit apps').click();
+  await button(hub.apps, 'Remove YouTube').click();
+  await expect(hub.apps.locator('.edit')).toBeHidden();
+  await tab(hub, 'All').click();
+  await expect(button(hub.page, 'Edit apps')).toBeVisible();  // no longer editing
 });
 
 test('favorites saved by an older version are in Favorites, with no repeated label', async ({ hub }) => {

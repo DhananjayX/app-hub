@@ -138,7 +138,11 @@ function render() {
   const apps = findApps(current, [...new Set([...EXPERIMENTAL_APPS.map(app => app.id), ...current.apps])]);
   const canSearch = apps.length > SITE.searchAppearsAbove, query = canSearch ? view.get().query : '';
   const arranged = { ...current, opens: arrangedBy };
-  const shown = query ? apps.filter(app => matches(app.name, query)) : findApps(current, Sections.appIdsIn(current, section.id));
+  const inSection = findApps(current, Sections.appIdsIn(current, section.id));
+  const shown = query ? apps.filter(app => matches(app.name, query)) : inSection;
+  // With no apps in the section there is nothing to edit, so editing ends by itself.
+  const canEdit = inSection.length > 0;
+  if (editing && !canEdit) setView({ editing: false });
   const isFavorite = app => Hub.isFavorite(current, app.id), opensOf = app => Hub.totalOpens(arranged, app.id);
 
   experimentalApps.render({
@@ -147,7 +151,7 @@ function render() {
   });
   searchBar.render({ visible: canSearch });
   appList.render({
-    sections: Sections.listSections(current), section, query, optionsKey, editing, isFavorite, opensOf,
+    sections: Sections.listSections(current), section, query, optionsKey, canEdit, editing: editing && canEdit, isFavorite, opensOf,
     canRemove: app => current.apps.includes(app.id),
     apps: Hub.mostUsedFirst(arranged, shown),
     mostOpens: Math.max(0, ...apps.map(opensOf)),

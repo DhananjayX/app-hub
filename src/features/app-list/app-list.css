@@ -1,14 +1,17 @@
 .app-list > header { display: flex; align-items: center; margin: 18px -6px 6px 0; }
 .app-list > header h2 { flex: 1; margin: 0; }
 
+/* The sections, and the button that changes them. */
+.tabs-row { display: flex; align-items: center; margin-right: -6px; }
+.tabs-row .tabs { flex: 1; }
+
 /* One row that scrolls sideways when there are more sections than fit. */
 .tabs { position: relative; display: flex; gap: 2px; overflow-x: auto; padding: 3px; border-radius: 14px; background: var(--card); scrollbar-width: none; touch-action: pan-x; }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs button { flex: 1 0 auto; display: grid; place-items: center; min-width: 48px; padding: 0 12px; border-radius: var(--round-small); font-size: var(--text-label); white-space: nowrap; color: var(--soft); }
+.tabs button { flex: 1 0 auto; display: grid; place-items: center; min-width: 44px; padding: 0 12px; border-radius: var(--round-small); font-size: var(--text-label); white-space: nowrap; color: var(--soft); }
 .tabs svg { width: 20px; height: 20px; }
 .tabs [aria-pressed=true] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 
-.sections-button { margin-top: 6px; }
 .apps { margin-top: 20px; }
 
 /* The last square in every section: the size of an app, with a dotted edge. */

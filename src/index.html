@@ -34,6 +34,7 @@
 <header id="sky" class="sky">
   <div class="stars"></div>
   <svg class="sky-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  <p class="sky-title"><b>App Hub</b> <span></span></p>
   <div class="orb"><svg viewBox="-23 -23 46 46" aria-hidden="true"><path/></svg></div>
   <svg class="cloud" viewBox="0 0 120 44" aria-hidden="true"><path d="M22 44a16 16 0 0 1 0-32 26 26 0 0 1 48-3 19 19 0 0 1 28 11 12 12 0 0 1 2 24z"/></svg>
   <svg class="cloud far" viewBox="0 0 120 44" aria-hidden="true"><path d="M22 44a16 16 0 0 1 0-32 26 26 0 0 1 48-3 19 19 0 0 1 28 11 12 12 0 0 1 2 24z"/></svg>
@@ -41,7 +42,7 @@
     <path class="far" d="M0 62C60 20 120 18 190 52S330 74 400 26V120H0z"/>
     <path class="near" d="M0 84C70 100 130 52 220 66S340 100 400 72V120H0z"/>
   </svg>
-  <div class="column"><p class="sky-title"><b>App Hub</b> <span></span></p><h1 class="clock">App Hub</h1><p class="today"></p></div>
+  <div class="column"><h1 class="clock">App Hub</h1><p class="today"></p></div>
   <div class="column fact-row"><button type="button" class="sky-fact"><span></span><i class="fact-dots" aria-hidden="true"></i></button></div>
 </header>
 
@@ -53,8 +54,7 @@
 
   <section id="app-list" class="app-list" aria-label="My apps">
     <header><h2>My apps</h2><button type="button" class="icon-button edit"></button><button type="button" class="icon-button add" aria-label="Add apps"></button></header>
-    <div class="tabs" role="group" aria-label="Sections"></div>
-    <button type="button" class="sections-button text-button" hidden>Edit sections</button>
+    <div class="tabs-row"><div class="tabs" role="group" aria-label="Sections"></div><button type="button" class="icon-button sections-button" aria-label="Edit sections"></button></div>
     <div class="apps"></div>
   </section>
 </main>

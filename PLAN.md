@@ -27,7 +27,7 @@ From top to bottom:
 2. **Experimental apps:** the owner's own web apps, on a yellow background with the title as see-through text in it. In other sections they look like any other app.
 3. **All apps,** scrollable. The tabs are sections: **All** (default), **Favorites**, **Travel**, **$** and **Social**. Each lists its apps with the most used first. More-used apps have bigger icons. The arrangement is set when the hub opens and does not change while it is in use. Swiping left or right on the sky or the apps moves between the sections.
 4. **Footer:** a dark band below the first screen, seen only by scrolling down: DhananjayX in its own colors, source code, privacy and terms, GPL-3.0 license, and the version number, which goes up with every release.
-5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil lets the user tap several apps to remove them, and shows **Edit sections**: rename, remove or add sections, up to 12 besides All. All, Favorites and Travel cannot be changed. The + adds to the section on screen, and always to All too. A dotted + square after the last app does the same.
+5. **Pencil and + buttons** beside the "My apps" title, below the experimental apps. The pencil, shown only when the section has apps, lets the user tap several apps to remove them. The sliders button beside the tabs opens **Sections**: rename, remove or add sections, up to 12 besides All. All, Favorites and Travel cannot be changed. The + adds to the section on screen, and always to All too. A dotted + square after the last app does the same.
 6. **Search** at the bottom, only when the hub has more than 15 apps.
 
 ### 3. Search

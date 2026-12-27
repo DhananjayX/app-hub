@@ -29,10 +29,27 @@ test('the clock moves every minute and the sky changes with the part of the day'
   await expect(hub.page.locator('.orb svg')).toBeHidden();
   await hub.page.clock.runFor(90_000);
   await expect(clock(hub)).toHaveText('8:00 PM');
-  await expect(hub.page.locator('.sky-title')).toHaveText('App Hub Your apps, lined up like stars');
+  await expect(hub.page.locator('.sky-title')).toHaveText('App Hub Lined up like stars');
   expect(await time()).toBe('early-night');
   await expect(hub.page.locator('.orb svg')).toBeVisible();  // the moon
   await expect(hub.page.locator('html')).toHaveCSS('color-scheme', 'dark');
+});
+
+test('the sun and moon never cover the title', async ({ hub }) => {
+  await hub.open({ time: new Date('2026-12-27T05:00:00-05:00') });
+  const covered = () => hub.page.evaluate(() => {
+    const orb = document.querySelector('.orb'), text = document.createRange();
+    text.selectNodeContents(document.querySelector('.sky-title'));
+    const sky = orb.offsetParent.getBoundingClientRect(), radius = orb.offsetWidth / 2;
+    const x = sky.left + parseFloat(orb.style.left) / 100 * sky.width, y = sky.top + parseFloat(orb.style.top) / 100 * sky.height;
+    // The line boxes of the text itself; how far is the middle of the sun from the nearest one?
+    return [...text.getClientRects()].filter(box => box.width).some(box =>
+      Math.hypot(Math.max(box.left - x, 0, x - box.right), Math.max(box.top - y, 0, y - box.bottom)) < radius - 1);
+  });
+  for (let hour = 0; hour < 24; hour += 0.5) {
+    expect(await covered(), `${hour} hours after 5 am`).toBe(false);
+    await hub.page.clock.fastForward(30 * 60_000);
+  }
 });
 
 test('a minute passing does not close the options of an app', async ({ hub }) => {

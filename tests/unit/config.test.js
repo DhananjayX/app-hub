@@ -72,5 +72,5 @@ test('there are 8 time blocks in order, each with a sky', () => {
 });
 
 test('every part of the day has a tagline that fits a small phone', () => {
-  for (const { id, tagline } of TIME_BLOCKS) assert.ok(tagline?.length > 0 && tagline.length < 32, id);
+  for (const { id, tagline } of TIME_BLOCKS) assert.ok(tagline?.length > 0 && tagline.length < 28, id);
 });

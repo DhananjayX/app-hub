@@ -6,9 +6,11 @@
   background: linear-gradient(var(--sky-top), var(--sky-low) 85%);
   color: var(--sky-ink);
 }
-.sky .column { position: relative; z-index: 3; padding-top: 10px; }
-.sky-title { overflow: hidden; font-size: var(--text-label); white-space: nowrap; text-overflow: ellipsis; }
-.sky-title span { margin-left: 6px; opacity: .85; }
+.sky .column { position: relative; z-index: 3; padding-top: 12px; }
+
+/* Faint, as if part of the sky, inside the path of the sun and moon (see sky.js). */
+.sky-title { position: absolute; top: 80px; left: 60.5%; width: 30%; font-size: var(--text-small); line-height: 1.2; text-align: center; text-wrap: balance; opacity: .6; }
+.sky-title b { display: block; font-size: var(--text-title); }
 .clock { font-size: var(--text-clock); font-weight: 300; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .clock small { font-size: var(--text-title); font-weight: 600; letter-spacing: 0; }
 .today { max-width: 54%; font-weight: 600; line-height: 1.25; text-wrap: balance; }

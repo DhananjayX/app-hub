@@ -13,14 +13,15 @@ export function createAppList(root, { hrefFor, tileActions, onShowSection, onAdd
   addButton.append(el('span', {}, icon('plus')));
   addButton.addEventListener('click', onAdd);
   editButton.addEventListener('click', onToggleEdit);
+  sectionsButton.append(el('span', {}, icon('sliders')));
   sectionsButton.addEventListener('click', onEditSections);
 
-  function drawButtons({ editing, section }) {
+  function drawButtons({ editing, canEdit, section }) {
     addButton.setAttribute('aria-label', section.id === 'all' ? 'Add apps' : `Add apps to ${section.name}`);
+    editButton.hidden = !canEdit;
     editButton.setAttribute('aria-pressed', editing);
     editButton.setAttribute('aria-label', editing ? 'Done' : 'Edit apps');
     editButton.replaceChildren(el('span', {}, icon(editing ? 'check' : 'pencil')));
-    sectionsButton.hidden = !editing;
   }
 
   function drawTabs({ sections, section }) {
@@ -48,7 +49,7 @@ export function createAppList(root, { hrefFor, tileActions, onShowSection, onAdd
 
   function hintText({ section, query, apps, showHoldTip, editing }) {
     if (query) return apps.length ? '' : `No app called “${query}” in your hub.`;
-    if (!apps.length) return editing ? 'Nothing to remove here.' : '';  // the dotted + square explains itself
+    if (!apps.length) return '';  // the dotted + square explains itself
     if (editing) return `Tap the apps you want to remove${section.id === 'all' ? '' : ` from ${section.name}`}, then tap the check mark.`;
     return showHoldTip ? 'Press and hold an app to remove it or make it a favorite.' : '';
   }
