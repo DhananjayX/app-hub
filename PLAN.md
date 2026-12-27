@@ -37,9 +37,10 @@ See the clickable mockup in [design/mockup.html](design/mockup.html). From top t
 ### 4. Add
 - **In your hub:** when adding to a section, the apps in All that are not in it yet.
 - **You had these before:** removed apps come first, latest on top. Adding one back restores its open counts.
-- **Made by DhananjayX:** the owner's web apps.
-- **Popular apps:** ready-made list with search; tap to add.
-- **Add link,** always at the top: paste an address, check the name, save. Only `https` links are accepted.
+- **Suggested:** a few apps that suit the section, such as maps and music for Travel. Buttons above show all apps of one kind.
+- **Search:** finds apps and their websites while typing, from a directory of 380+ kept on the device. It understands old names (Twitter), kinds (bank) and small mistakes.
+- **Find online:** for anything else. Only when tapped, the word is sent to Wikidata, which gives official websites.
+- **Web link:** paste an address in the search box. Only `https` links are accepted.
 - An app already in the hub shows as "Added" and is not added twice.
 
 ### 5. Hold an app
@@ -117,7 +118,7 @@ Tests run automatically on every change, and a failing test blocks publishing. O
 - Installing to the home screen, and offline use
 - Swiping left or right to change tabs
 - Published at https://dhananjayx.github.io/app-hub/
-- Ready-made list (17 apps), not yet checked on real phones
+- Ready-made list and directory (380+ apps), not yet checked on real phones. The Android names were checked against the Play Store on 2026-12-27
 
 **Next**
 1. Check the shortcuts on real phones: [docs/shortcut-checks.md](docs/shortcut-checks.md)

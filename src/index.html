@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.wikidata.org">
 <title>App Hub</title>
 <meta name="description" content="Start all your apps from one place. No ads.">
 <meta name="theme-color" content="#6cc3f2">
@@ -89,8 +89,9 @@
 
 <dialog id="add-apps" class="add-apps" aria-labelledby="add-title">
   <header>
-    <div><h2 id="add-title">Add apps</h2><button type="button" class="button done">Done</button></div>
-    <input type="search" aria-label="Search apps or paste a web link" autocomplete="off">
+    <div><h2 id="add-title">Add apps</h2><button type="button" class="icon-button done" aria-label="Done"></button></div>
+    <input type="search" placeholder="App, website or web link" aria-label="Search apps and websites, or paste a web link" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <div class="kinds" role="group" aria-label="Kinds of apps"></div>
   </header>
   <div class="choices"></div>
 </dialog>
@@ -109,6 +110,7 @@
 <dialog id="privacy" class="card-dialog" aria-labelledby="privacy-title">
   <h2 id="privacy-title">Privacy and terms</h2>
   <p>Your apps, favorites and how often you open them at each time of day are kept only in this browser. The hub has no accounts, ads or tracking. Clearing your browser data also clears your hub.</p>
+  <p>Searching for apps happens on your device. Only if you tap “Find online” is the word you typed sent to Wikidata, run by the Wikimedia Foundation, under its own privacy policy.</p>
   <p>GitHub hosts the hub and, like any web host, sees the internet (IP) address of visitors.</p>
   <p>Shortcuts open apps and websites made by others. Their own terms and privacy policies apply. The hub is not connected with them, and their names and logos belong to their owners.</p>
   <p>The hub is provided as is, without warranty of any kind.</p>

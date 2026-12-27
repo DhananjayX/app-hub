@@ -33,7 +33,9 @@
   color: var(--on-app);
 }
 .app-icon { overflow: hidden; }
-.app-icon svg { width: 56%; aspect-ratio: 1; }
+.app-icon.light { color: var(--on-light-app); }
+.app-icon b { font-size: calc(var(--icon-size, var(--icon)) * var(--scale, 1) * .5); line-height: 1; }
+.app-icon svg { width: 56%; aspect-ratio: 1; fill: currentColor; }
 .app-icon img { width: 64%; height: 64%; object-fit: contain; }
 .app-icon img.fills { width: 100%; height: 100%; }
 

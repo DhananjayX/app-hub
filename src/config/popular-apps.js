@@ -60,7 +60,7 @@ export const POPULAR_APPS = [
   { id: 'paypal', name: 'PayPal', category: 'money', logo: 'assets/logos/paypal.svg', color: '#ffffff',
     androidPackage: 'com.paypal.android.p2pmobile',
     links: { web: 'https://www.paypal.com/' } },
-  { id: 'amazon', name: 'Amazon', category: 'shopping', icon: 'bag', color: '#b8620b',
+  { id: 'amazon', name: 'Amazon', category: 'shopping', words: 'shop buy', icon: 'bag', color: '#b8620b',
     androidPackage: 'com.amazon.mShop.android.shopping',
     links: { web: 'https://www.amazon.com/' } },
 ];

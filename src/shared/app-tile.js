@@ -3,9 +3,21 @@
 import { el, icon } from './dom.js';
 import { onPressAndHold } from './press-and-hold.js';
 
+// White is hard to read on a light color such as yellow.
+function isLight(color) {
+  const [red, green, blue] = [1, 3, 5].map(start => parseInt(color.slice(start, start + 2), 16));
+  return (red * 299 + green * 587 + blue * 114) / 1000 > 165;
+}
+
+// An app has a picture, a white logo, a drawing, or else its first letter.
+function appPicture({ name = '', letter = name[0], logo, logoFills, mark, icon: drawing }) {
+  if (logo) return el('img', { src: logo, alt: '', draggable: 'false', class: logoFills && 'fills' });
+  if (mark || drawing) return icon(mark ?? drawing, mark && 'brands');
+  return el('b', { 'aria-hidden': 'true' }, letter);
+}
+
 export const appIcon = (app, scale = 1) =>
-  el('span', { class: 'app-icon', vars: { '--app-color': app.color, '--scale': scale } },
-    app.logo ? el('img', { src: app.logo, alt: '', draggable: 'false', class: app.logoFills && 'fills' }) : icon(app.icon));
+  el('span', { class: `app-icon ${isLight(app.color) ? 'light' : ''}`, vars: { '--app-color': app.color, '--scale': scale } }, appPicture(app));
 
 // Tapping opens the app. It is a real link, so the phone can hand it over to the installed app.
 function openTile({ app, href, favorite, note, scale, key }, { onOpen, onHold }) {

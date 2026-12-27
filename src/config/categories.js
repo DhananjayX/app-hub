@@ -1,10 +1,14 @@
-// What kind of app each one is, shown under its name on the Add screen.
+// What kind of app each one is, shown under its name. The Add screen has a button for each, in this order.
 export const CATEGORIES = {
-  everyday: 'Everyday',
-  communication: 'Communication',
-  money: 'Bank and money',
-  travel: 'Travel',
+  communication: 'Social',
   media: 'Watch and listen',
   shopping: 'Shopping',
-  links: 'Web links',
+  games: 'Games',
+  travel: 'Travel',
+  money: 'Money',
+  food: 'Food',
+  news: 'News',
+  work: 'Work and study',
+  health: 'Health',
+  everyday: 'Everyday',
 };

@@ -14,5 +14,5 @@ test('a change brings only its own tests', () => {
 });
 
 test('shared or unknown files need every test', () => {
-  for (const file of ['src/main.js', 'src/styles/theme.css', 'src/something-new.js']) assert.equal(testsFor([file]).length, 6);
+  for (const file of ['src/main.js', 'src/styles/theme.css', 'src/something-new.js']) assert.equal(testsFor([file]).length, 7);
 });

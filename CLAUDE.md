@@ -14,7 +14,7 @@ Main instructions and notes for this project, for both people and Claude Code. K
 ## Hub features
 
 1. **Default apps:** a list chosen by the owner, shown first to every user. They always stay in the experimental panel; users can remove them from All and other sections.
-2. **Add button:** users pick a popular app from a ready-made list, or paste a web link. Each entry is a shortcut; the hub does not install or contain the app.
+2. **Add button:** users see a few apps that suit the section, browse by kind, type a name to find any of 380+ apps and their websites, or paste a web link. Anything else can be looked up online. Each entry is a shortcut; the hub does not install or contain the app.
 3. **Search:** find any app in the hub quickly.
 4. **Top used:** the user's most-started apps.
 5. **Sections:** the tabs. All, Favorites and Travel are fixed; users can rename, remove and add the others. Adding in a section also adds to All.
@@ -76,7 +76,9 @@ Very important. `tests/unit/structure.test.js` enforces the starred ones.
 | To | Edit |
 | --- | --- |
 | Add one of the owner's apps | `src/config/own-apps.js` |
-| Add a popular app | `src/config/popular-apps.js`, then `docs/shortcut-checks.md` |
+| Add an app to the search | `src/config/app-directory.js`. Open its Play Store address first to check `androidPackage` |
+| Add an app with a colored logo or special links | `src/config/popular-apps.js`, then `docs/shortcut-checks.md` |
+| Change which apps are suggested | `starters` in `src/config/sections.js` |
 | Change the sections a new user starts with | `src/config/sections.js` (never change an `id`) |
 | Change colors, sizes or fonts | `src/styles/theme.css` |
 | Add a fact to the sky | `src/core/sky-facts.js` |
@@ -144,6 +146,9 @@ Record important choices and the reason, newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-27 | Add shows only a few apps; the rest of the directory is found by typing or by kind | A list of 380 is too long to scroll |
+| 2026-12-27 | App search runs on the device. Only a tap on "Find online" sends the typed word, to Wikidata | Fast, works offline and keeps the privacy promise |
+| 2026-12-27 | Logos in the directory come from Simple Icons (CC0). Brands not in that set show a letter | Some brands do not allow their logo to be used |
 | 2026-12-27 | Favorites use a heart, not a star; Travel uses a front-view car, for daily driving (maps, music) | A star can look like a rating |
 | 2026-12-27 | The sky shows the time, day, moon and small facts instead of suggesting an app | Owner's choice. Opens are still counted per part of the day |
 | 2026-12-27 | Experimental apps are yellow only in their own panel | Owner's choice |

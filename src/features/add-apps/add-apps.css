@@ -21,11 +21,32 @@
 .choices { padding: 0 var(--gutter) 32px; }
 .choices ul { padding: 0; list-style: none; }
 .choices li { display: flex; align-items: center; gap: 14px; padding: 8px 0; }
-.choices .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 76px; }
-.choices .button svg { width: 18px; height: 18px; }
-.choices .button.adding { background: var(--accent); color: var(--on-accent); opacity: .8; }
-.choices .just-added { color: var(--accent); animation: added .45s cubic-bezier(.2, 1.6, .4, 1); }
-@keyframes added { from { transform: scale(.6); } }
+.choices li .app-icon { --icon-size: 48px; }
+
+/* The + turns into a check mark with a ring that spreads out, while the app's icon hops. */
+.add-button { display: grid; place-items: center; width: var(--tap); }
+.add-button span { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--card); color: var(--accent); transition: background-color .2s; }
+.add-button svg { width: 18px; height: 18px; }
+.add-button:disabled { cursor: default; }
+.add-button:is(.added, .just-added) span { background: var(--done); color: var(--on-done); }
+.just-added span { animation: added .45s cubic-bezier(.2, 1.6, .4, 1); }
+.just-added span::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--done); border-radius: 50%; opacity: 0; animation: ring .6s ease-out; }
+.just-added .app-icon { animation: hop .5s ease-out; }
+@keyframes added { from { transform: scale(.4); } }
+@keyframes ring { from { opacity: .9; } to { opacity: 0; transform: scale(2.1); } }
+@keyframes hop { 40% { transform: translateY(-9px) rotate(-5deg); } }
+
+.add-apps .done span { width: 38px; height: 38px; background: var(--accent); color: var(--on-accent); }
+.add-apps .done svg { width: 20px; height: 20px; }
+
+.kinds { display: flex; gap: 8px; margin: 10px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.kinds::-webkit-scrollbar { display: none; }
+.kinds button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 20px; background: var(--card); font-size: var(--text-label); color: var(--soft); }
+.kinds [aria-pressed=true] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+
+.look-up { margin-top: 18px; }
+.look-up button { display: flex; align-items: center; gap: 8px; padding: 0; text-align: left; }
+.look-up svg { flex: none; width: 18px; height: 18px; }
 .spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .6s linear infinite; }
 @keyframes spin { to { transform: rotate(1turn); } }
 .choices p { flex: 1; overflow-wrap: anywhere; }

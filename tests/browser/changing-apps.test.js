@@ -13,8 +13,8 @@ test('hold and remove, then add back from the top with its history', { tag: '@ba
   await expect(hub.tile('Gmail')).toHaveCount(0);
   await expect(hub.toast).toHaveText('Gmail removed');  // a message only, with no Undo
   await button(hub.page, 'Add apps').click();
-  await expect(hub.add.locator('section').nth(1)).toContainText('You had these before');
-  await expect(hub.add.locator('section').nth(1).locator('li').first()).toContainText('Opened 9 times');
+  await expect(hub.add.locator('section').first()).toContainText('You had these before');
+  await expect(hub.add.locator('section').first().locator('li').first()).toContainText('Opened 9 times');
   await button(hub.add, 'Add Gmail').click();
   await expect(button(hub.add, 'Added Gmail')).toBeDisabled();
   await button(hub.add, 'Done').click();
@@ -42,12 +42,10 @@ test('a removed app stays removed after a reload', async ({ hub }) => {
   await expect(hub.tile('Gmail')).toHaveCount(0);
 });
 
-test('add a web link once, and refuse unsafe ones', { tag: '@base' }, async ({ hub }) => {
+test('add a web link once, and refuse unsafe ones', async ({ hub }) => {
   await hub.open();
   await button(hub.page, 'Add apps').click();
   const input = hub.add.getByRole('searchbox');
-  await button(hub.add, 'Add link Any website or web app').click();
-  await expect(input).toBeFocused();
   for (const text of ['javascript:alert(1)', 'http://bbc.com']) {
     await input.fill(text);
     await expect(hub.add).toContainText('can’t be added');
@@ -136,10 +134,10 @@ test('adding shows progress before it says Added', async ({ hub }) => {
   await button(hub.page, 'Add apps').click();
   const add = hub.add.locator('li', { hasText: 'WhatsApp' }).getByRole('button');
   await add.click();
-  await expect(add).toHaveText('Adding');
+  await expect(add).toHaveAccessibleName('Adding WhatsApp');
   await expect(add).toBeDisabled();
   await hub.page.clock.runFor(700);
-  await expect(add).toHaveText('Added');
+  await expect(add).toHaveAccessibleName('Added WhatsApp');
 });
 
 test('tapping elsewhere or Escape closes the options', async ({ hub }) => {
@@ -180,6 +178,7 @@ test('search appears above 15 apps, forgives a typing mistake and looks only in 
   const search = hub.page.getByRole('searchbox', { name: 'Search my apps' });
   await expect(search).toBeHidden();
   await button(hub.page, 'Add apps').click();
+  await hub.add.getByRole('searchbox').fill('google drive');
   await button(hub.add, 'Add Google Drive').click();
   await button(hub.add, 'Done').click();
   await expect(search).toBeVisible();

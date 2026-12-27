@@ -1,19 +1,19 @@
 // Starts the hub: connects the saved data and the core logic to the features on the page.
 // Features never talk to each other. They call the actions below, and everything is redrawn from the result.
 import { OWN_APPS } from './config/own-apps.js';
-import { POPULAR_APPS } from './config/popular-apps.js';
 import { ALL } from './config/sections.js';
 import { SITE } from './config/site.js';
 import { CATEGORIES } from './config/categories.js';
-import { EXPERIMENTAL_APPS, findApps } from './core/catalog.js';
+import { appsOfKind, choicesFor, searchToAdd } from './core/add-choices.js';
+import { EXPERIMENTAL_APPS, findApps, lookOfSite } from './core/catalog.js';
 import * as Hub from './core/hub.js';
 import { detectPlatform, linkFor } from './core/platform.js';
 import { matches } from './core/search.js';
 import { KEY, load, save } from './core/storage.js';
+import { lookUpSites } from './core/site-lookup.js';
 import * as Sections from './core/sections.js';
 import { createStore } from './core/store.js';
 import { blockAt } from './core/time.js';
-import { times } from './core/wording.js';
 import { createAddApps } from './features/add-apps/add-apps.js';
 import { createAppList } from './features/app-list/app-list.js';
 import { createFooter } from './features/footer/footer.js';
@@ -79,25 +79,16 @@ function closeOptions() { if (view.get().optionsKey) setView({ optionsKey: null 
 document.addEventListener('pointerdown', event => { if (!event.target.closest('.options')) closeOptions(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeOptions(); });
 
-// What the Add screen offers, for the section on screen.
-function addChoices() {
-  const current = hub.get(), section = Sections.currentSection(current);
-  const opens = app => Hub.totalOpens(current, app.id), openedNote = app => (opens(app) ? `Opened ${times(opens(app))}` : 'Never opened');
-  const missing = current.apps.filter(id => !Sections.isInSection(current, section.id, id));
-  const known = new Set([...current.removed, ...missing]);
-  return {
-    title: section.id === ALL.id ? 'Add apps' : `Add to ${section.name}`,
-    inHub: Hub.mostUsedFirst(current, findApps(current, missing)).map(app => ({ app, note: openedNote(app) })),
-    before: findApps(current, current.removed).map(app => ({ app, note: opens(app) ? `${openedNote(app)}. Your history comes back too.` : openedNote(app) })),
-    popular: POPULAR_APPS.filter(app => !known.has(app.id)).map(app => ({ app, note: CATEGORIES[app.category] })),
-  };
-}
-
 // ---- Features ----
 const sky = createSky(byId('sky'));
 const experimentalApps = createExperimentalApps(byId('experimental-apps'), { hrefFor, tileActions });
 const addApps = createAddApps(byId('add-apps'), {
-  getChoices: addChoices,
+  kinds: CATEGORIES,
+  getChoices: () => choicesFor(hub.get(), Sections.currentSection(hub.get())),
+  ofKind: kind => appsOfKind(hub.get(), kind),
+  search: text => searchToAdd(hub.get(), text),
+  lookUp: text => lookUpSites(text, (...request) => fetch(...request)),
+  lookOfSite,
   isAdded: app => Sections.isInSection(hub.get(), hub.get().section, app.id),
   isLinkAdded: link => Sections.isInSection(hub.get(), hub.get().section, Hub.webLinkId(link.url)),
   onAdd: app => changeHub(Hub.addApp, app.id, hub.get().section),

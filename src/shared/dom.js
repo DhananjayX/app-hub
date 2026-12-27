@@ -14,10 +14,11 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
-export function icon(name) {
+// `file` is icons, or brands for the logos of known apps.
+export function icon(name, file = 'icons') {
   const svg = document.createElementNS(SVG, 'svg'), use = document.createElementNS(SVG, 'use');
   svg.setAttribute('aria-hidden', 'true');
-  use.setAttribute('href', `assets/icons.svg#${name}`);
+  use.setAttribute('href', `assets/${file}.svg#${name}`);
   svg.append(use);
   return svg;
 }
