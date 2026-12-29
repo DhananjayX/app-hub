@@ -81,3 +81,49 @@ test('the page never scrolls sideways', async ({ hub }) => {
   // Every tab must stay readable inside the bar.
   expect(await hub.page.locator('.tabs').evaluate(tabs => tabs.scrollWidth <= tabs.clientWidth)).toBe(true);
 });
+
+// Stands in for the device's share menu and copying, which a test browser does not have.
+const pretend = (page, { share, copy = 'works', touch = true }) => page.addInitScript(({ share, copy, touch }) => {
+  window.shared = []; window.copied = [];
+  const set = (name, value) => Object.defineProperty(navigator, name, { value, configurable: true });
+  set('share', share && (async details => { window.shared.push(details); if (share !== 'works') throw new DOMException('', share); }));
+  set('clipboard', { writeText: async text => { if (copy !== 'works') throw new Error('blocked'); window.copied.push(text); } });
+  const real = window.matchMedia.bind(window);
+  window.matchMedia = query => (query === '(pointer: coarse)' ? { matches: touch } : real(query));
+}, { share, copy, touch });
+const shareButton = hub => hub.page.locator('#footer').getByRole('button', { name: 'Share' });
+
+test('Share opens the phone’s own share menu, and closing that menu does nothing more', async ({ hub }) => {
+  await pretend(hub.page, { share: 'AbortError' });
+  await hub.open();
+  await shareButton(hub).click();
+  expect(await hub.page.evaluate(() => window.shared)).toEqual([
+    { title: 'App Hub', text: 'App Hub: start all your apps from one place. No ads.', url: 'https://dhananjayx.github.io/app-hub/' },
+  ]);
+  await expect(hub.page.locator('#share')).toBeHidden();
+});
+
+test('without a phone’s share menu, Share offers apps and a link to copy', async ({ hub }) => {
+  await pretend(hub.page, { share: 'works', touch: false });
+  await hub.open();
+  await shareButton(hub).click();
+  const share = hub.page.locator('#share');
+  for (const [name, site] of [['WhatsApp', 'wa.me'], ['Gmail', 'mail.google.com'], ['X (Twitter)', 'x.com'], ['Facebook', 'www.facebook.com']]) {
+    await expect(share.getByRole('link', { name })).toHaveAttribute('href', new RegExp(`^https://${site}/.*app-hub`));
+  }
+  await share.getByRole('button', { name: 'Copy link' }).click();
+  await expect(share.getByRole('button', { name: 'Link copied' })).toBeVisible();
+  expect(await hub.page.evaluate(() => [window.copied, window.shared])).toEqual([['https://dhananjayx.github.io/app-hub/'], []]);
+  await share.getByRole('button', { name: 'Close' }).click();
+  await expect(share).toBeHidden();
+});
+
+test('when sharing and copying both fail, the link can still be selected', async ({ hub }) => {
+  await pretend(hub.page, { share: 'NotAllowedError', copy: 'blocked' });
+  await hub.open();
+  await shareButton(hub).click();
+  const share = hub.page.locator('#share');
+  await share.getByRole('button', { name: 'Copy link' }).click();
+  await expect(share.getByRole('button', { name: /Couldn’t copy/ })).toBeVisible();
+  await expect(share.getByText('https://dhananjayx.github.io/app-hub/', { exact: true })).toBeVisible();
+});

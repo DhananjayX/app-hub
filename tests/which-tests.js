@@ -15,7 +15,7 @@ const RULES = [
   [/^src\/features\/edit-sections\/|^src\/(config|core)\/sections\.js$/, ['unit', 'sections', 'install-and-swipe']],
   [/^src\/features\/app-list\//, ['unit', 'changing-apps', 'time-and-order', 'sections']],
   [/^src\/features\/install\/|^src\/core\/install-help\.js$|^src\/shared\/(swipe|auto-update)\.js$|^src\/(sw\.js|manifest)|\.png$/, ['unit', 'install-and-swipe']],
-  [/^src\/features\/footer\/|^src\/core\/(platform|storage|catalog|version)\.js$/, ['unit', 'opening']],
+  [/^src\/features\/(footer|share)\/|^src\/core\/(share-links|platform|storage|catalog|version)\.js$/, ['unit', 'opening']],
 ];
 
 export function testsFor(files) {

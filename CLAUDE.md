@@ -146,6 +146,7 @@ Record important choices and the reason, newest first.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-29 | Share in the footer opens the phone's own share menu; on computers, a small window with WhatsApp, Gmail, X, Facebook and Copy link | The phone's menu lists every app the person has, including Instagram, which has no share link of its own |
 | 2026-12-27 | The footer is dark, starts below the first screen and has no contact address. The "no warranty" text is only in Privacy and terms | Owner's choice; it is there for those who look for it |
 | 2026-12-27 | Every section ends with a dotted + square, as well as the + at the top | Owner's choice; adding is right where the apps are |
 | 2026-12-27 | The version at the bottom is GitHub's run number, filled in when publishing (`src/config/version.js`) | It goes up by itself with every release, so nobody can forget it |
