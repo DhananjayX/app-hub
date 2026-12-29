@@ -3,6 +3,7 @@ main { min-height: 100vh; min-height: 100dvh; }
 
 /* Dark day and night. Links and focus rings use the accent color, which is light here. */
 .site-footer { --accent: var(--on-footer); padding: 28px 0 calc(24px + var(--bottom-used) + var(--bottom-card)); background: var(--footer); font-size: var(--text-label); color: var(--on-footer-soft); }
+.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 14px 0; }
 .footer-links :is(a, button) { display: flex; align-items: center; min-height: var(--tap); color: var(--accent); text-decoration: none; }
 .footer-end { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--footer-line); font-size: var(--text-small); }

@@ -9,6 +9,7 @@ test('notes need no extra tests', () => {
 test('a change brings only its own tests', () => {
   assert.deepEqual(testsFor(['src/config/own-apps.js']), ['unit', 'opening']);
   assert.deepEqual(testsFor(['src/features/sky/sky.css', 'src/sw.js']), ['unit', 'time-and-order', 'install-and-swipe']);
+  assert.deepEqual(testsFor(['src/features/share/share.js', 'src/core/share-links.js']), ['unit', 'opening']);
   assert.deepEqual(testsFor(['src/core/sections.js']), ['unit', 'sections', 'install-and-swipe']);
   assert.deepEqual(testsFor(['tests/browser/changing-apps.test.js']), ['changing-apps']);
 });

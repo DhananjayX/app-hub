@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="features/add-apps/add-apps.css">
 <link rel="stylesheet" href="features/edit-sections/edit-sections.css">
 <link rel="stylesheet" href="features/footer/footer.css">
+<link rel="stylesheet" href="features/share/share.css">
 
 <script type="module" src="main.js"></script>
 </head>
@@ -61,9 +62,12 @@
 
 <footer id="footer" class="site-footer">
   <div class="column">
-    <a class="dx" href="https://github.com/DhananjayX/app-hub">
-      <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="currentColor" d="M8 6h42a44 44 0 0 1 0 88H8z"/><path class="dx-cut" stroke-width="13" d="M26 28L68 72M68 28L26 72"/></svg><span class="dx-name">DhananjayX</span>
-    </a>
+    <div class="footer-top">
+      <a class="dx" href="https://github.com/DhananjayX/app-hub">
+        <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="currentColor" d="M8 6h42a44 44 0 0 1 0 88H8z"/><path class="dx-cut" stroke-width="13" d="M26 28L68 72M68 28L26 72"/></svg><span class="dx-name">DhananjayX</span>
+      </a>
+      <button type="button" id="share-button" class="share-button">Share</button>
+    </div>
     <p>Free and open source. No ads.</p>
     <nav class="footer-links" aria-label="About the hub"><button type="button" id="install-again" hidden>Install app</button></nav>
     <div class="footer-end"><p class="copyright"></p><p class="version"></p></div>
@@ -102,6 +106,13 @@
   </form>
   <p class="section-message" role="status"></p>
   <button type="button" class="button done">Done</button>
+</dialog>
+
+<dialog id="share" class="card-dialog" aria-labelledby="share-title">
+  <h2 id="share-title">Share App Hub</h2>
+  <div class="share-choices"></div>
+  <p>For Instagram and other apps, copy the link and paste it there.</p>
+  <button type="button" class="button done">Close</button>
 </dialog>
 
 <dialog id="privacy" class="card-dialog" aria-labelledby="privacy-title">

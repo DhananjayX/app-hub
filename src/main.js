@@ -23,6 +23,7 @@ import { createEditSections } from './features/edit-sections/edit-sections.js';
 import { createExperimentalApps } from './features/experimental-apps/experimental-apps.js';
 import { createInstall } from './features/install/install.js';
 import { createSearchBar } from './features/search-bar/search-bar.js';
+import { createShare } from './features/share/share.js';
 import { createSky } from './features/sky/sky.js';
 import { autoUpdate } from './shared/auto-update.js';
 import { onSwipe } from './shared/swipe.js';
@@ -117,6 +118,7 @@ const appList = createAppList(byId('app-list'), {
   onEditSections: () => editSections.open(),
 });
 createFooter(byId('footer'), { privacyDialog: byId('privacy') });
+createShare({ button: byId('share-button'), dialog: byId('share') });
 createInstall({ card: byId('install'), againButton: byId('install-again'), storage });
 
 // Swiping the sky or the apps moves between the sections. Search results have none.

@@ -1,0 +1,7 @@
+.share-button { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid var(--footer-line); border-radius: var(--round); color: var(--on-footer); font-weight: 600; }
+.share-button svg { width: 18px; height: 18px; }
+
+.share-choices { display: grid; margin: 8px 0; }
+.share-choices :is(a, button) { display: flex; align-items: center; gap: 14px; min-height: 52px; color: var(--ink); text-align: left; text-decoration: none; }
+.share-choices :is(img, svg) { flex: none; width: 24px; height: 24px; object-fit: contain; fill: currentColor; }
+.share-link { font-size: var(--text-small); color: var(--soft); overflow-wrap: anywhere; user-select: all; }
