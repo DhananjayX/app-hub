@@ -12,4 +12,13 @@ export const OWN_APPS = [
     color: '#1665a8',
     links: { web: 'https://dhananjayx.github.io/easy-weather/' },
   },
+  {
+    id: 'easy-to-do',
+    name: 'Easy To-Do',
+    category: 'work',
+    logo: 'assets/logos/easy-to-do.svg',
+    logoFills: true,
+    color: '#0f766e',
+    links: { web: 'https://dhananjayx.github.io/sift/' },
+  },
 ];

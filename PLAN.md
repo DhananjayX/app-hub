@@ -8,7 +8,7 @@ A web app that is a hub of apps. It holds three kinds of entry, and tapping any 
 
 | Kind | Examples | Who provides it |
 | --- | --- | --- |
-| Our apps | Easy Weather, Calculator (later). These are web apps, so nothing is installed on the phone | The owner; shown to everyone at first |
+| Our apps | Easy Weather, Easy To-Do, Calculator (later). These are web apps, so nothing is installed on the phone | The owner; shown to everyone at first |
 | Phone app shortcuts | WhatsApp, YouTube | The user adds them from a ready-made list |
 | Web links | Any website or web app | The user pastes the link |
 

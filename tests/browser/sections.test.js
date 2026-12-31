@@ -27,7 +27,7 @@ test('adding in a section puts the app there and in All, and is remembered', { t
   await expect(tab(hub, 'Travel')).toHaveAttribute('aria-pressed', 'true');
   await expect(hub.apps.locator('.tile')).toHaveCount(2);
   await tab(hub, 'All').click();
-  await expect(hub.apps.locator('.tile')).toHaveCount(4);
+  await expect(hub.apps.locator('.tile')).toHaveCount(5);  // with the 2 experimental apps
 });
 
 test('every section ends with a dotted square, the size of an app, that adds to it', async ({ hub }) => {

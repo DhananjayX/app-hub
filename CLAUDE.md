@@ -38,6 +38,7 @@ The hub is a web app, so it opens phone apps through links that those apps suppo
 | App | Status | What makes it different |
 | --- | --- | --- |
 | Easy Weather (`../easy-weather`) | Built | Ad-free; hour by hour for 16 days, then daily estimates up to 30 days |
+| Easy To-Do (repo and address: `sift`) | Built | Ad-free; type a task in plain words, and it sorts what to do now, splits big tasks into steps and has a focus mode |
 | Calculator | Idea | TBD: needs its unique idea before building |
 
 ### What every default app must have

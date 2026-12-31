@@ -7,6 +7,7 @@ test('a first visit shows the experimental apps first', { tag: '@base' }, async 
   const first = hub.page.locator('#experimental-apps');
   await expect(first.locator('h2')).toHaveText('Experimental apps');
   await expect(first.getByRole('link', { name: 'Open Easy Weather' })).toBeVisible();
+  await expect(first.getByRole('link', { name: 'Open Easy To-Do' })).toBeVisible();
   await expect(hub.page.getByRole('button', { name: 'Add apps', exact: true })).toBeVisible();
 });
 
@@ -18,6 +19,14 @@ test('tapping Easy Weather opens it and counts it, even after a reload', { tag: 
   expect((await hub.savedData()).opens['easy-weather']).toEqual(opensAt(1, 1));
   await hub.page.reload();
   await expect(hub.tile('Easy Weather')).toContainText('once');
+});
+
+test('tapping Easy To-Do opens it and counts it', async ({ hub, context }) => {
+  await hub.open();
+  const opened = context.waitForEvent('page');
+  await hub.tile('Easy To-Do').click();
+  expect((await opened).url()).toBe('https://dhananjayx.github.io/sift/');
+  expect((await hub.savedData()).opens['easy-to-do']).toEqual(opensAt(1, 1));
 });
 
 test('phone apps use the link for the device', { tag: '@base' }, async ({ hub }, { project }) => {
