@@ -88,5 +88,5 @@ test('long lists start short', async ({ hub }) => {
   const inHub = hub.add.locator('section').first();
   await expect(inHub.locator('li')).toHaveCount(4);
   await inHub.getByRole('button', { name: /^Show all/ }).click();
-  await expect(inHub.locator('li')).toHaveCount(8);  // with Easy Weather
+  await expect(inHub.locator('li')).toHaveCount(9);  // with the 2 experimental apps
 });

@@ -3,13 +3,15 @@ main { min-height: 100vh; min-height: 100dvh; }
 
 /* Dark day and night. Links and focus rings use the accent color, which is light here. */
 .site-footer { --accent: var(--on-footer); padding: 28px 0 calc(24px + var(--bottom-used) + var(--bottom-card)); background: var(--footer); font-size: var(--text-label); color: var(--on-footer-soft); }
-.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.footer-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 8px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 14px 0; }
 .footer-links :is(a, button) { display: flex; align-items: center; min-height: var(--tap); color: var(--accent); text-decoration: none; }
 .footer-end { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid var(--footer-line); font-size: var(--text-small); }
 
-/* The maker's name has colors of its own. */
-.dx { display: inline-flex; align-items: center; gap: 9px; min-height: var(--tap); font-size: var(--text-title); font-weight: 700; color: var(--maker); text-decoration: none; }
-.dx svg { width: 24px; }
-.dx-cut { stroke: var(--footer); }
-.dx-name { background: var(--maker-colors); background-clip: text; -webkit-background-clip: text; color: transparent; }
+/* The maker's logo: the name in a light plate, joined to where the code is. The same in every app. */
+.dx { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--text-label); line-height: 30px; color: var(--maker); text-decoration: none; white-space: nowrap; }
+.dx span { height: 32px; padding: 0 9px; border: 1px solid var(--maker); }
+.dx-name { display: inline-flex; align-items: center; gap: 7px; border-radius: 8px 0 0 8px; background: var(--maker); color: var(--on-maker); font-weight: 600; }
+.dx-name svg { width: 16px; }
+.dx-cut { stroke: var(--maker); }
+.dx .dx-site { border-color: var(--maker-line); border-left: 0; border-radius: 0 8px 8px 0; }

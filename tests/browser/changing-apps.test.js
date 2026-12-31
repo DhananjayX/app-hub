@@ -26,7 +26,7 @@ test('the pencil removes several apps', { tag: '@base' }, async ({ hub }) => {
   await button(hub.page, 'Edit apps').click();
   await button(hub.apps, 'Remove Gmail').click();
   await button(hub.apps, 'Remove YouTube').click();
-  await expect(hub.apps.locator('.tile')).toHaveCount(1);
+  await expect(hub.apps.locator('.tile')).toHaveCount(2);  // the experimental apps
   await button(hub.page, 'Done').click();
   await expect(hub.tile('Easy Weather')).toBeVisible();
   expect((await hub.savedData()).removed).toEqual(['youtube', 'gmail']);
@@ -174,7 +174,7 @@ test('moving a finger to scroll cancels the hold', async ({ hub }) => {
 });
 
 test('search appears above 15 apps, forgives a typing mistake and looks only in the hub', { tag: '@base' }, async ({ hub }) => {
-  await hub.open({ saved: { apps: POPULAR.slice(0, 14) } });  // Easy Weather makes 15
+  await hub.open({ saved: { apps: POPULAR.slice(0, 13) } });  // the 2 experimental apps make 15
   const search = hub.page.getByRole('searchbox', { name: 'Search my apps' });
   await expect(search).toBeHidden();
   await button(hub.page, 'Add apps').click();
@@ -191,7 +191,7 @@ test('search appears above 15 apps, forgives a typing mistake and looks only in 
 });
 
 test('removing down to 15 apps while searching brings all apps back', async ({ hub }) => {
-  await hub.open({ saved: { apps: POPULAR.slice(0, 15) } });
+  await hub.open({ saved: { apps: POPULAR.slice(0, 14) } });  // 16 with the 2 experimental apps
   await hub.page.getByRole('searchbox', { name: 'Search my apps' }).fill('zoom');
   await expect(hub.apps.locator('.tile')).toHaveCount(1);
   await hub.hold(hub.tile('Zoom'));

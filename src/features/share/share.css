@@ -1,4 +1,4 @@
-.share-button { display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 1px solid var(--footer-line); border-radius: var(--round); color: var(--on-footer); font-weight: 600; }
+.share-button { display: inline-flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--footer-line); border-radius: var(--round); color: var(--on-footer); font-weight: 600; }
 .share-button svg { width: 18px; height: 18px; }
 
 .share-choices { display: grid; margin: 8px 0; }

@@ -6,6 +6,7 @@ const PREFIX = 'app-hub-', CACHE = `${PREFIX}__VERSION__`;
 const FILES = [
   './',
   'assets/hub-icon.svg',
+  'assets/logos/easy-to-do.svg',
   'assets/logos/easy-weather.png',
   'assets/logos/facebook.svg',
   'assets/logos/gmail.svg',

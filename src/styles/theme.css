@@ -28,13 +28,14 @@
   --notice-accent: #0f5590;
   --on-notice-accent: #fff;
 
-  /* The footer, the same day and night, and the DhananjayX name in it */
+  /* The footer, the same day and night, and the DhananjayX logo in it */
   --footer: #0b0f14;
   --on-footer: #f5f7f9;
   --on-footer-soft: #a9b5bf;
   --footer-line: #27313a;
-  --maker: #ffc94d;
-  --maker-colors: linear-gradient(90deg, #ffc94d, #ff7a59);
+  --maker: #e8edf1;
+  --on-maker: #15202a;
+  --maker-line: #46535f;
 
   /* Type */
   --font: system-ui, Roboto, sans-serif;
